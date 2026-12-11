@@ -124,13 +124,13 @@ const GLOSS = C.glossary || [];
 const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length || byLec(C.specialties, l).length || byLec(GLOSS, l).length);
 const GL_COLS = { disease: ["Term", "Meaning"], abbrev: ["Abbreviation", "Meaning", "Example"], idiom: ["Idiom", "Meaning", "Medical term", "Example"] };
 function glossaryTables(list) {
-  return Object.keys(GL_COLS).map(t => {
-    const rows = list.filter(g => g.table === t);
+  return Object.keys(C.glossaryTables).map(t => {
+    const rows = list.filter(g => g.table === t), base = GL_COLS[t] ? t : "disease";   // later Term | Meaning tables look like "disease"
     if (!rows.length) return "";
     const a = rows[0].slide, b = rows[rows.length - 1].slide;
     return `<h4 class="tt">${esc(C.glossaryTables[t])} ${ref(rows[0].lec, a === b ? a : `${a}–${b}`)}</h4>
-<table class="t"><thead><tr>${GL_COLS[t].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>
-${rows.map(g => `<tr><td><b>${esc(g.term)}</b>${t !== "abbrev" ? " " + ref(g.lec, g.slide) : ""}</td><td>${esc(g.meaning)}</td>${t === "idiom" ? `<td><b>${esc(g.medical || "—")}</b></td>` : ""}${t !== "disease" ? `<td class="exm">${esc(g.example)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+<table class="t"><thead><tr>${GL_COLS[base].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+${rows.map(g => `<tr><td><b>${esc(g.term)}</b>${t !== "abbrev" ? " " + ref(g.lec, g.slide) : ""}</td><td>${esc(g.meaning)}</td>${t === "idiom" ? `<td><b>${esc(g.medical || "—")}</b></td>` : ""}${base !== "disease" ? `<td class="exm">${esc(g.example)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
   }).join("");
 }
 function specialtyTable(list) {

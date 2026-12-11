@@ -1,7 +1,7 @@
 [
  {
-  "id": "q271",
-  "resp": "DIPLEGIA",
+  "id": "q1148",
+  "resp": "ECHOLALIA",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -12,83 +12,46 @@
   }
  },
  {
-  "id": "q271",
-  "resp": "dipolegia",
-  "why": "o added",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"dip\" زيادة — مش موجودة في كلمة السلايد. الصح: diplegia (L3·s26).",
-   "index": 3,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q271",
-  "resp": "diplegai",
-  "why": "letters swapped",
-  "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "المعنى في السلايد: diplegia. الكلمة زي السلايد: Diplegia — di = two, twice (L3·s26).",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q848",
-  "resp": "ONCOLOGY",
-  "why": "correct, case",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q848",
-  "resp": "Onclogy",
+  "id": "q1148",
+  "resp": "echlalia",
   "why": "o dropped",
   "py": {
    "ok": false,
    "code": "E4",
-   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"onc\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: Oncology (L6·s5).",
+   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"ech\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: echolalia (L8·s8).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q848",
-  "resp": "Oncoology",
+  "id": "q1148",
+  "resp": "echoolalia",
   "why": "o added",
   "py": {
    "ok": false,
    "code": "E4",
-   "ar": "قريبة جدًا! الـ o بعد \"onc\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: Oncology (L6·s5).",
+   "ar": "قريبة جدًا! الـ o بعد \"ech\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: echolalia (L8·s8).",
    "index": 4,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q848",
-  "resp": "Oncoloyg",
+  "id": "q1148",
+  "resp": "echolalai",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: Oncology. تخصص Oncology — الأخصائي اسمه Oncologist (L6·s5).",
+   "ar": "المعنى في السلايد: echolalia. الكلمة زي السلايد: Echolalia — -lalia = speech, babble (L8·s8).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q863",
-  "resp": "PSYCHIATRY",
+  "id": "q544",
+  "resp": "PACHYDERMA",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -99,34 +62,34 @@
   }
  },
  {
-  "id": "q863",
-  "resp": "Psyochiatry",
+  "id": "q544",
+  "resp": "pacohyderma",
   "why": "o added",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"psy\" زيادة — مش موجودة في كلمة السلايد. الصح: Psychiatry (L6·s6).",
+   "ar": "قريبة جدًا! الـ o بعد \"pac\" زيادة — مش موجودة في كلمة السلايد. الصح: pachyderma (L4·s5).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q863",
-  "resp": "Psychiatyr",
+  "id": "q544",
+  "resp": "pachyderam",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 9 (\"psychiat‹y›…\"). راجع الإملاء زي السلايد. الصح: Psychiatry (L6·s6).",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 9 (\"pachyder‹a›…\"). راجع الإملاء زي السلايد. الصح: pachyderma (L4·s5).",
    "index": 8,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q325",
-  "resp": "PRIMIGRAVIDA",
+  "id": "q320",
+  "resp": "MACROSCOPIC",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -137,72 +100,48 @@
   }
  },
  {
-  "id": "q325",
-  "resp": "priomigravida",
-  "why": "o added",
+  "id": "q320",
+  "resp": "macrscopic",
+  "why": "o dropped",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"pri\" زيادة — مش موجودة في كلمة السلايد. الصح: primigravida (L3·s25).",
-   "index": 3,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q325",
-  "resp": "primigraviad",
-  "why": "letters swapped",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"primigravi‹a›…\"). راجع الإملاء زي السلايد. الصح: primigravida (L3·s25).",
-   "index": 10,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q304",
-  "resp": "pyorhea",
-  "why": "rrh slip",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 5 (\"pyor‹h›…\"). الـ rrh لازم r مرتين + h. الصح: pyorrhea (L3·s20).",
+   "ar": "قريبة جدًا! الـ o هنا جزء من الـ prefix macro (large, abnormally large, L3·s33) — اكتبه كامل. الصح: macroscopic (L3·s33).",
    "index": 4,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q1023",
-  "resp": "a.c.",
-  "why": "errorMap key",
+  "id": "q320",
+  "resp": "macoroscopic",
+  "why": "o added",
   "py": {
    "ok": false,
-   "code": "E1",
-   "ar": "a.c. معناه على السلايد: Before meals (L7·s8). الإجابة هنا: q.a.m. (L7·s8).",
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o بعد \"mac\" زيادة — مش موجودة في كلمة السلايد. الصح: macroscopic (L3·s33).",
+   "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q421",
-  "resp": "over,excess,abnormally high,high,increased",
-  "why": "errorMap key",
+  "id": "q320",
+  "resp": "macroscopci",
+  "why": "letters swapped",
   "py": {
    "ok": false,
-   "code": "E1",
-   "ar": "over, excess, abnormally high, high, increased دا معنى hyper- (L4·s6). الإجابة هنا: hypo- = under - below, abnormally low, decreased (L4·s6).",
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 10 (\"macroscop‹c›…\"). راجع الإملاء زي السلايد. الصح: macroscopic (L3·s33).",
+   "index": 9,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q605",
-  "resp": "small",
-  "why": "errorMap key",
+  "id": "q862",
+  "resp": "ENDOCRINOLOGY",
+  "why": "correct, case",
   "py": {
    "ok": true,
    "code": null,
@@ -212,189 +151,301 @@
   }
  },
  {
-  "id": "q315",
+  "id": "q862",
+  "resp": "Endcrinology",
+  "why": "o dropped",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o هنا جزء من الـ prefix endo (in, within, L3·s41) — اكتبه كامل. الصح: Endocrinology (L6·s5).",
+   "index": 3,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q862",
+  "resp": "Endoocrinology",
+  "why": "o added",
+  "py": {
+   "ok": false,
+   "code": "E4",
+   "ar": "قريبة جدًا! الـ o بعد \"end\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: Endocrinology (L6·s5).",
+   "index": 4,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q862",
+  "resp": "Endocrinoloyg",
+  "why": "letters swapped",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 12 (\"endocrinolo‹y›…\"). راجع الإملاء زي السلايد. الصح: Endocrinology (L6·s5).",
+   "index": 11,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q549",
+  "resp": "hemorhage",
+  "why": "rrh slip",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 6 (\"hemor‹h›…\"). الـ rrh لازم r مرتين + h. الصح: hemorrhage (L4·s14).",
+   "index": 5,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q1021",
+  "resp": "p.c.",
+  "why": "errorMap key",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "p.c. معناه على السلايد: After meals (L7·s8). الإجابة هنا: a.c. (L7·s8).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q194",
+  "resp": "away from",
+  "why": "errorMap key",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "away from دا معنى ab (L3·s38). الإجابة هنا: endo = in, within (L3·s41).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q173",
+  "resp": "red",
+  "why": "errorMap key",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "red دا معنى erythr/o (L3·s36). الإجابة هنا: cyan/o = blue (L3·s36).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q209",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: verdoglobin. الكلمة زي السلايد: Verdoglobin — verd/o = green (L3·s37).",
+   "ar": "الإجابة: tox/o. tox/o معناها poison, toxin — مثال السلايد: Toxic = Poisonous, damaging (L3·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q315",
+  "id": "q209",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: verdoglobin. الكلمة زي السلايد: Verdoglobin — verd/o = green (L3·s37).",
+   "ar": "الإجابة: tox/o. tox/o معناها poison, toxin — مثال السلايد: Toxic = Poisonous, damaging (L3·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q315",
+  "id": "q209",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: verdoglobin. الكلمة زي السلايد: Verdoglobin — verd/o = green (L3·s37).",
+   "ar": "المعنى في السلايد: tox/o. tox/o معناها poison, toxin — مثال السلايد: Toxic = Poisonous, damaging (L3·s20). نفس الجزء في: toxic (L3·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q315",
+  "id": "q209",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: verdoglobin. الكلمة زي السلايد: Verdoglobin — verd/o = green (L3·s37).",
+   "ar": "المعنى في السلايد: tox/o. tox/o معناها poison, toxin — مثال السلايد: Toxic = Poisonous, damaging (L3·s20). نفس الجزء في: toxic (L3·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q333",
+  "id": "q211",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: hyperkalemia. الكلمة زي السلايد: Hyperkalemia — kal/ = potassium (L3·s15).",
+   "ar": "الإجابة: eu. eu معناها true, good, easy, normal — مثال السلايد: Euthanasia = Easy or painless death (L3·s32).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q333",
+  "id": "q211",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: hyperkalemia. الكلمة زي السلايد: Hyperkalemia — kal/ = potassium (L3·s15).",
+   "ar": "الإجابة: eu. eu معناها true, good, easy, normal — مثال السلايد: Euthanasia = Easy or painless death (L3·s32).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q333",
+  "id": "q211",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: hyperkalemia. الكلمة زي السلايد: Hyperkalemia — kal/ = potassium (L3·s15).",
+   "ar": "المعنى في السلايد: eu. eu معناها true, good, easy, normal — مثال السلايد: Euthanasia = Easy or painless death (L3·s32). نفس الجزء في: euthanasia (L3·s32).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q333",
+  "id": "q211",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: hyperkalemia. الكلمة زي السلايد: Hyperkalemia — kal/ = potassium (L3·s15).",
+   "ar": "المعنى في السلايد: eu. eu معناها true, good, easy, normal — مثال السلايد: Euthanasia = Easy or painless death (L3·s32). نفس الجزء في: euthanasia (L3·s32).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q644",
+  "id": "q1093",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: pertaining to. -al معناها pertaining to — مثال السلايد: Skeletal = Pertaining to the skeleton (L5·s8).",
+   "ar": "الإجابة: cerebrum. cerebr/o معناها cerebrum — مثال السلايد: Cerebrospinal = Pertaining to the brain and spinal cord (L8·s7).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q644",
+  "id": "q1093",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: pertaining to. -al معناها pertaining to — مثال السلايد: Skeletal = Pertaining to the skeleton (L5·s8).",
+   "ar": "الإجابة: cerebrum. cerebr/o معناها cerebrum — مثال السلايد: Cerebrospinal = Pertaining to the brain and spinal cord (L8·s7).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q644",
+  "id": "q1093",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: pertaining to. -al معناها pertaining to — مثال السلايد: Skeletal = Pertaining to the skeleton (L5·s8).",
+   "ar": "المعنى في السلايد: cerebrum. cerebr/o معناها cerebrum — مثال السلايد: Cerebrospinal = Pertaining to the brain and spinal cord (L8·s7). نفس الجزء في: cerebrospinal (L8·s7).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q644",
+  "id": "q1093",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: pertaining to. -al معناها pertaining to — مثال السلايد: Skeletal = Pertaining to the skeleton (L5·s8).",
+   "ar": "المعنى في السلايد: cerebrum. cerebr/o معناها cerebrum — مثال السلايد: Cerebrospinal = Pertaining to the brain and spinal cord (L8·s7). نفس الجزء في: cerebrospinal (L8·s7).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q548",
-  "resp": "cytoclasia",
+  "id": "q549",
+  "resp": "hemorrhagia",
   "why": "accept-not-slide",
   "py": {
    "ok": true,
    "code": "OK-NS",
-   "ar": "صح كتركيب، بس الكلمة اللي في السلايد cytoclasis — اكتبها هي في الامتحان.",
+   "ar": "صح كتركيب، بس الكلمة اللي في السلايد hemorrhage — اكتبها هي في الامتحان.",
    "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q520",
-  "resp": "not",
+  "id": "q737",
+  "resp": "tonsils",
+  "why": "meaning of a part of the term",
+  "py": {
+   "ok": false,
+   "code": "E5",
+   "ar": "\"tonsils\" كلمة من تعريف tonsillectomy (Excision of the tonsils (tonsill/o))، مش معنى -ectomy. معنى -ectomy على السلايد: excision, surgical removal (L5·s5).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q641",
+  "resp": "abdomen",
   "why": "meaning of a part of the term",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "دا معنى الـ prefix im، مش الجزء المطلوب. التقسيم: im | balance (L4·s7). الإجابة: imbalance (L4·s7).",
+   "ar": "دا معنى الـ root celi، مش الجزء المطلوب. التقسيم: celi | o | centesis (L5·s5). الإجابة: puncture (L5·s5).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q566",
-  "resp": "liver",
+  "id": "q529",
+  "resp": "rapid",
   "why": "meaning of a part of the term",
   "py": {
    "ok": false,
-   "code": "E1",
-   "ar": "التحليل كان صح ومفيهوش غلطة. التحليل كله صح: hepat = liver + megaly = enlargement → Enlargement of the liver (L4·s13)",
+   "code": "E5",
+   "ar": "\"rapid\" كلمة من تعريف tachypnea (Rapid breathing)، مش معنى tachy-. معنى tachy- على السلايد: rapid (L4·s5).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q576",
-  "resp": "slow",
-  "why": "meaning of a part of the term",
+  "id": "q735",
+  "resp": "no mistake",
+  "why": "P11 no mistake",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -meter (instrument for measuring, L5·s3) لـ metry. الصح: metry = measurement. الباقي صح. → Measurement of vision for glasses",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q735",
+  "resp": "metry = measurement",
+  "why": "P11 correct",
   "py": {
    "ok": true,
    "code": null,
@@ -404,7 +455,7 @@
   }
  },
  {
-  "id": "q1196",
+  "id": "q1189",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
@@ -416,7 +467,7 @@
   }
  },
  {
-  "id": "q1196",
+  "id": "q1189",
   "resp": "No mistake",
   "why": "P11 correct",
   "py": {
@@ -428,20 +479,20 @@
   }
  },
  {
-  "id": "q586",
+  "id": "q575",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -oid (similar to, L5·s8) لـ ive. الصح: ive = pertaining to. الباقي صح. → After a surgical operation",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى olig/o (few or deficiency of, L4·s6) لـ pan. الصح: pan = all. الباقي صح. → Total paralysis",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q586",
-  "resp": "ive = pertaining to",
+  "id": "q575",
+  "resp": "pan = all",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -452,20 +503,20 @@
   }
  },
  {
-  "id": "q366",
+  "id": "q022",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى ex/o (away from, outside, L3·s41) لـ endo. الصح: endo = in, within. الباقي صح. → Device for viewing the inside of a cavity or organ",
-   "credit": 0,
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q366",
-  "resp": "endo = in, within",
+  "id": "q022",
+  "resp": "No mistake",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -476,32 +527,8 @@
   }
  },
  {
-  "id": "q1207",
-  "resp": "no mistake",
-  "why": "P11 no mistake",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -paresis (paralysis (partial weakness), L8·s8) لـ phobia. الصح: phobia = persistent irrational fear or pathological fear. الباقي صح. → Abnormal sensitivity to light",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q1207",
-  "resp": "phobia = persistent irrational fear or pathological fear",
-  "why": "P11 correct",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q916",
-  "resp": "Increase in severity of a disease with aggravation of symptoms",
+  "id": "q122",
+  "resp": "yellow",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -512,20 +539,20 @@
   }
  },
  {
-  "id": "q916",
-  "resp": "A mark; objective evidence of disease that can be seen or verified by an examiner",
+  "id": "q122",
+  "resp": "out, outside",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت A mark; objective evidence of disease that can be seen or verified by an examiner، بس المطلوب Increase in severity of a disease with aggravation of symptoms. معنى Exacerbation على السلايد: Increase in severity of a disease with aggravation of symptoms (L7·s5).",
+   "ar": "اخترت out, outside، بس المطلوب yellow. xanth/o معناها yellow — مثال السلايد: Xanthoma = Yellow raised area on the skin (L3·s37).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q1074",
-  "resp": "pituitary gland",
+  "id": "q633",
+  "resp": "A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -536,20 +563,20 @@
   }
  },
  {
-  "id": "q1074",
-  "resp": "secrete",
+  "id": "q633",
+  "resp": "Most often a combining vowel is inserted between two roots even when the second root begins with a vowel.",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "secrete دا معنى crine (L8·s10). الإجابة هنا: pituitar = pituitary gland (L8·s10).",
+   "ar": "اخترت Most often a combining vowel is inserted between two roots even when the second root begins with a vowel.، بس المطلوب A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.. Optometry: القاعدة 1 — A combining vowel is used to join root to root as well as to any suffix beginning with a consonant. (L2·s10)",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q014",
-  "resp": "Suffix",
+  "id": "q016",
+  "resp": "Combining vowel",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -560,31 +587,55 @@
   }
  },
  {
-  "id": "q014",
+  "id": "q016",
   "resp": "Prefix",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت Prefix، بس المطلوب Suffix. ده تعريف الـ Suffix (L1). (L1·s11)",
+   "ar": "اخترت Prefix، بس المطلوب Combining vowel. ده تعريف الـ Combining vowel (L1). (L1·s12)",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q769",
+  "id": "q1273",
+  "resp": true,
+  "why": "tf true",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q1273",
+  "resp": false,
+  "why": "tf false",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "صح. معنى Diplopia على السلايد: Double vision (the perception of two images of a single object) (L9·s8). صح. معنى Diplopia على السلايد: Double vision (the perception of two images of a single object) (L9·s8).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q1271",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "The specialist for Gynecology is the Gynecologist. غلط. Urologist هو أخصائي Urology. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8).",
+   "ar": "Pneumonia means \"Inflammation in the lung caused by infection from bacteria, viruses, fungi, or parasites, or resulting from aspiration of chemicals\". غلط. \"Inflammation of the bronchi\" معنى Bronchitis. معنى Pneumonia على السلايد: Inflammation in the lung caused by infection from bacteria, viruses, fungi, or parasites, or resulting from aspiration of chemicals (L9·s14).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q769",
+  "id": "q1271",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -596,19 +647,19 @@
   }
  },
  {
-  "id": "q773",
+  "id": "q1266",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "The specialist for Gastroenterology is the Gastroenterologist. غلط. Colon and rectal surgeon هو أخصائي Colon and rectal surgery (Colorectal surgery). تخصص Gastroenterology — الأخصائي اسمه Gastroenterologist (L6·s5).",
+   "ar": "Asthma means \"Chronic inflammatory disease of the airways caused by a spasm of the bronchial tubes or by swelling of their mucous membrane, and characterized by episodes of wheezing, breathlessness, chest tightness, and coughing, especially at night or in the early morning\". غلط. \"Inflammation of the bronchi\" معنى Bronchitis. معنى Asthma على السلايد: Chronic inflammatory disease of the airways caused by a spasm of the bronchial tubes or by swelling of their mucous membrane, and characterized by episodes of wheezing, breathlessness, chest tightness, and coughing, especially at night or in the early morning (L9·s14).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q773",
+  "id": "q1266",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -620,34 +671,10 @@
   }
  },
  {
-  "id": "q158",
-  "resp": true,
-  "why": "tf true",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "endo = in, within; \"out, outside\" is ecto. غلط: endo = in, within، و \"out, outside\" دي ecto (L3·s40). endo معناها in, within — مثال السلايد: Endoscope = Device for viewing the inside of a cavity or organ (L3·s41).",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q158",
-  "resp": false,
-  "why": "tf false",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q893",
+  "id": "q369",
   "resp": [
-   "Psychiatry",
-   "Psychiatrist"
+   "bi",
+   "two, twice"
   ],
   "why": "typed2 right",
   "py": {
@@ -660,16 +687,16 @@
   }
  },
  {
-  "id": "q893",
+  "id": "q369",
   "resp": [
-   "Psychiatry",
+   "bi",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: Psychiatrist. تخصص Psychiatry — الأخصائي اسمه Psychiatrist (L6·s6).",
+   "ar": "المعنى في السلايد: two, twice. bi = two, twice (L3·s26)؛ الباقي (per, trans, dia) = through. نفس الجزء في: bicuspid (L3·s26)، dialysis (L3·s38).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -677,13 +704,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: Psychiatrist. تخصص Psychiatry — الأخصائي اسمه Psychiatrist (L6·s6)."
+     "ar": "المعنى في السلايد: two, twice. bi = two, twice (L3·s26)؛ الباقي (per, trans, dia) = through. نفس الجزء في: bicuspid (L3·s26)، dialysis (L3·s38)."
     }
    ]
   }
  },
  {
-  "id": "q893",
+  "id": "q369",
   "resp": [
    "",
    ""
@@ -692,7 +719,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: Psychiatry. تخصص Psychiatry — الأخصائي اسمه Psychiatrist (L6·s6).",
+   "ar": "الإجابة: bi. bi = two, twice (L3·s26)؛ الباقي (per, trans, dia) = through.",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -700,22 +727,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: Psychiatry. تخصص Psychiatry — الأخصائي اسمه Psychiatrist (L6·s6)."
+     "ar": "الإجابة: bi. bi = two, twice (L3·s26)؛ الباقي (per, trans, dia) = through."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: Psychiatrist. تخصص Psychiatry — الأخصائي اسمه Psychiatrist (L6·s6)."
+     "ar": "الإجابة: two, twice. bi = two, twice (L3·s26)؛ الباقي (per, trans, dia) = through."
     }
    ]
   }
  },
  {
-  "id": "q889",
+  "id": "q885",
   "resp": [
-   "Gynecology",
-   "Gynecologist"
+   "Ophthalmology",
+   "Ophthalmologist"
   ],
   "why": "typed2 right",
   "py": {
@@ -728,16 +755,16 @@
   }
  },
  {
-  "id": "q889",
+  "id": "q885",
   "resp": [
-   "Gynecology",
+   "Ophthalmology",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: Gynecologist. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8).",
+   "ar": "المعنى في السلايد: Ophthalmologist. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -745,13 +772,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: Gynecologist. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8)."
+     "ar": "المعنى في السلايد: Ophthalmologist. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7)."
     }
    ]
   }
  },
  {
-  "id": "q889",
+  "id": "q885",
   "resp": [
    "",
    ""
@@ -760,7 +787,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: Gynecology. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8).",
+   "ar": "الإجابة: Ophthalmology. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -768,22 +795,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: Gynecology. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8)."
+     "ar": "الإجابة: Ophthalmology. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: Gynecologist. تخصص Gynecology — الأخصائي اسمه Gynecologist (L6·s8)."
+     "ar": "الإجابة: Ophthalmologist. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q900",
   "resp": [
-   "-gram",
-   "a record of data"
+   "Anesthesiology",
+   "Anesthesiologist"
   ],
   "why": "typed2 right",
   "py": {
@@ -796,16 +823,16 @@
   }
  },
  {
-  "id": "q732",
+  "id": "q900",
   "resp": [
-   "-gram",
+   "Anesthesiology",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3).",
+   "ar": "المعنى في السلايد: Anesthesiologist. تخصص Anesthesiology — الأخصائي اسمه Anesthesiologist (L6·s3).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -813,13 +840,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3)."
+     "ar": "المعنى في السلايد: Anesthesiologist. تخصص Anesthesiology — الأخصائي اسمه Anesthesiologist (L6·s3)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q900",
   "resp": [
    "",
    ""
@@ -828,7 +855,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small.",
+   "ar": "الإجابة: Anesthesiology. تخصص Anesthesiology — الأخصائي اسمه Anesthesiologist (L6·s3).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -836,24 +863,137 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: Anesthesiology. تخصص Anesthesiology — الأخصائي اسمه Anesthesiologist (L6·s3)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: Anesthesiologist. تخصص Anesthesiology — الأخصائي اسمه Anesthesiologist (L6·s3)."
     }
    ]
   }
  },
  {
-  "id": "q717",
+  "id": "q1216",
   "resp": [
    "",
-   "tonsill=tonsils",
-   "ectomy=excision, surgical removal",
-   "Excision of the tonsils"
+   "cortic=outer portion of the brain, cerebral cortex",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the cerebral cortex and spinal cord"
+  ],
+  "why": "analyze right",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 5,
+   "max": 5,
+   "firstWrong": null,
+   "notes": []
+  }
+ },
+ {
+  "id": "q1216",
+  "resp": [
+   "",
+   "cortic=pain",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the cerebral cortex and spinal cord"
+  ],
+  "why": "analyze wrong meaning",
+  "py": {
+   "ok": false,
+   "code": "E5",
+   "ar": "Root: المعنى في السلايد: outer portion of the brain, cerebral cortex. التحليل زي السلايد: Corticospinal = cortic (outer portion of the brain, cerebral cortex) + spin + al (pertaining to) → Pertaining to the cerebral cortex and spinal cord (L8·s7) نفس الجزء في: skeletal (L5·s8).",
+   "credit": 4,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E5",
+     "ar": "Root: المعنى في السلايد: outer portion of the brain, cerebral cortex. التحليل زي السلايد: Corticospinal = cortic (outer portion of the brain, cerebral cortex) + spin + al (pertaining to) → Pertaining to the cerebral cortex and spinal cord (L8·s7) نفس الجزء في: skeletal (L5·s8)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "q1216",
+  "resp": [
+   "",
+   "xyz=outer portion of the brain, cerebral cortex",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the cerebral cortex and spinal cord"
+  ],
+  "why": "analyze wrong part",
+  "py": {
+   "ok": false,
+   "code": "E2",
+   "ar": "Root: التقسيم زي السلايد — cortic = outer portion of the brain, cerebral cortex",
+   "credit": 4,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E2",
+     "ar": "Root: التقسيم زي السلايد — cortic = outer portion of the brain, cerebral cortex"
+    }
+   ]
+  }
+ },
+ {
+  "id": "q1216",
+  "resp": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "why": "analyze empty",
+  "py": {
+   "ok": false,
+   "code": "E6",
+   "ar": "Root: التقسيم زي السلايد — cortic = outer portion of the brain, cerebral cortex",
+   "credit": 1,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E6",
+     "ar": "Root: التقسيم زي السلايد — cortic = outer portion of the brain, cerebral cortex"
+    },
+    {
+     "field": "Root",
+     "code": "E6",
+     "ar": "Root: التقسيم زي السلايد — spin (meaning not on the slides — part only)"
+    },
+    {
+     "field": "Suffix",
+     "code": "E6",
+     "ar": "Suffix: التقسيم زي السلايد — al = pertaining to"
+    },
+    {
+     "field": "Medical meaning",
+     "code": "E6",
+     "ar": "Medical meaning زي السلايد: Pertaining to the cerebral cortex and spinal cord"
+    }
+   ]
+  }
+ },
+ {
+  "id": "q1213",
+  "resp": [
+   "mega=large, abnormally large",
+   "kary=nucleus",
+   "cyte=",
+   "Cell of large nucleus"
   ],
   "why": "analyze right",
   "py": {
@@ -867,57 +1007,57 @@
   }
  },
  {
-  "id": "q717",
+  "id": "q1213",
   "resp": [
-   "",
-   "tonsill=pain",
-   "ectomy=excision, surgical removal",
-   "Excision of the tonsils"
+   "mega=pain",
+   "kary=nucleus",
+   "cyte=",
+   "Cell of large nucleus"
   ],
   "why": "analyze wrong meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "Root: المعنى في السلايد: tonsils. التحليل زي السلايد: Tonsillectomy = tonsill (tonsils) + ectomy (excision, surgical removal) → Excision of the tonsils (L5·s5)",
+   "ar": "Prefix: المعنى في السلايد: large, abnormally large. التحليل زي السلايد: Megakaryocyte = mega (large, abnormally large) + kary (nucleus) + cyte → Cell of large nucleus (L8·s3) نفس الجزء في: megabladder (L3·s33).",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Root",
+   "firstWrong": "Prefix",
    "notes": [
     {
-     "field": "Root",
+     "field": "Prefix",
      "code": "E5",
-     "ar": "Root: المعنى في السلايد: tonsils. التحليل زي السلايد: Tonsillectomy = tonsill (tonsils) + ectomy (excision, surgical removal) → Excision of the tonsils (L5·s5)"
+     "ar": "Prefix: المعنى في السلايد: large, abnormally large. التحليل زي السلايد: Megakaryocyte = mega (large, abnormally large) + kary (nucleus) + cyte → Cell of large nucleus (L8·s3) نفس الجزء في: megabladder (L3·s33)."
     }
    ]
   }
  },
  {
-  "id": "q717",
+  "id": "q1213",
   "resp": [
-   "",
-   "xyz=tonsils",
-   "ectomy=excision, surgical removal",
-   "Excision of the tonsils"
+   "xyz=large, abnormally large",
+   "kary=nucleus",
+   "cyte=",
+   "Cell of large nucleus"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Root: التقسيم زي السلايد — tonsill = tonsils",
+   "ar": "Prefix: التقسيم زي السلايد — mega = large, abnormally large",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Root",
+   "firstWrong": "Prefix",
    "notes": [
     {
-     "field": "Root",
+     "field": "Prefix",
      "code": "E2",
-     "ar": "Root: التقسيم زي السلايد — tonsill = tonsils"
+     "ar": "Prefix: التقسيم زي السلايد — mega = large, abnormally large"
     }
    ]
   }
  },
  {
-  "id": "q717",
+  "id": "q1213",
   "resp": [
    "",
    "",
@@ -928,36 +1068,41 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Root: التقسيم زي السلايد — tonsill = tonsils",
-   "credit": 1,
+   "ar": "Prefix: التقسيم زي السلايد — mega = large, abnormally large",
+   "credit": 0,
    "max": 4,
-   "firstWrong": "Root",
+   "firstWrong": "Prefix",
    "notes": [
+    {
+     "field": "Prefix",
+     "code": "E6",
+     "ar": "Prefix: التقسيم زي السلايد — mega = large, abnormally large"
+    },
     {
      "field": "Root",
      "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — tonsill = tonsils"
+     "ar": "Root: التقسيم زي السلايد — kary = nucleus"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — ectomy = excision, surgical removal"
+     "ar": "Suffix: التقسيم زي السلايد — cyte (meaning not on the slides — part only)"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Excision of the tonsils"
+     "ar": "Medical meaning زي السلايد: Cell of large nucleus"
     }
    ]
   }
  },
  {
-  "id": "q711",
+  "id": "q1214",
   "resp": [
-   "",
-   "opt=vision",
-   "metry=measurement",
-   "Measurement of vision for glasses"
+   "supra=",
+   "cerebell=cerebellum",
+   "ar=pertaining to",
+   "Above the cerebellum"
   ],
   "why": "analyze right",
   "py": {
@@ -971,99 +1116,14 @@
   }
  },
  {
-  "id": "q711",
+  "id": "q1214",
   "resp": [
-   "",
-   "opt=pain",
-   "metry=measurement",
-   "Measurement of vision for glasses"
+   "supra=pain",
+   "cerebell=cerebellum",
+   "ar=pertaining to",
+   "Above the cerebellum"
   ],
   "why": "analyze wrong meaning",
-  "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "Root: المعنى في السلايد: vision. التحليل زي السلايد: Optometry = opt (vision) + metry (measurement) → Measurement of vision for glasses (L5·s3)",
-   "credit": 3,
-   "max": 4,
-   "firstWrong": "Root",
-   "notes": [
-    {
-     "field": "Root",
-     "code": "E5",
-     "ar": "Root: المعنى في السلايد: vision. التحليل زي السلايد: Optometry = opt (vision) + metry (measurement) → Measurement of vision for glasses (L5·s3)"
-    }
-   ]
-  }
- },
- {
-  "id": "q711",
-  "resp": [
-   "",
-   "xyz=vision",
-   "metry=measurement",
-   "Measurement of vision for glasses"
-  ],
-  "why": "analyze wrong part",
-  "py": {
-   "ok": false,
-   "code": "E2",
-   "ar": "Root: التقسيم زي السلايد — opt = vision",
-   "credit": 3,
-   "max": 4,
-   "firstWrong": "Root",
-   "notes": [
-    {
-     "field": "Root",
-     "code": "E2",
-     "ar": "Root: التقسيم زي السلايد — opt = vision"
-    }
-   ]
-  }
- },
- {
-  "id": "q711",
-  "resp": [
-   "",
-   "",
-   "",
-   ""
-  ],
-  "why": "analyze empty",
-  "py": {
-   "ok": false,
-   "code": "E6",
-   "ar": "Root: التقسيم زي السلايد — opt = vision",
-   "credit": 1,
-   "max": 4,
-   "firstWrong": "Root",
-   "notes": [
-    {
-     "field": "Root",
-     "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — opt = vision"
-    },
-    {
-     "field": "Suffix",
-     "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — metry = measurement"
-    },
-    {
-     "field": "Medical meaning",
-     "code": "E6",
-     "ar": "Medical meaning زي السلايد: Measurement of vision for glasses"
-    }
-   ]
-  }
- },
- {
-  "id": "q718",
-  "resp": [
-   "",
-   "lapar=abdomen",
-   "tomy=incision, cutting",
-   "Surgical incision of the abdominal wall"
-  ],
-  "why": "analyze right",
   "py": {
    "ok": true,
    "code": null,
@@ -1075,57 +1135,32 @@
   }
  },
  {
-  "id": "q718",
+  "id": "q1214",
   "resp": [
-   "",
-   "lapar=pain",
-   "tomy=incision, cutting",
-   "Surgical incision of the abdominal wall"
-  ],
-  "why": "analyze wrong meaning",
-  "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "Root: المعنى في السلايد: abdomen. التحليل زي السلايد: Laparotomy = lapar (abdomen) + tomy (incision, cutting) → Surgical incision of the abdominal wall (L5·s6)",
-   "credit": 3,
-   "max": 4,
-   "firstWrong": "Root",
-   "notes": [
-    {
-     "field": "Root",
-     "code": "E5",
-     "ar": "Root: المعنى في السلايد: abdomen. التحليل زي السلايد: Laparotomy = lapar (abdomen) + tomy (incision, cutting) → Surgical incision of the abdominal wall (L5·s6)"
-    }
-   ]
-  }
- },
- {
-  "id": "q718",
-  "resp": [
-   "",
-   "xyz=abdomen",
-   "tomy=incision, cutting",
-   "Surgical incision of the abdominal wall"
+   "xyz=",
+   "cerebell=cerebellum",
+   "ar=pertaining to",
+   "Above the cerebellum"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Root: التقسيم زي السلايد — lapar = abdomen",
+   "ar": "Prefix: التقسيم زي السلايد — supra (meaning not on the slides — part only)",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Root",
+   "firstWrong": "Prefix",
    "notes": [
     {
-     "field": "Root",
+     "field": "Prefix",
      "code": "E2",
-     "ar": "Root: التقسيم زي السلايد — lapar = abdomen"
+     "ar": "Prefix: التقسيم زي السلايد — supra (meaning not on the slides — part only)"
     }
    ]
   }
  },
  {
-  "id": "q718",
+  "id": "q1214",
   "resp": [
    "",
    "",
@@ -1136,25 +1171,30 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Root: التقسيم زي السلايد — lapar = abdomen",
-   "credit": 1,
+   "ar": "Prefix: التقسيم زي السلايد — supra (meaning not on the slides — part only)",
+   "credit": 0,
    "max": 4,
-   "firstWrong": "Root",
+   "firstWrong": "Prefix",
    "notes": [
+    {
+     "field": "Prefix",
+     "code": "E6",
+     "ar": "Prefix: التقسيم زي السلايد — supra (meaning not on the slides — part only)"
+    },
     {
      "field": "Root",
      "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — lapar = abdomen"
+     "ar": "Root: التقسيم زي السلايد — cerebell = cerebellum"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — tomy = incision, cutting"
+     "ar": "Suffix: التقسيم زي السلايد — ar = pertaining to"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Surgical incision of the abdominal wall"
+     "ar": "Medical meaning زي السلايد: Above the cerebellum"
     }
    ]
   }

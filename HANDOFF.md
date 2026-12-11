@@ -115,8 +115,21 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - Checks: check_content PASS; L1–L7 identical to the previous commit (`.render/diff_l17.py`); parity 74/74 +
   L8 sweep 1150/1150 (`.render/parity_lec.py 8` + `.render/gp_lec.js 8`); PDF + site build OK; Playwright 26/26 online.
 
+## Phase 2 · L09 "Eye and vision; the respiratory system" (done, committed: "add L09 Eye and vision; the respiratory system")
+- Word-part sections: `l9eye` p3 (3), `l9esuf` p3 (2), `l9tear` p4 (3), `l9struct` p5–6 (12), `l9lung` p10 (4),
+  `l9resp` p11 (7), `l9pnea` p12 (1 row, -pnea with its 8 example terms) = 32 rows.
+- Glossary tables (new names, questions like L07 "disease"): `eyediag` p8 (4), `respsym` p13 (5), `respdiag` p14 (5).
+  bank.py: every table other than abbrev/idiom is treated like "disease"; app.html/build_pdf.js fall back to the
+  "disease" columns; flashcards use the "Disease terms" kind. L07 renders as before.
+- Analysis: only p7 Miosis, Mydriasis (worked on the slide); other examples have no colour split (DECISIONS L09-2).
+- Slide typo "Pharng/o" (p11): accepted with pharyng/o; bank.py TYPO_PARTS keeps typo parts out of MCQ wrong options.
+- Look-alike group "Pharng/o · Laryng/o". scler/o has its own L9 row (sclera) beside L3's (hard), with a note.
+- 126 questions q1217–q1342 (frozen). max = 4 (WARN, rule B). Counts `.render/L09/counts.md`; spot-check
+  `.render/L09/spotcheck.md` (seed 20261214, 10/10 PASS).
+- Checks: check_content PASS; L1–L7 identical; parity 76/76 + L9 sweep 1164/1164; builds OK; Playwright 26/26 online.
+
 ## Next step
-- L09 (overnight run): steps A–I per OVERNIGHT_RULES.md.
+- L10 (overnight run): steps A–I per OVERNIGHT_RULES.md. L10 has some pages with a text layer: still render and look.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

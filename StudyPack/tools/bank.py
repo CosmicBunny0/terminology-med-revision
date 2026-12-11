@@ -163,6 +163,8 @@ def build(B):
         """two rows that are safe as each other's distractor / swap partner."""
         return a is not b and not B.row_near(a, b)
 
+    TYPO_PARTS = {re.sub(r"\s*\(.*\)$", "", t[1]).lower() for t in D.SLIDE_TYPOS if t[3] == "accept"}
+
     def neighbours(r, n, need=lambda o: True):
         """look-alike group first, then same slide table, then same lecture & kind — mutually distinct."""
         g = look_of(r) or []
@@ -170,7 +172,8 @@ def build(B):
                  [o for o in ROWS if o["lec"] == r["lec"] and o["kind"] == r["kind"]]]
         out = []
         for i, pool in enumerate(pools):
-            cands = [o for o in pool if distinct(r, o) and need(o) and o not in out and o["sid"] != "numchart"]
+            # a part printed with a slide typo (L9 "Pharng/o") is never a wrong option
+            cands = [o for o in pool if distinct(r, o) and need(o) and o not in out and o["sid"] != "numchart" and o["part"].lower() not in TYPO_PARTS]
             rng.shuffle(cands)
             for o in cands:
                 if len(out) == n: break
@@ -725,7 +728,7 @@ def build(B):
         evd, tag, rf = [gl_ev(g)], ["gl:" + g["term"].lower()], ref(g["lec"], g["slide"])
         same = [o for o in GLS if o is not g and o["table"] == g["table"]]
         acc = [a.lower() for a in g["accept"]]
-        if g["table"] == "disease":
+        if g["table"] not in ("abbrev", "idiom"):   # disease and every later Term | Meaning table
             ar = f"معنى {g['term']} على السلايد: {M(g['meaning'])} ({rf})."
             add(g["lec"], "typed", "P13", "hard", "reverse", f"Write the term: …… means \"{M(g['meaning'])}\".", g["term"], acc, evd, tag, ar, "GLd:0",
                 term=g["term"], errorMap=gl_emap(g))

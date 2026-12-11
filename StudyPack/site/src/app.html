@@ -513,7 +513,7 @@ DATA.sections.forEach(s => s.rows.forEach(r => {
 DATA.plurals.forEach(p => { const c = { id: `pl:${p.singular}`, kind: "plural", lec: p.lec, slide: p.slide, sec: "Plurals", ...p }; CARDS.push(c); CARD[c.id] = c; SEC_OF[c.id] = "Plurals"; });
 DATA.analysis.forEach(a => { const c = { id: `an:${a.term}`, kind: "analysis", lec: a.lec, slide: a.slide, sec: "Word analysis", ...a }; CARDS.push(c); CARD[c.id] = c; SEC_OF[c.id] = "Word analysis (L" + a.lec + ")"; });
 DATA.specialties.forEach(s => { const c = { ...s, kind: "specialty", sec: "Physicians' specialty" }; CARDS.push(c); CARD[c.id] = c; SEC_OF[c.id] = "Physicians' specialty (L" + s.lec + ")"; });
-(DATA.glossary || []).forEach(g => { const t = DATA.glossaryTables[g.table], c = { ...g, kind: g.table, sec: t }; CARDS.push(c); CARD[c.id] = c; SEC_OF[c.id] = t + " (L" + g.lec + ")"; });
+(DATA.glossary || []).forEach(g => { const t = DATA.glossaryTables[g.table], c = { ...g, kind: ["abbrev", "idiom"].includes(g.table) ? g.table : "disease", sec: t }; CARDS.push(c); CARD[c.id] = c; SEC_OF[c.id] = t + " (L" + g.lec + ")"; });
 
 /* Leitner boxes: {id: {b, t}} */
 const boxes = () => store.get("boxes", {});
@@ -620,13 +620,13 @@ function specialtyBlock(list) {
 /* glossary tables (L07+): Term | Meaning (+ Example / Medical term), as printed on the slide */
 const GL_COLS = { disease: ["Term", "Meaning"], abbrev: ["Abbreviation", "Meaning", "Example"], idiom: ["Idiom", "Meaning", "Medical term", "Example"] };
 function glossaryBlock(list) {
-  return Object.keys(GL_COLS).map(t => {
-    const rows = list.filter(g => g.table === t);
+  return Object.keys(DATA.glossaryTables).map(t => {
+    const rows = list.filter(g => g.table === t), base = GL_COLS[t] ? t : "disease";   // later Term | Meaning tables look like "disease"
     if (!rows.length) return "";
     const tap = (g, v, what) => `<span class="m" tabindex="0" role="button" aria-label="${what} of ${esc(g.term)}, tap to reveal">${esc(v)}</span>`;
-    return `<details class="sec" data-sec="gl-${t}"><summary><h3>${esc(DATA.glossaryTables[t])} (${rows.length})</h3>${ref(rows[0].lec, rows[0].slide === rows[rows.length - 1].slide ? rows[0].slide : `${rows[0].slide}–${rows[rows.length - 1].slide}`)}</summary><div class="secbody"><div class="tblwrap"><table class="tbl"><thead><tr>${GL_COLS[t].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${
+    return `<details class="sec" data-sec="gl-${t}"><summary><h3>${esc(DATA.glossaryTables[t])} (${rows.length})</h3>${ref(rows[0].lec, rows[0].slide === rows[rows.length - 1].slide ? rows[0].slide : `${rows[0].slide}–${rows[rows.length - 1].slide}`)}</summary><div class="secbody"><div class="tblwrap"><table class="tbl"><thead><tr>${GL_COLS[base].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${
       rows.map(g => `<tr data-gl="${esc(t)}"><td class="c-part"><b>${esc(g.term)}</b><span class="note">slide ${esc(g.slide)}</span></td><td class="c-m">${tap(g, g.meaning, "Meaning")}</td>${
-        t === "idiom" ? `<td class="c-m">${g.medical ? tap(g, g.medical, "Medical term") : '<span class="muted">—</span>'}</td>` : ""}${t !== "disease" ? `<td class="c-ex">${esc(g.example)}</td>` : ""}</tr>`).join("")
+        t === "idiom" ? `<td class="c-m">${g.medical ? tap(g, g.medical, "Medical term") : '<span class="muted">—</span>'}</td>` : ""}${base !== "disease" ? `<td class="c-ex">${esc(g.example)}</td>` : ""}</tr>`).join("")
     }</tbody></table></div></div></details>`;
   }).join("");
 }

@@ -20,6 +20,7 @@ META = {
         {"lec": 6, "file": "06 - Lecture 06 - Suffixes and Medical Specialties.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 10},
         {"lec": 7, "file": "07 - Lecture 07 - Disease Terms and Pharmaceutical Abbreviations.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 21},
         {"lec": 8, "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf", "by": "Made by Assoc. Prof. Amira A. ALgazar · edited by Dr. Hagar Belal Ahmad", "pages": 10},
+        {"lec": 9, "file": "09 - Lecture 09 - Eye and Vision.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 14},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -39,6 +40,7 @@ META = {
         {"lec": 6, "title": "Fields of medical practice: physicians' specialty"},
         {"lec": 7, "title": "Medical terms related to disease, pharmacy abbreviations, medical idioms"},
         {"lec": 8, "title": "Roots: cells & tissues, nervous system, endocrine system; nervous-system suffixes"},
+        {"lec": 9, "title": "Eye and vision; the respiratory system"},
     ],
 }
 
@@ -393,6 +395,48 @@ SECTIONS = [
         ["adrenocortico/o", "adrenal cortex", "adrenocortical", "Pertaining to the adrenal Cortex", "Printed “Adrenocortico/o” on the slide."],
         ["insul/o", "pancreatic islets", "insulin", "Hormone secreted by the islet cells"],
         ["thyr/o, thyroid/o", "thyroid gland", "thyrolytic", "Destructive to the thyroid tissue"]]),
+    # ---------- L9 EYE & RESPIRATORY ROOTS / SUFFIXES (content/transcripts/L09.md; rows lower-cased like L3–L5) ----------
+    S("l9eye", 9, "L9 p3", "root", "Roots pertaining to the eye or vision", [
+        ["opt/o", "eye, vision", "optometer", "Instrument for measuring the refractive power of the eye"],
+        ["ocul/o", "eye", "ocular", "Pertaining to the eye"],
+        ["ophthalm/o", "eye", "exophthalmosis", "Protrusion of the eyeball"]]),
+    S("l9esuf", 9, "L9 p3", "suffix", "Suffix pertaining to the eye or vision", [
+        ["-opia", "eye, vision", "anopia", "Absence of vision (Blindness)"],
+        ["-opsia", "vision", "heteropsia", "Unequal vision in the two eyes"]]),
+    S("l9tear", 9, "L9 p4", "root", "Roots pertaining to tears and the lacrimal apparatus", [
+        ["lacrim/o", "tear, lacrimal apparatus", "nasolacrimal", "Pertaining to the nose and lacrimal apparatus."],
+        ["dacry/o", "tear, lacrimal apparatus", "dacryostenosis", "Narrowing of a lacrimal duct."],
+        ["dacryocyst/o", "lacrimal sac", "dacryocystitis", "Inflammation of the lacrimal sac."]]),
+    S("l9struct", 9, "L9 p5–6", "root", "Roots pertaining to the eye structure", [
+        ["palpebr/o", "eyelid", "palpebral", "Pertaining to an eyelid"],
+        ["blephar/o", "eyelid", "blepharoptosis", "Dropping to an eyelid"],
+        ["scler/o", "sclera", "episclera", "Outermost layer of the sclera", "Also on L3 p20 with another meaning: scler/o = hard (sclerosis)."],
+        ["conjunctiv/o", "conjunctiva", "conjunctivitis", "Inflammation of the conjunctiva"],
+        ["corneo", "cornea", "corneal", "Pertaining to the cornea", "The slide prints “Corneo” with no slash."],
+        ["kerat/o", "cornea", "keratoplasty", "Plastic repair of the cornea, corneal transplant"],
+        ["ir, irit/o, irid/o", "iris", "iridoschisis", "Separation of the iris into two layers."],
+        ["pupill/o", "pupil", "pupillary", "Pertaining to the pupil."],
+        ["lent/i", "lens", "lenticonus", "Conical protrusion of the lens."],
+        ["phak/o, phac/o", "lens", "phacolysis", "Destruction of the eye lens."],
+        ["retin/o", "retina", "retinopathy", "Any disease of the retina."],
+        ["cycl/o", "ciliary body or ciliary muscle", "cycloplegia", "Paralysis of the ciliary muscle."]]),
+    S("l9lung", 9, "L9 p10", "root", "Roots pertaining to lung and breathing", [
+        ["pneum/o, pneumon/o, pneumat/o", "respiration, lung, air, gas", "pneumonectomy", "Excision of lung tissues"],
+        ["pulm/o, pulmon/o", "lungs", "pulmonary", "Pertaining to the lungs"],
+        ["spir/o", "breathing", "spirometer", "Instrument for measuring breathing volumes"],
+        ["or", "mouth", "oral", "Related to mouth", "The slide prints “Or” with no combining form."]]),
+    S("l9resp", 9, "L9 p11", "root", "Roots pertaining to respiratory system structure", [
+        ["nas/o", "nose", "paranasal", "Near the nose"],
+        ["rhin/o", "nose", "rhinorrhea", "Discharge from the nose"],
+        ["pharng/o", "pharynx", "pharyngeal", "Pertaining to the pharynx", "The slide prints the root “Pharng/o”; pharyng/o is accepted too."],
+        ["laryng/o", "larynx", "laryngoscope", "Endoscope for examination of the larynx"],
+        ["trachea/o", "trachea", "tracheotomy", "Incision of the trachea"],
+        ["broncho/o, bronch/i", "bronchus", "bronchospasm", "Sudden contraction or tightening of bronchial muscle"],
+        ["alveol/o", "alveoli", "alveolitis", "Inflammation of the alveoli"]]),
+    S("l9pnea", 9, "L9 p12", "suffix", "The combining suffix -pnea", [
+        ["-pnea", "breathing", "apnea · bradypnea · tachypnea · hypopnea · hyperpnea · dyspnea · eupnea · orthopnea",
+         "Inability to breathe or absence of breathing · Slow breathing · Fast breathing · Shallow breathing · Increased rate and depth of breathing"
+         " · Difficulty breathing · Normal breathing · Ability to breathe only in an upright position"]]),
 ]
 
 # ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
@@ -439,7 +483,10 @@ SP_WIDER = {"Neurology": "Neurological surgery"}
 # ---------- GLOSSARY TABLES (L07+: Term | Meaning tables with no word parts) ----------
 # GL(lec, page, table, term as printed, [other accepted forms], meaning as printed, example=slide example, medical=slide "Medical terminology")
 # table: "disease" (Term | Meaning), "abbrev" (Abbreviation | Meaning | Example), "idiom" (idiom slide: Meaning + Medical terminology)
-GL_TABLES = {"disease": "Medical terms related to disease", "abbrev": "Pharmacy abbreviations", "idiom": "Medical idioms"}
+GL_TABLES = {"disease": "Medical terms related to disease", "abbrev": "Pharmacy abbreviations", "idiom": "Medical idioms",
+             # L9+: more Term | Meaning tables (questions as "disease")
+             "eyediag": "Diagnostic terms related to eye", "respsym": "Symptomatic terms related to respiratory system",
+             "respdiag": "Diagnostic terms related to respiratory system"}
 
 
 def GL(lec, page, table, term, accept, meaning, example=None, medical=None):
@@ -514,13 +561,30 @@ GLOSSARY = [
        medical="Hereditary / Familial", example="Diabetes runs in my family."),
     GL(7, 21, "idiom", "Feel faint", [], "To feel as if you are about to lose consciousness or faint. It may be accompanied by dizziness, weakness, blurred vision, or sweating.",
        medical="Presyncope (Near-syncope)", example="She felt faint after standing in the hot sun for a long time."),
+    # L09 pages 8 (eye diagnostic), 13 (respiratory symptomatic), 14 (respiratory diagnostic); see content/transcripts/L09.md
+    GL(9, 8, "eyediag", "Diplopia", [], "Double vision (the perception of two images of a single object)."),
+    GL(9, 8, "eyediag", "Intraocular pressure", [], "(IOP) is the fluid pressure inside the eye—the force exerted by the fluids (mainly aqueous humor) within the eyeball against its walls. This pressure is necessary for maintaining the shape of the eye and its proper functioning."),
+    GL(9, 8, "eyediag", "Glaucoma", [], "Is a group of eye conditions characterized by damage to the optic nerve, commonly associated with increased intraocular pressure, which can lead to vision loss and blindness if untreated."),
+    GL(9, 8, "eyediag", "Cataract", [], "A pathological condition in which the lens of the eye becomes cloudy, leading to visual impairment."),
+    GL(9, 13, "respsym", "Hyperventilation", [], "The process of excessive breathing."),
+    GL(9, 13, "respsym", "Hypoventilation", [], "The process of deficient breathing."),
+    GL(9, 13, "respsym", "Hypoxemia", [], "Low oxygen level in the blood."),
+    GL(9, 13, "respsym", "Pulmonary edema", [], "Abnormal accumulation of fluid in the lungs, most often within the alveoli."),
+    GL(9, 13, "respsym", "Sputum", [], "Material expelled from the lungs by coughing."),
+    GL(9, 14, "respdiag", "Asthma", [], "Chronic inflammatory disease of the airways caused by a spasm of the bronchial tubes or by swelling of their mucous membrane, and characterized by episodes of wheezing, breathlessness, chest tightness, and coughing, especially at night or in the early morning."),
+    GL(9, 14, "respdiag", "Bronchitis", [], "Inflammation of the bronchi."),
+    GL(9, 14, "respdiag", "Bronchospasm", [], "Sudden contraction or tightening of bronchial muscle."),
+    GL(9, 14, "respdiag", "Emphysema", [], "Obstructive pulmonary disease characterized by overexpansion of the alveoli with air, with destructive changes in their walls resulting in loss of lung elasticity and gas exchange."),
+    GL(9, 14, "respdiag", "Pneumonia", [], "Inflammation in the lung caused by infection from bacteria, viruses, fungi, or parasites, or resulting from aspiration of chemicals."),
 ]
 # max two-blank questions: only rows that sit next to each other on the same slide page (checked in bank.py)
 GL_PAIRS = [("Marked", "Unremarkable"), ("Sign", "Symptom"), ("Acute", "Chronic"), ("Benign", "Malignant"), ("Degeneration", "Degenerative disease"),
-            ("Exacerbation", "Remission"), ("Morbidity", "Mortality"), ("a.c.", "p.c."), ("q.a.m.", "q.p.m.")]
+            ("Exacerbation", "Remission"), ("Morbidity", "Mortality"), ("a.c.", "p.c."), ("q.a.m.", "q.p.m."),
+            ("Glaucoma", "Cataract"), ("Hyperventilation", "Hypoventilation")]
 # near-synonym rows: never a distractor (MCQ) or a false T/F swap for each other
 GL_CLOSE = [{"Exacerbation", "Progressive"}, {"Degeneration", "Degenerative disease"}, {"PRN", "SOS"},
-            {"At death's door", "Sick as a dog"}, {"Alive and kicking", "Feel on top of the world", "Back on one's feet"}]
+            {"At death's door", "Sick as a dog"}, {"Alive and kicking", "Feel on top of the world", "Back on one's feet"},
+            {"Asthma", "Bronchospasm"}, {"Glaucoma", "Intraocular pressure"}]
 
 # ---------- WORD-STRUCTURE ANALYSIS ----------
 # part = [type, text, meaning, src]; type p/r/v/s; src: "slide" = split+meaning shown on the slide,
@@ -635,6 +699,10 @@ ANALYSIS = [
     A("Hemiparesis", 8, "L8 p8", [["p", "hemi", "half, one side", "table"], ["s", "paresis", "paralysis (partial weakness)", "table"]], "Partial paralysis of one side of the body"),
     A("Photophobia", 8, "L8 p8", [["r", "phot", "light", "table"], V, ["s", "phobia", "persistent irrational fear or pathological fear", "table"]], "Abnormal sensitivity to light"),
     A("Egomania", 8, "L8 p8", [["r", "eg", "", "extra"], V, ["s", "mania", "excited state, obsession", "table"]], "Abnormal self–interest"),
+    # ---------- L9: the two worked splits on L9 p7 (root, suffix and meanings printed on the slide) ----------
+    A("Miosis", 9, "L9 p7", [["r", "mio", "to close the eyes", "slide"], ["s", "sis", "condition of", "slide"]], "Constriction of the eye pupil", "slide",
+      "The slide prints “Miosis/Myosis”."),
+    A("Mydriasis", 9, "L9 p7", [["r", "mydr", "to dilate", "slide"], ["s", "iasis", "condition of", "slide"]], "Dilation of the eye pupil", "slide"),
 ]
 
 HOMEWORK = {"src": "L2 p24", "title": "Your turn (analyse these)", "terms": ["Hypothermia", "Oncolysis", "Primigravida", "Megabladder"],
@@ -680,6 +748,7 @@ CONFUSE = [
     {"t": "Pertaining to vs similar to", "src": "L5 p8", "rows": [["-ac, -al, -ar, -ary, -ic, -ical, -ile, -ous, -ive", "pertaining to", "cardiac … effective"], ["-form, -oid", "similar to (like, resembling)", "epileptiform, mucoid"]], "tip": ""},
     # L8: neighbouring rows of one slide, spelled alike, different slide meanings (DECISIONS.md L08-3)
     {"t": "Cerebr/o · Cerebell/o", "src": "L8 p7", "rows": [["cerebr/o", "cerebrum", "cerebrospinal"], ["cerebell/o", "cerebellum", "supracerebellar"]], "tip": ""},
+    {"t": "Pharng/o · Laryng/o", "src": "L9 p11", "rows": [["pharng/o", "pharynx", "pharyngeal"], ["laryng/o", "larynx", "laryngoscope"]], "tip": ""},
 ]
 
 # ---------- CONCEPT QUESTIONS (every option is slide text; "o"[0] is the correct answer) ----------
@@ -824,14 +893,16 @@ SLIDE_TYPOS = [
     ["L4 p14", "Reputure", "Rupture", "accept"],
     ["L4 p14", "Diarrrhea (example word)", "Diarrhea", "accept"],
     ["L2 p16", "Rule numbered 4 twice", "listed here as rule 4b", "note"],
+    ["L9 p11", "Pharng/o", "Pharyng/o", "accept"],
 ]
 # typed answers: every form below is accepted wherever the key is accepted (slide form + standard form)
 ACCEPT_BOTH = {"oliguria": ["oligouria"], "hemithorax": ["hemi thorax"], "polioencephalitis": ["polioencephalities"],
                "rupture": ["reputure"], "diarrhea": ["diarrrhea"], "sinistro/o": ["sinistr/o"],
-               "-rhage": ["-rrhage"], "-rhagia": ["-rrhagia"], "-rhea": ["-rrhea"], "-rhexis": ["-rrhexis"]}
+               "-rhage": ["-rrhage"], "-rhagia": ["-rrhagia"], "-rhea": ["-rrhea"], "-rhexis": ["-rrhexis"],
+               "pharng/o": ["pharyng/o"], "miosis": ["myosis"]}
 # never used as spelling-trap targets or as "wrong option" distractors
 TYPO_WORDS = {"oliguria", "oligouria", "hemithorax", "polioencephalitis", "polioencephalities", "diarrhea", "diarrrhea",
-              "rupture"}
+              "rupture", "pharng/o", "pharyng/o"}
 
 EXCLUDED = [
     "Photos of doctors (L1 p2 poster, L4 p1, L5 p1)",
