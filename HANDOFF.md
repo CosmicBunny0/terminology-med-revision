@@ -1,3 +1,10 @@
+> **OVERNIGHT RUN STOPPED at L12 (2026-12-12 ~01:20).** L08–L11 are committed and green. L12 was committed by
+> mistake before its Playwright result was read (904111f), then reverted (cfec213); the tree equals b443067 (L11).
+> Reason: with L12 added, Playwright fails 3/26 for real (network was fine on the retry): `layout 360x740 light/dark`
+> (practice Start button under the sticky header) and the glossary test (last L12 table summary under the sticky
+> header). Fixing needs a site layout change (changes L1–L7 display) or a test edit — both are "never" rules.
+> L12 work: `StudyPack/.render/L12/wip.patch` (git apply it to restore). See `StudyPack/.render/MORNING_REPORT.md`.
+
 # HANDOFF: adding L06–L12 (branch `feat/l06-l12`)
 
 The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\Users\freef\Desktop\medterm-L06-L12\REPO_REPORT.md`.
