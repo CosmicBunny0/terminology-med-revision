@@ -6,7 +6,7 @@ Run:  python -I StudyPack/tools/build_content.py   then   python -I StudyPack/to
 Question bank (Stage 3b): every question is slide-grounded (rules R0–R8 in CLAUDE.md / HANDOFF.md) and carries
 difficulty (easy|medium|hard|max), skill, score (1–100, computed below) and evidence [{file, page, quote}].
 """
-import json, os, re, random, sys, datetime, unicodedata, types
+import json, os, re, random, sys, datetime, unicodedata, types, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -184,7 +184,8 @@ ROW_PAGES = {
     "dis": [19, 19, 19, 19, 20, 20, 20, 20], "num": [25, 25, 25, 26, 26, 26, 29, 29, 29, 30, 30, 30, 30], "numchart": [23] * 10,
     "size": [32, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35, 35], "color": [36, 36, 36, 36, 37, 37, 37, 37], "dir": [38, 38, 38, 39, 39, 41, 41],
     "pos": [40] * 4, "tpos": [4] * 4, "pdis": [5] * 6, "deg": [6] * 5, "neg": [7] * 4, "anti": [8], "spec": [10] * 6, "cond": [11] * 5,
-    "sdis": [13] * 6 + [14] * 6, "diag": [3] * 7, "small": [4] * 4, "surg": [5] * 6 + [6] * 4, "adj": [8] * 11}
+    "sdis": [13] * 6 + [14] * 6, "diag": [3] * 7, "small": [4] * 4, "surg": [5] * 6 + [6] * 4, "adj": [8] * 11,
+    "l8cell": [3] * 9, "l8nerv": [5] * 6 + [6] * 4 + [7] * 5, "l8nsuf": [8] * 7, "l8endo": [10] * 9}
 # exact slide text where the row data differs from the slide (slide spellings / silent English fixes)
 QUOTE_OVERRIDE = {
     "hydr/o": "hydr/o | water, fluid | dehydrate | to loss water",
@@ -200,6 +201,8 @@ QUOTE_OVERRIDE = {
     "-oma": "-Oma | Tumor | Lipoma (lip = fat, oma = tumor) | Fatty tumor",
     "-pathy": "-Pathy | Any disease of | Neuropathy (neuro = nerve, pathy = disease) | Any disease of the nervous system",
     "-ive": "suffixes that mean “pertaining to”: -ive | Effective | Pertaining to having and intended effect",
+    "myx": "Myx or Muco | Mucus or mucus membrane | Myxoma | Tumor of mucus tissue",
+    "parathyr/o": "Parathyr/o, Parathyroid /o | Parathyroid Gland | Parathyrotropic | Acting on the parathyroid gland",
 }
 TITLE_QUOTE = {"cond": "Suffix that mean “condition of”", "small": "suffixes that mean “small”"}
 
@@ -286,6 +289,16 @@ for line in open(os.path.join(CONTENT_DIR, "slide-transcription.md"), encoding="
         sp = re.sub(r"\s*\(.*\)$", "", item).strip()
         COLOUR[sp.replace("|", "").lower()] = (int(m[1]), int(m[2]), sp)
 COLOUR["diarrhea"] = (4, 14, "Diarr|rhea")  # slide word is printed "Diarrrhea"
+# L8+: the same "## Colour splits" section in each lecture transcript (only new terms are added; L1–L5 entries stay as above)
+for f in sorted(glob.glob(os.path.join(CONTENT_DIR, "transcripts", "L*.md"))):
+    t = open(f, encoding="utf-8").read()
+    if "## Colour splits" not in t: continue
+    for line in t.split("## Colour splits", 1)[1].split("\n## ", 1)[0].splitlines()[1:]:
+        m = re.match(r"L(\d+) p(\d+): (.*)", line.strip())
+        if not m: continue
+        for item in m[3].split(" · "):
+            sp = re.sub(r"\s*\(.*\)$", "", item).strip()
+            COLOUR.setdefault(sp.replace("|", "").lower(), (int(m[1]), int(m[2]), sp))
 
 analysis = []
 for a in D.ANALYSIS + EXTRA_ANALYSIS:

@@ -19,6 +19,7 @@ META = {
         {"lec": 0, "file": "Medical terminology Training Sheet.pdf", "by": "Dr. Hagar Belal Ahmad Abo-Zalam", "pages": 1},
         {"lec": 6, "file": "06 - Lecture 06 - Suffixes and Medical Specialties.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 10},
         {"lec": 7, "file": "07 - Lecture 07 - Disease Terms and Pharmaceutical Abbreviations.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 21},
+        {"lec": 8, "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf", "by": "Made by Assoc. Prof. Amira A. ALgazar · edited by Dr. Hagar Belal Ahmad", "pages": 10},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -37,6 +38,7 @@ META = {
         {"lec": 5, "title": "Suffixes (recording/instruments, small, surgery, adjective)"},
         {"lec": 6, "title": "Fields of medical practice: physicians' specialty"},
         {"lec": 7, "title": "Medical terms related to disease, pharmacy abbreviations, medical idioms"},
+        {"lec": 8, "title": "Roots: cells & tissues, nervous system, endocrine system; nervous-system suffixes"},
     ],
 }
 
@@ -346,6 +348,51 @@ SECTIONS = [
         ["-ive", "pertaining to", "effective", "Pertaining to having an intended effect"],
         ["-form", "similar to", "epileptiform", "Like or resembling epilepsy"],
         ["-oid", "similar to", "mucoid", "Like or resembling mucus"]]),
+    # ---------- L8 ROOTS & SUFFIXES (content/transcripts/L08.md; rows lower-cased like L3–L5) ----------
+    S("l8cell", 8, "L8 p3", "root", "Roots pertaining to cells and tissues", [
+        ["cyt/o", "cell", "cytology", "Study of cells"],
+        ["somat/o", "body", "somatotropin", "Growth hormone"],
+        ["kary/o", "nucleus", "megakaryocyte", "Cell of large nucleus"],
+        ["fibr/o", "fiber", "fibroma", "Fiber tumor", "The slide colours the example Fib|roma."],
+        ["morph/o", "form", "morphologic", "Relating to the form or structure of things"],
+        ["hist/o", "tissue", "histology", "Specialty to study tissue"],
+        ["reticul/o", "network", "reticulocyte", "Immature red blood cells"],
+        ["myx, muco", "mucus or mucus membrane", "myxoma", "Tumor of mucus tissue", "The slide prints the root cell “Myx or Muco”."],
+        ["aden/o", "gland", "adenoma", "Gland tumor"]]),
+    S("l8nerv", 8, "L8 p5–7", "root", "Roots pertaining to the nervous system", [
+        ["neur/o, neur/i", "nervous system or nerve", "neuralgia", "Pain in a nerve"],
+        ["gli/o", "glial cells / neuroglia", "glioma", "Neuroglial tumor"],
+        ["gangli/o, ganglion/o", "ganglion", "ganglionic", "Pertaining to a ganglion"],
+        ["mening/o, meninge/o", "meninges (membranes)", "meningocele", "Hernia of the meninges through the skull or spinal cord"],
+        ["myel/o", "spinal cord (also bone marrow)", "myelogram", "X-ray of the spinal cord"],
+        ["radicul/o", "root of a spinal nerve", "radiculitis", "Inflammation of the root of a spinal nerve"],
+        ["medull/o", "medulla oblongata (also spinal cord)", "medullary", "Pertaining to medulla"],
+        ["psych/o", "mind", "psychotherapy", "Treatment of disease by mental means"],
+        ["narc/o", "stupor, unconsciousness", "narcosis", "State of stupor induced by drugs"],
+        ["somn/o, somn/i", "sleep", "somnolence", "Sleepiness"],
+        ["encephal/o", "brain", "anencephaly", "Congenital absence of a brain"],
+        ["cerebr/o", "cerebrum", "cerebrospinal", "Pertaining to the brain and spinal cord"],
+        ["cortic/o", "outer portion of the brain, cerebral cortex", "corticospinal", "Pertaining to the cerebral cortex and spinal cord"],
+        ["cerebell/o", "cerebellum", "supracerebellar", "Above the cerebellum"],
+        ["thalam/o", "thalamus", "hypothalamus", "Region of brain beneath the thalamus"]]),
+    S("l8nsuf", 8, "L8 p8", "suffix", "Suffixes pertaining to the nervous system", [
+        ["-phasia", "speech", "aphasia", "Loss or defect in speech or communication"],
+        ["-lalia", "speech, babble", "echolalia", "Repetition of words spoken by another person"],
+        ["-lexia", "reading", "dyslexia", "Difficult reading"],
+        ["-plegia", "paralysis (complete paralysis)", "paraplegia", "Paralysis of the legs"],
+        ["-paresis", "paralysis (partial weakness)", "hemiparesis", "Partial paralysis of one side of the body"],
+        ["-phobia", "persistent irrational fear or pathological fear", "photophobia", "Abnormal sensitivity to light"],
+        ["-mania", "excited state, obsession", "egomania", "Abnormal self–interest"]]),
+    S("l8endo", 8, "L8 p10", "root", "Roots pertaining to the endocrine system", [
+        ["endocrin/o", "endocrine glands", "endocrinology", "Study of the endocrine glands"],
+        ["crine", "secrete", "endocrinologist", "Specialist in Endocrinology", "The slide prints “Crine” with no combining form."],
+        ["aden/o", "gland", "adenoectomy", "Removal of a gland", "Also on L8 p3. The slide prints the example “Adenoectomy”."],
+        ["pituitar", "pituitary gland", "pituitarism", "Condition caused by any disorder of Pituitary gland", "The slide prints “Pituitar” with no combining form."],
+        ["parathyr/o, parathyroid/o", "parathyroid gland", "parathyrotropic", "Acting on the parathyroid gland"],
+        ["adren/o, adrenal", "adrenal gland", "adrenogenital", "Pertaining to the adrenal glands and genitals"],
+        ["adrenocortico/o", "adrenal cortex", "adrenocortical", "Pertaining to the adrenal Cortex", "Printed “Adrenocortico/o” on the slide."],
+        ["insul/o", "pancreatic islets", "insulin", "Hormone secreted by the islet cells"],
+        ["thyr/o, thyroid/o", "thyroid gland", "thyrolytic", "Destructive to the thyroid tissue"]]),
 ]
 
 # ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
@@ -554,6 +601,40 @@ ANALYSIS = [
     A("Dermatome", 5, "L5 p6", [["r", "derma", "skin", "def"], ["s", "tome", "instrument for incision (cutting)", "table"]], "Instrument for cutting the skin"),
     A("Laparotomy", 5, "L5 p6", [["r", "lapar", "abdomen", "slide"], V, ["s", "tomy", "incision, cutting", "table"]], "Surgical incision of the abdominal wall"),
     A("Lithotripsy", 5, "L5 p6", [["r", "lith", "stone", "table"], V, ["s", "tripsy", "crushing", "table"]], "Crushing of a stone"),
+    # ---------- L8: examples with a colour split on the slide (content/transcripts/L08.md "Colour splits"); Fib|roma left out (flagged) ----------
+    A("Cytology", 8, "L8 p3", [["r", "cyt", "cell", "table"], V, ["s", "logy", "study of", "table"]], "Study of cells"),
+    A("Somatotropin", 8, "L8 p3", [["r", "somat", "body", "table"], V, ["s", "tropin", "", "extra"]], "Growth hormone"),
+    A("Megakaryocyte", 8, "L8 p3", [["p", "mega", "large, abnormally large", "table"], ["r", "kary", "nucleus", "table"], V, ["s", "cyte", "cell", "def"]], "Cell of large nucleus"),
+    A("Morphologic", 8, "L8 p3", [["r", "morph", "form", "table"], V, ["s", "logic", "", "extra"]], "Relating to the form or structure of things"),
+    A("Histology", 8, "L8 p3", [["r", "hist", "tissue", "table"], V, ["s", "logy", "study of", "table"]], "Specialty to study tissue"),
+    A("Reticulocyte", 8, "L8 p3", [["r", "reticul", "network", "table"], V, ["s", "cyte", "cell", "def"]], "Immature red blood cells"),
+    A("Myxoma", 8, "L8 p3", [["r", "myx", "mucus or mucus membrane", "table"], ["s", "oma", "tumor", "table"]], "Tumor of mucus tissue"),
+    A("Adenoma", 8, "L8 p3", [["r", "aden", "gland", "table"], ["s", "oma", "tumor", "table"]], "Gland tumor"),
+    A("Neuralgia", 8, "L8 p5", [["r", "neur", "nervous system or nerve", "table"], ["s", "algia", "pain", "table"]], "Pain in a nerve"),
+    A("Glioma", 8, "L8 p5", [["r", "gli", "glial cells / neuroglia", "table"], ["s", "oma", "tumor", "table"]], "Neuroglial tumor"),
+    A("Ganglionic", 8, "L8 p5", [["r", "ganglion", "ganglion", "table"], ["s", "ic", "pertaining to", "table"]], "Pertaining to a ganglion"),
+    A("Meningocele", 8, "L8 p5", [["r", "mening", "meninges (membranes)", "table"], V, ["s", "cele", "hernia", "table"]], "Hernia of the meninges through the skull or spinal cord"),
+    A("Myelogram", 8, "L8 p5", [["r", "myel", "spinal cord (also bone marrow)", "table"], V, ["s", "gram", "a record of data", "table"]], "X-ray of the spinal cord"),
+    A("Radiculitis", 8, "L8 p5", [["r", "radicul", "root of a spinal nerve", "table"], ["s", "itis", "inflammation", "table"]], "Inflammation of the root of a spinal nerve"),
+    A("Medullary", 8, "L8 p6", [["r", "medull", "medulla oblongata (also spinal cord)", "table"], ["s", "ary", "pertaining to", "table"]], "Pertaining to medulla"),
+    A("Psychotherapy", 8, "L8 p6", [["r", "psych", "mind", "table"], V, ["s", "therapy", "", "extra"]], "Treatment of disease by mental means"),
+    A("Narcosis", 8, "L8 p6", [["r", "narc", "stupor, unconsciousness", "table"], V, ["s", "sis", "", "extra"]], "State of stupor induced by drugs",
+      note="Split as coloured on the slide: Narco|sis."),
+    A("Somnolence", 8, "L8 p6", [["r", "somn", "sleep", "table"], V, ["s", "lence", "", "extra"]], "Sleepiness"),
+    A("Anencephaly", 8, "L8 p7", [["p", "an", "not", "table"], ["r", "encephal", "brain", "table"], ["s", "y", "condition of", "table"]], "Congenital absence of a brain"),
+    A("Cerebrospinal", 8, "L8 p7", [["r", "cerebr", "cerebrum", "table"], V, ["r", "spin", "", "extra"], ["s", "al", "pertaining to", "table"]], "Pertaining to the brain and spinal cord"),
+    A("Corticospinal", 8, "L8 p7", [["r", "cortic", "outer portion of the brain, cerebral cortex", "table"], V, ["r", "spin", "", "extra"], ["s", "al", "pertaining to", "table"]],
+      "Pertaining to the cerebral cortex and spinal cord"),
+    A("Supracerebellar", 8, "L8 p7", [["p", "supra", "", "extra"], ["r", "cerebell", "cerebellum", "table"], ["s", "ar", "pertaining to", "table"]], "Above the cerebellum"),
+    A("Hypothalamus", 8, "L8 p7", [["p", "hypo", "under - below, abnormally low, decreased", "table"], ["r", "thalam", "thalamus", "table"], ["s", "us", "", "extra"]],
+      "Region of brain beneath the thalamus"),
+    A("Aphasia", 8, "L8 p8", [["p", "a", "not", "table"], ["s", "phasia", "speech", "table"]], "Loss or defect in speech or communication"),
+    A("Echolalia", 8, "L8 p8", [["r", "ech", "", "extra"], V, ["s", "lalia", "speech, babble", "table"]], "Repetition of words spoken by another person"),
+    A("Dyslexia", 8, "L8 p8", [["p", "dys", "abnormal, painful, difficult", "table"], ["s", "lexia", "reading", "table"]], "Difficult reading"),
+    A("Paraplegia", 8, "L8 p8", [["p", "para", "", "extra"], ["s", "plegia", "paralysis (complete paralysis)", "table"]], "Paralysis of the legs"),
+    A("Hemiparesis", 8, "L8 p8", [["p", "hemi", "half, one side", "table"], ["s", "paresis", "paralysis (partial weakness)", "table"]], "Partial paralysis of one side of the body"),
+    A("Photophobia", 8, "L8 p8", [["r", "phot", "light", "table"], V, ["s", "phobia", "persistent irrational fear or pathological fear", "table"]], "Abnormal sensitivity to light"),
+    A("Egomania", 8, "L8 p8", [["r", "eg", "", "extra"], V, ["s", "mania", "excited state, obsession", "table"]], "Abnormal self–interest"),
 ]
 
 HOMEWORK = {"src": "L2 p24", "title": "Your turn (analyse these)", "terms": ["Hypothermia", "Oncolysis", "Primigravida", "Megabladder"],
@@ -597,6 +678,8 @@ CONFUSE = [
     {"t": "Yellow · Grey · Green", "src": "L3 p37", "rows": [["xanth/o, icter/", "yellow", "xanthoma, icterus index"], ["polio, glauc/o", "grey", "polioencephalitis"], ["verd/o", "green", "verdoglobin"]], "tip": ""},
     {"t": "Small: -cle · -ole · -ula · -ule", "src": "L5 p4", "rows": [["-cle", "small", "ventricle"], ["-ole", "small", "bronchiole"], ["-ula", "small", "macula"], ["-ule", "small", "pustule"]], "tip": "الأربعة = small"},
     {"t": "Pertaining to vs similar to", "src": "L5 p8", "rows": [["-ac, -al, -ar, -ary, -ic, -ical, -ile, -ous, -ive", "pertaining to", "cardiac … effective"], ["-form, -oid", "similar to (like, resembling)", "epileptiform, mucoid"]], "tip": ""},
+    # L8: neighbouring rows of one slide, spelled alike, different slide meanings (DECISIONS.md L08-3)
+    {"t": "Cerebr/o · Cerebell/o", "src": "L8 p7", "rows": [["cerebr/o", "cerebrum", "cerebrospinal"], ["cerebell/o", "cerebellum", "supracerebellar"]], "tip": ""},
 ]
 
 # ---------- CONCEPT QUESTIONS (every option is slide text; "o"[0] is the correct answer) ----------

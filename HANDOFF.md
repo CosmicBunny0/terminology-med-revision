@@ -97,10 +97,26 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
   Any FAIL: STOP and show the user before fixing.
 - Lines under 80 characters; lists, not tables.
 
+## OVERNIGHT RUN (2026-12-12): rules in `StudyPack/.render/OVERNIGHT_RULES.md`, decisions in
+## `StudyPack/.render/DECISIONS.md`. On resume: re-read both + this file + `git log`, then continue at "Next step".
+
+## Phase 2 · L08 "Roots: cells & tissues, nervous system, endocrine system" (done, committed: "add L08 Roots: cells & tissues, nervous system, endocrine system")
+- Word-part sections (same schema as L3–L5, lower-cased rows): `l8cell` p3 (9), `l8nerv` p5–7 (15), `l8nsuf` p8 (7),
+  `l8endo` p10 (9) = 40 rows. aden/o is on p3 and p10: one row in each section (ids differ), as L3's num/numchart.
+- 30 analysis terms from the colour-split examples (p3, p5–p8); colour splits are read from the transcript's
+  "## Colour splits" section (build_content.py now also reads content/transcripts/L*.md; only new terms added).
+- One look-alike group "Cerebr/o · Cerebell/o" (tip "") → 1 T/F + 1 typed2 (DECISIONS L08-3).
+- bank.py: P4 skips keys that some analysis takes only from a definition (DECISIONS L08-4); a one-letter slide part
+  (a- in Aphasia, -y in Anencephaly) is now accepted as itself in analyze fields (it had no accepted form).
+- 146 questions q1071–q1216 (frozen). Counts: `.render/L08/counts.md`. Spot-check: `.render/L08/spotcheck.md`
+  (seed 20261213, 10/10 PASS). Sample review: `.render/L08/sample_review.md`.
+- Flagged: p3 Fibroma colour split Fib|roma vs Fibr/o (left out of analysis; crop `.render/L08/crop_p03_fibroma.png`);
+  p10 "Adenoectomy", "Pituitar", "Crine", "Adrenocortico/o", p3 "Myx or Muco" kept as printed.
+- Checks: check_content PASS; L1–L7 identical to the previous commit (`.render/diff_l17.py`); parity 74/74 +
+  L8 sweep 1150/1150 (`.render/parity_lec.py 8` + `.render/gp_lec.js 8`); PDF + site build OK; Playwright 26/26 online.
+
 ## Next step
-- L08 (first new lecture with word parts): steps A–C, then STOP with one sample term entry (split + colour roles)
-  and one generated question of each kind (typed spell, reverse, mcq, analyze, typed2, tf, P11). No bulk generation
-  before the user's reply.
+- L09 (overnight run): steps A–I per OVERNIGHT_RULES.md.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

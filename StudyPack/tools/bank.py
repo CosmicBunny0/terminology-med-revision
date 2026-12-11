@@ -258,12 +258,18 @@ def build(B):
         return add(r["lec"], "typed", "P6", "medium", "reverse", q, r["part"], acc, [B.rev(r)], [r["part"]], expl(r), tid,
                    errorMap=emap(r))
 
+    # meanings that an analysis anywhere takes only from a definition (R3): never a key, even when a later slide prints them inside a longer cell
+    DEF_ONLY = ({p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] not in ("slide", "table")}
+                - {p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] in ("slide", "table")}
+                - {r["meaning"].lower() for s in D.SECTIONS for r in s["rows"]})
+
     def P4(r, i):  # medium: "<Term> means …… <rest of slide definition>"
         w, d = r["one"], r["def1"]
         if not w or not d: return None
         dl = d.lower()
         for m in sorted(r["comps"], key=len, reverse=True):
             ml = m.lower()
+            if ml in DEF_ONLY: continue
             if dl.startswith(ml + " ") and len(dl) > len(ml) + 3:
                 rest = d[len(m):].strip()
                 if any(re.search(r"(?<![a-z])" + re.escape(c.lower()) + r"(?![a-z])", rest.lower()) for c in r["comps"]): return None
@@ -440,7 +446,8 @@ def build(B):
                     out.append(seg)
         if base.startswith("rh"): out += ["r" + base, "-r" + base]
         if base in LABEL: out.append(LABEL[base])
-        return list(dict.fromkeys(x for x in out if x and len(x.strip("-")) >= 2))
+        # a one-letter slide part (a- in Aphasia, -y in Anencephaly) is accepted as itself; other one-letter forms are not
+        return list(dict.fromkeys(x for x in out if x and (len(x.strip("-")) >= 2 or x.strip("-") == base)))
 
     def an_ok(a):
         real = tested_parts(a)
