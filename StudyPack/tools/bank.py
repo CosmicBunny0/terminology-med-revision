@@ -657,10 +657,11 @@ def build(B):
         # another row's name typed in: say whose it is (keys never equal this row's answers: names are unique per row)
         em_sp = {n.lower(): f"{n} تخصص تاني (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialty']} ({rf})." for o in others for n in o["names"]}
         em_pp = {p.lower(): f"{p} هو أخصائي {o['specialty']} (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialist']} ({rf})." for o in others for p in o["people"]}
+        # shown answers keep the slide's capitals (grading ignores case: accept lists stay lower-case)
         t, tid = tpl("SP7", ["Scope of practice: \"{d}\". Write the specialty: ……", "Write the name of the specialty that suits this scope: {d}."], i)
-        add(sp["lec"], "typed", "P7", "hard", "reverse", t.format(d=masked(sp)), names[0], names, evd, tag, ar, tid, term=sp["names"][0], errorMap=em_sp)
+        add(sp["lec"], "typed", "P7", "hard", "reverse", t.format(d=masked(sp)), sp["names"][0], names, evd, tag, ar, tid, term=sp["names"][0], errorMap=em_sp)
         t, tid = tpl("SPp", ["Write the specialist for the specialty {s}: ……", "{s} — write the name of the specialist: ……"], i)
-        add(sp["lec"], "typed", "P6", "medium", "spell", t.format(s=sp["specialty"]), people[0], people, evd, tag, ar, tid, term=sp["people"][0], errorMap=em_pp)
+        add(sp["lec"], "typed", "P6", "medium", "spell", t.format(s=sp["specialty"]), sp["specialist"], people, evd, tag, ar, tid, term=sp["people"][0], errorMap=em_pp)
         # max: scope → specialty and specialist, two blanks (P9: the two-blank max pattern; P7 is one step and never max)
         add(sp["lec"], "typed2", "P9", "max", "reverse", f"Scope of practice: \"{masked(sp)}\". Write the specialty …… and its specialist …… .",
             f"{sp['specialty']} / {sp['specialist']}", [], evd, tag, ar, "SP2:0", term=sp["names"][0],

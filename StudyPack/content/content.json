@@ -52255,9 +52255,10 @@
    "q": "Write the specialist for the specialty Internal medicine: ……",
    "options": [],
    "answer": [
+    "Internist",
     "internist"
    ],
-   "key": "internist",
+   "key": "Internist",
    "accept": [
     "internist"
    ],
@@ -52325,9 +52326,10 @@
    "q": "Write the specialist for the specialty Urology: ……",
    "options": [],
    "answer": [
+    "Urologist",
     "urologist"
    ],
-   "key": "urologist",
+   "key": "Urologist",
    "accept": [
     "urologist"
    ],
@@ -52395,9 +52397,10 @@
    "q": "Write the specialist for the specialty Pediatrics: ……",
    "options": [],
    "answer": [
+    "Pediatrician",
     "pediatrician"
    ],
-   "key": "pediatrician",
+   "key": "Pediatrician",
    "accept": [
     "pediatrician"
    ],
@@ -52465,9 +52468,10 @@
    "q": "Write the specialist for the specialty Neurology: ……",
    "options": [],
    "answer": [
+    "Neurologist",
     "neurologist"
    ],
-   "key": "neurologist",
+   "key": "Neurologist",
    "accept": [
     "neurologist"
    ],
@@ -52535,9 +52539,10 @@
    "q": "Cardiology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Cardiologist",
     "cardiologist"
    ],
-   "key": "cardiologist",
+   "key": "Cardiologist",
    "accept": [
     "cardiologist"
    ],
@@ -52605,9 +52610,10 @@
    "q": "Neurological surgery — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Neurosurgeon",
     "neurosurgeon"
    ],
-   "key": "neurosurgeon",
+   "key": "Neurosurgeon",
    "accept": [
     "neurosurgeon"
    ],
@@ -52675,9 +52681,10 @@
    "q": "General surgery — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "General surgeon",
     "general surgeon"
    ],
-   "key": "general surgeon",
+   "key": "General surgeon",
    "accept": [
     "general surgeon"
    ],
@@ -52745,9 +52752,10 @@
    "q": "Dermatology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Dermatologist",
     "dermatologist"
    ],
-   "key": "dermatologist",
+   "key": "Dermatologist",
    "accept": [
     "dermatologist"
    ],
@@ -52815,9 +52823,10 @@
    "q": "Write the specialist for the specialty Cardiac surgery: ……",
    "options": [],
    "answer": [
+    "Cardiac surgeon",
     "cardiac surgeon"
    ],
-   "key": "cardiac surgeon",
+   "key": "Cardiac surgeon",
    "accept": [
     "cardiac surgeon"
    ],
@@ -52885,9 +52894,10 @@
    "q": "Oncology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Oncologist",
     "oncologist"
    ],
-   "key": "oncologist",
+   "key": "Oncologist",
    "accept": [
     "oncologist"
    ],
@@ -52955,9 +52965,10 @@
    "q": "Angiology (also called vascular medicine) — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Angiologist",
     "angiologist"
    ],
-   "key": "angiologist",
+   "key": "Angiologist",
    "accept": [
     "angiologist"
    ],
@@ -53025,9 +53036,10 @@
    "q": "Write the specialist for the specialty Obstetrics: ……",
    "options": [],
    "answer": [
+    "Obstetrician",
     "obstetrician"
    ],
-   "key": "obstetrician",
+   "key": "Obstetrician",
    "accept": [
     "obstetrician"
    ],
@@ -53095,9 +53107,10 @@
    "q": "Write the specialist for the specialty Plastic surgery: ……",
    "options": [],
    "answer": [
+    "Plastic surgeon",
     "plastic surgeon"
    ],
-   "key": "plastic surgeon",
+   "key": "Plastic surgeon",
    "accept": [
     "plastic surgeon"
    ],
@@ -53165,9 +53178,10 @@
    "q": "Write the specialist for the specialty Hematology: ……",
    "options": [],
    "answer": [
+    "Hematologist",
     "hematologist"
    ],
-   "key": "hematologist",
+   "key": "Hematologist",
    "accept": [
     "hematologist"
    ],
@@ -53235,9 +53249,10 @@
    "q": "Write the specialist for the specialty Rheumatology: ……",
    "options": [],
    "answer": [
+    "Rheumatologist",
     "rheumatologist"
    ],
-   "key": "rheumatologist",
+   "key": "Rheumatologist",
    "accept": [
     "rheumatologist"
    ],
@@ -53305,9 +53320,10 @@
    "q": "Gastroenterology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Gastroenterologist",
     "gastroenterologist"
    ],
-   "key": "gastroenterologist",
+   "key": "Gastroenterologist",
    "accept": [
     "gastroenterologist"
    ],
@@ -53375,9 +53391,10 @@
    "q": "Gynecology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Gynecologist",
     "gynecologist"
    ],
-   "key": "gynecologist",
+   "key": "Gynecologist",
    "accept": [
     "gynecologist"
    ],
@@ -53445,9 +53462,10 @@
    "q": "Write the specialist for the specialty Psychiatry: ……",
    "options": [],
    "answer": [
+    "Psychiatrist",
     "psychiatrist"
    ],
-   "key": "psychiatrist",
+   "key": "Psychiatrist",
    "accept": [
     "psychiatrist"
    ],
@@ -53515,9 +53533,10 @@
    "q": "Write the specialist for the specialty Vascular Surgery: ……",
    "options": [],
    "answer": [
+    "Vascular surgeon",
     "vascular surgeon"
    ],
-   "key": "vascular surgeon",
+   "key": "Vascular surgeon",
    "accept": [
     "vascular surgeon"
    ],
@@ -53585,9 +53604,10 @@
    "q": "Write the specialist for the specialty Anesthesiology: ……",
    "options": [],
    "answer": [
+    "Anesthesiologist",
     "anesthesiologist"
    ],
-   "key": "anesthesiologist",
+   "key": "Anesthesiologist",
    "accept": [
     "anesthesiologist"
    ],
@@ -53655,9 +53675,10 @@
    "q": "Endocrinology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Endocrinologist",
     "endocrinologist"
    ],
-   "key": "endocrinologist",
+   "key": "Endocrinologist",
    "accept": [
     "endocrinologist"
    ],
@@ -53725,9 +53746,10 @@
    "q": "Write the specialist for the specialty Family practice: ……",
    "options": [],
    "answer": [
+    "Family physician",
     "family physician"
    ],
-   "key": "family physician",
+   "key": "Family physician",
    "accept": [
     "family physician"
    ],
@@ -53795,11 +53817,12 @@
    "q": "Allergy and Immunology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Allergist/ Immunologist",
     "allergist/ immunologist",
     "allergist",
     "immunologist"
    ],
-   "key": "allergist/ immunologist",
+   "key": "Allergist/ Immunologist",
    "accept": [
     "allergist/ immunologist",
     "allergist",
@@ -53867,9 +53890,10 @@
    "q": "Ophthalmology — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Ophthalmologist",
     "ophthalmologist"
    ],
-   "key": "ophthalmologist",
+   "key": "Ophthalmologist",
    "accept": [
     "ophthalmologist"
    ],
@@ -53937,11 +53961,12 @@
    "q": "Orthopedics / Orthopedic surgery — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Orthopedist / Orthopedic surgeon",
     "orthopedist / orthopedic surgeon",
     "orthopedist",
     "orthopedic surgeon"
    ],
-   "key": "orthopedist / orthopedic surgeon",
+   "key": "Orthopedist / Orthopedic surgeon",
    "accept": [
     "orthopedist / orthopedic surgeon",
     "orthopedist",
@@ -54011,9 +54036,10 @@
    "q": "Emergency medicine — write the name of the specialist: ……",
    "options": [],
    "answer": [
+    "Emergency physician",
     "emergency physician"
    ],
-   "key": "emergency physician",
+   "key": "Emergency physician",
    "accept": [
     "emergency physician"
    ],
@@ -54081,9 +54107,10 @@
    "q": "Write the specialist for the specialty Colon and rectal surgery (Colorectal surgery): ……",
    "options": [],
    "answer": [
+    "Colon and rectal surgeon",
     "colon and rectal surgeon"
    ],
-   "key": "colon and rectal surgeon",
+   "key": "Colon and rectal surgeon",
    "accept": [
     "colon and rectal surgeon"
    ],
@@ -54151,9 +54178,10 @@
    "q": "Write the name of the specialty that suits this scope: Treatment of tumors and cancer.",
    "options": [],
    "answer": [
+    "Oncology",
     "oncology"
    ],
-   "key": "oncology",
+   "key": "Oncology",
    "accept": [
     "oncology"
    ],
@@ -54221,9 +54249,10 @@
    "q": "Scope of practice: \"Surgical and nonsurgical treatment of the male urinary and reproductive system and the female urinary system\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Urology",
     "urology"
    ],
-   "key": "urology",
+   "key": "Urology",
    "accept": [
     "urology"
    ],
@@ -54291,11 +54320,12 @@
    "q": "Write the name of the specialty that suits this scope: the medical specialty dedicated to the study, diagnosis, prevention, and treatment of diseases affecting the circulatory (veins, arteries, and capillaries) and lymphatic systems.",
    "options": [],
    "answer": [
+    "Angiology",
     "angiology",
     "vascular medicine",
     "angiology (also called vascular medicine)"
    ],
-   "key": "angiology",
+   "key": "Angiology",
    "accept": [
     "angiology",
     "vascular medicine",
@@ -54364,9 +54394,10 @@
    "q": "Scope of practice: \"Nonsurgical treatment of diseases of the nervous system\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Neurology",
     "neurology"
    ],
-   "key": "neurology",
+   "key": "Neurology",
    "accept": [
     "neurology"
    ],
@@ -54434,9 +54465,10 @@
    "q": "Write the name of the specialty that suits this scope: Medical and surgical treatment of disorders of the skin and its appendages, e.g., hair, nails, including cosmetic care.",
    "options": [],
    "answer": [
+    "Dermatology",
     "dermatology"
    ],
-   "key": "dermatology",
+   "key": "Dermatology",
    "accept": [
     "dermatology"
    ],
@@ -54504,9 +54536,10 @@
    "q": "Scope of practice: \"Care and treatment of mother and fetus throughout pregnancy, childbirth, and immediate postpartum period\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Obstetrics",
     "obstetrics"
    ],
-   "key": "obstetrics",
+   "key": "Obstetrics",
    "accept": [
     "obstetrics"
    ],
@@ -54574,9 +54607,10 @@
    "q": "Write the name of the specialty that suits this scope: Diagnosis and management of conditions related to the heart and blood vessels.",
    "options": [],
    "answer": [
+    "Cardiology",
     "cardiology"
    ],
-   "key": "cardiology",
+   "key": "Cardiology",
    "accept": [
     "cardiology"
    ],
@@ -54644,11 +54678,12 @@
    "q": "Write the name of the specialty that suits this scope: Medical, surgical, and treatment of disorders of the musculoskeletal system, including the bones, joints, muscles, ligaments, tendons, and nerves.",
    "options": [],
    "answer": [
+    "Orthopedics",
     "orthopedics",
     "orthopedic surgery",
     "orthopedics / orthopedic surgery"
    ],
-   "key": "orthopedics",
+   "key": "Orthopedics",
    "accept": [
     "orthopedics",
     "orthopedic surgery",
@@ -54717,9 +54752,10 @@
    "q": "Scope of practice: \"[specialty] is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Cardiac surgery",
     "cardiac surgery"
    ],
-   "key": "cardiac surgery",
+   "key": "Cardiac surgery",
    "accept": [
     "cardiac surgery"
    ],
@@ -54787,9 +54823,10 @@
    "q": "Scope of practice: \"Surgery for restoration, repair, or reconstruction of body structures, e.g., body contouring, skin grafting\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Plastic surgery",
     "plastic surgery"
    ],
-   "key": "plastic surgery",
+   "key": "Plastic surgery",
    "accept": [
     "plastic surgery"
    ],
@@ -54857,9 +54894,10 @@
    "q": "Scope of practice: \"Comprehensive medical care of infants, children, and adolescents, with emphasis on disease prevention and healthful physical and mental development\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Pediatrics",
     "pediatrics"
    ],
-   "key": "pediatrics",
+   "key": "Pediatrics",
    "accept": [
     "pediatrics"
    ],
@@ -54927,9 +54965,10 @@
    "q": "Write the name of the specialty that suits this scope: [specialty] is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties.",
    "options": [],
    "answer": [
+    "General surgery",
     "general surgery"
    ],
-   "key": "general surgery",
+   "key": "General surgery",
    "accept": [
     "general surgery"
    ],
@@ -54997,9 +55036,10 @@
    "q": "Scope of practice: \"Diagnosis and treatment of blood disorders\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Hematology",
     "hematology"
    ],
-   "key": "hematology",
+   "key": "Hematology",
    "accept": [
     "hematology"
    ],
@@ -55067,9 +55107,10 @@
    "q": "Scope of practice: \"Anesthetic care before, during, and after surgery and long-term pain management and critical care\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Anesthesiology",
     "anesthesiology"
    ],
-   "key": "anesthesiology",
+   "key": "Anesthesiology",
    "accept": [
     "anesthesiology"
    ],
@@ -55137,9 +55178,10 @@
    "q": "Write the name of the specialty that suits this scope: Diagnosis and management of diseases of the endocrine glands, e.g., diabetes, obesity, thyroid dysfunction.",
    "options": [],
    "answer": [
+    "Endocrinology",
     "endocrinology"
    ],
-   "key": "endocrinology",
+   "key": "Endocrinology",
    "accept": [
     "endocrinology"
    ],
@@ -55207,9 +55249,10 @@
    "q": "Scope of practice: \"Diagnosis, treatment, and prevention of mental, emotional, and behavioral disorders\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Psychiatry",
     "psychiatry"
    ],
-   "key": "psychiatry",
+   "key": "Psychiatry",
    "accept": [
     "psychiatry"
    ],
@@ -55277,9 +55320,10 @@
    "q": "Scope of practice: \"[specialty], also known as general [specialty], is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Internal medicine",
     "internal medicine"
    ],
-   "key": "internal medicine",
+   "key": "Internal medicine",
    "accept": [
     "internal medicine"
    ],
@@ -55347,9 +55391,10 @@
    "q": "Scope of practice: \"Treatment of arthritis and related disorders\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Rheumatology",
     "rheumatology"
    ],
-   "key": "rheumatology",
+   "key": "Rheumatology",
    "accept": [
     "rheumatology"
    ],
@@ -55417,9 +55462,10 @@
    "q": "Write the name of the specialty that suits this scope: Medical and surgical treatment of the eye, including vision care and services.",
    "options": [],
    "answer": [
+    "Ophthalmology",
     "ophthalmology"
    ],
-   "key": "ophthalmology",
+   "key": "Ophthalmology",
    "accept": [
     "ophthalmology"
    ],
@@ -55487,9 +55533,10 @@
    "q": "Scope of practice: \"Comprehensive general medical care of individuals of all ages and their families, with emphasis on disease prevention and health promotion\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Family practice",
     "family practice"
    ],
-   "key": "family practice",
+   "key": "Family practice",
    "accept": [
     "family practice"
    ],
@@ -55557,9 +55604,10 @@
    "q": "Write the name of the specialty that suits this scope: Medical and surgical treatment of disorders of the female reproductive and urinary system.",
    "options": [],
    "answer": [
+    "Gynecology",
     "gynecology"
    ],
-   "key": "gynecology",
+   "key": "Gynecology",
    "accept": [
     "gynecology"
    ],
@@ -55627,9 +55675,10 @@
    "q": "Scope of practice: \"a surgical subspecialty focused on the diagnosis and comprehensive management of diseases affecting the arterial, venous, and lymphatic systems\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Vascular Surgery",
     "vascular surgery"
    ],
-   "key": "vascular surgery",
+   "key": "Vascular Surgery",
    "accept": [
     "vascular surgery"
    ],
@@ -55697,9 +55746,10 @@
    "q": "Write the name of the specialty that suits this scope: Surgical and nonsurgical treatment of diseases of the nervous system and supportive structures, including blood vessels.",
    "options": [],
    "answer": [
+    "Neurological surgery",
     "neurological surgery"
    ],
-   "key": "neurological surgery",
+   "key": "Neurological surgery",
    "accept": [
     "neurological surgery"
    ],
@@ -55767,9 +55817,10 @@
    "q": "Write the name of the specialty that suits this scope: Diagnosis and management of conditions related to the digestive system.",
    "options": [],
    "answer": [
+    "Gastroenterology",
     "gastroenterology"
    ],
-   "key": "gastroenterology",
+   "key": "Gastroenterology",
    "accept": [
     "gastroenterology"
    ],
@@ -55837,11 +55888,12 @@
    "q": "Scope of practice: \"Diagnosis, medical care, and surgical treatment of conditions related to the small intestine, colon, and rectum\". Write the specialty: ……",
    "options": [],
    "answer": [
+    "Colon and rectal surgery",
     "colon and rectal surgery",
     "colorectal surgery",
     "colon and rectal surgery (colorectal surgery)"
    ],
-   "key": "colon and rectal surgery",
+   "key": "Colon and rectal surgery",
    "accept": [
     "colon and rectal surgery",
     "colorectal surgery",
@@ -55910,9 +55962,10 @@
    "q": "Write the name of the specialty that suits this scope: Diagnosis, treatment, and prevention of: allergic diseases, including asthma; immunologic diseases as autoimmune disorders.",
    "options": [],
    "answer": [
+    "Allergy and Immunology",
     "allergy and immunology"
    ],
-   "key": "allergy and immunology",
+   "key": "Allergy and Immunology",
    "accept": [
     "allergy and immunology"
    ],
@@ -55980,9 +56033,10 @@
    "q": "Write the name of the specialty that suits this scope: Prehospital emergency medical care of acutely ill or injured patients; most commonly rendered in an emergency department of a hospital or a free-standing urgent care facility.",
    "options": [],
    "answer": [
+    "Emergency medicine",
     "emergency medicine"
    ],
-   "key": "emergency medicine",
+   "key": "Emergency medicine",
    "accept": [
     "emergency medicine"
    ],
