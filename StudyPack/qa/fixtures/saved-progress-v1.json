@@ -1,0 +1,597 @@
+{
+ "note": "Saved localStorage state in the current (main @ 2475c88) format; keys are stored as 'mt:' + key. 'expected' was recorded on the untouched baseline build.",
+ "state": {
+  "boxes": {
+   "an:Amniorrhexis": {
+    "b": 3,
+    "t": 1760000000000
+   },
+   "an:Analgesia": {
+    "b": 4,
+    "t": 1760000060000
+   },
+   "an:Azoturia": {
+    "b": 3,
+    "t": 1760000120000
+   },
+   "an:Bradycardia": {
+    "b": 3,
+    "t": 1760000180000
+   },
+   "an:Cardioesophageal": {
+    "b": 3,
+    "t": 1760000240000
+   },
+   "an:Carditis": {
+    "b": 1,
+    "t": 1760000300000
+   },
+   "an:Cephalodynia": {
+    "b": 1,
+    "t": 1760000360000
+   },
+   "an:Colitis": {
+    "b": 5,
+    "t": 1760000420000
+   },
+   "an:Cyanosis": {
+    "b": 4,
+    "t": 1760000480000
+   },
+   "an:Cystocele": {
+    "b": 3,
+    "t": 1760000540000
+   },
+   "an:Erythrocyte": {
+    "b": 4,
+    "t": 1760000600000
+   },
+   "an:Febrile": {
+    "b": 1,
+    "t": 1760000660000
+   },
+   "an:Gastralgia": {
+    "b": 2,
+    "t": 1760000720000
+   },
+   "an:Hyperkalemia": {
+    "b": 4,
+    "t": 1760000780000
+   },
+   "an:Hypertension": {
+    "b": 5,
+    "t": 1760000840000
+   },
+   "an:Hypoglycemia": {
+    "b": 5,
+    "t": 1760000900000
+   },
+   "an:Hyponatremia": {
+    "b": 3,
+    "t": 1760000960000
+   },
+   "an:Hypothermia": {
+    "b": 4,
+    "t": 1760001020000
+   },
+   "an:Imbalance": {
+    "b": 1,
+    "t": 1760001080000
+   },
+   "an:Laparoscopy": {
+    "b": 2,
+    "t": 1760001140000
+   },
+   "an:Neuropathy": {
+    "b": 2,
+    "t": 1760001200000
+   },
+   "an:Normovolemia": {
+    "b": 1,
+    "t": 1760001260000
+   },
+   "an:Oncolysis": {
+    "b": 2,
+    "t": 1760001320000
+   },
+   "an:Optometry": {
+    "b": 1,
+    "t": 1760001380000
+   },
+   "an:Parenteral": {
+    "b": 1,
+    "t": 1760001440000
+   },
+   "an:Pleurodesis": {
+    "b": 1,
+    "t": 1760001500000
+   },
+   "an:Retinoschisis": {
+    "b": 5,
+    "t": 1760001560000
+   },
+   "an:Septoplasty": {
+    "b": 3,
+    "t": 1760001620000
+   },
+   "an:Tonsillectomy": {
+    "b": 3,
+    "t": 1760001680000
+   },
+   "an:Uteropexy": {
+    "b": 1,
+    "t": 1760001740000
+   },
+   "an:Vasectomy": {
+    "b": 1,
+    "t": 1760001800000
+   },
+   "an:Ventricle": {
+    "b": 2,
+    "t": 1760001860000
+   },
+   "pl:diagnosis": {
+    "b": 5,
+    "t": 1760001920000
+   },
+   "pl:fungus": {
+    "b": 2,
+    "t": 1760001980000
+   },
+   "pl:lumen": {
+    "b": 4,
+    "t": 1760002040000
+   },
+   "pl:phalanx": {
+    "b": 5,
+    "t": 1760002100000
+   },
+   "pl:vertebra": {
+    "b": 4,
+    "t": 1760002160000
+   },
+   "r:adj:-ar": {
+    "b": 2,
+    "t": 1760002220000
+   },
+   "r:adj:-form": {
+    "b": 2,
+    "t": 1760002280000
+   },
+   "r:adj:-ical": {
+    "b": 1,
+    "t": 1760002340000
+   },
+   "r:adj:-ile": {
+    "b": 3,
+    "t": 1760002400000
+   },
+   "r:adj:-ive": {
+    "b": 2,
+    "t": 1760002460000
+   },
+   "r:adj:-oid": {
+    "b": 3,
+    "t": 1760002520000
+   },
+   "r:chem:azot/o": {
+    "b": 5,
+    "t": 1760002580000
+   },
+   "r:chem:ferr/i": {
+    "b": 1,
+    "t": 1760002640000
+   },
+   "r:chem:lip/o": {
+    "b": 2,
+    "t": 1760002700000
+   },
+   "r:chem:prote/o": {
+    "b": 5,
+    "t": 1760002760000
+   },
+   "r:chem:steat/o": {
+    "b": 5,
+    "t": 1760002820000
+   },
+   "r:color:cyan/o": {
+    "b": 5,
+    "t": 1760002880000
+   },
+   "r:color:icter/": {
+    "b": 4,
+    "t": 1760002940000
+   },
+   "r:color:leuk/o": {
+    "b": 4,
+    "t": 1760003000000
+   },
+   "r:color:melan/o": {
+    "b": 3,
+    "t": 1760003060000
+   },
+   "r:color:polio": {
+    "b": 1,
+    "t": 1760003120000
+   },
+   "r:color:verd/o": {
+    "b": 1,
+    "t": 1760003180000
+   },
+   "r:cond:-iasis": {
+    "b": 2,
+    "t": 1760003240000
+   },
+   "r:cond:-y": {
+    "b": 5,
+    "t": 1760003300000
+   },
+   "r:deg:pan-": {
+    "b": 3,
+    "t": 1760003360000
+   },
+   "r:deg:super-": {
+    "b": 5,
+    "t": 1760003420000
+   },
+   "r:diag:-gram": {
+    "b": 4,
+    "t": 1760003480000
+   },
+   "r:diag:-graphy": {
+    "b": 2,
+    "t": 1760003540000
+   },
+   "r:diag:-metry": {
+    "b": 5,
+    "t": 1760003600000
+   },
+   "r:dir:ab": {
+    "b": 3,
+    "t": 1760003660000
+   },
+   "r:dir:ad": {
+    "b": 3,
+    "t": 1760003720000
+   },
+   "r:dir:endo": {
+    "b": 2,
+    "t": 1760003780000
+   },
+   "r:dis:carcin/o": {
+    "b": 3,
+    "t": 1760003840000
+   },
+   "r:dis:scler/o": {
+    "b": 2,
+    "t": 1760003900000
+   },
+   "r:neg:dis-": {
+    "b": 2,
+    "t": 1760003960000
+   },
+   "r:neg:in-": {
+    "b": 5,
+    "t": 1760004020000
+   },
+   "r:neg:un-": {
+    "b": 4,
+    "t": 1760004080000
+   },
+   "r:num:bi": {
+    "b": 4,
+    "t": 1760004140000
+   },
+   "r:num:di": {
+    "b": 4,
+    "t": 1760004200000
+   },
+   "r:num:penta": {
+    "b": 1,
+    "t": 1760004260000
+   },
+   "r:num:semi": {
+    "b": 3,
+    "t": 1760004320000
+   },
+   "r:num:tri": {
+    "b": 5,
+    "t": 1760004380000
+   },
+   "r:num:uni": {
+    "b": 5,
+    "t": 1760004440000
+   },
+   "r:numchart:deca-": {
+    "b": 2,
+    "t": 1760004500000
+   },
+   "r:numchart:di-": {
+    "b": 2,
+    "t": 1760004560000
+   },
+   "r:numchart:hepta-": {
+    "b": 1,
+    "t": 1760004620000
+   },
+   "r:numchart:hexa-": {
+    "b": 3,
+    "t": 1760004680000
+   },
+   "r:numchart:nona-": {
+    "b": 5,
+    "t": 1760004740000
+   },
+   "r:numchart:octa-": {
+    "b": 5,
+    "t": 1760004800000
+   },
+   "r:numchart:tetra-": {
+    "b": 1,
+    "t": 1760004860000
+   },
+   "r:pdis:brady-": {
+    "b": 5,
+    "t": 1760004920000
+   },
+   "r:pdis:mal-": {
+    "b": 2,
+    "t": 1760004980000
+   },
+   "r:pdis:tachy-": {
+    "b": 1,
+    "t": 1760005040000
+   },
+   "r:pdis:xero-": {
+    "b": 4,
+    "t": 1760005100000
+   },
+   "r:phys:bar/o": {
+    "b": 4,
+    "t": 1760005160000
+   },
+   "r:phys:chrom/o": {
+    "b": 4,
+    "t": 1760005220000
+   },
+   "r:phys:radio": {
+    "b": 2,
+    "t": 1760005280000
+   },
+   "r:pos:levo": {
+    "b": 3,
+    "t": 1760005340000
+   },
+   "r:pos:sinistro/o": {
+    "b": 3,
+    "t": 1760005400000
+   },
+   "r:sdis:-algia": {
+    "b": 5,
+    "t": 1760005460000
+   },
+   "r:sdis:-cele": {
+    "b": 2,
+    "t": 1760005520000
+   },
+   "r:sdis:-clasis": {
+    "b": 1,
+    "t": 1760005580000
+   },
+   "r:sdis:-itis": {
+    "b": 2,
+    "t": 1760005640000
+   },
+   "r:sdis:-megaly": {
+    "b": 4,
+    "t": 1760005700000
+   },
+   "r:sdis:-pathy": {
+    "b": 5,
+    "t": 1760005760000
+   },
+   "r:size:eu": {
+    "b": 5,
+    "t": 1760005820000
+   },
+   "r:size:hetero": {
+    "b": 3,
+    "t": 1760005880000
+   },
+   "r:size:iso": {
+    "b": 1,
+    "t": 1760005940000
+   },
+   "r:size:macro": {
+    "b": 3,
+    "t": 1760006000000
+   },
+   "r:size:mega": {
+    "b": 3,
+    "t": 1760006060000
+   },
+   "r:size:neo": {
+    "b": 4,
+    "t": 1760006120000
+   },
+   "r:size:ortho": {
+    "b": 1,
+    "t": 1760006180000
+   },
+   "r:size:pseudo": {
+    "b": 1,
+    "t": 1760006240000
+   },
+   "r:size:re": {
+    "b": 5,
+    "t": 1760006300000
+   },
+   "r:spec:-ian": {
+    "b": 5,
+    "t": 1760006360000
+   },
+   "r:spec:-iatrist": {
+    "b": 2,
+    "t": 1760006420000
+   },
+   "r:spec:-iatry": {
+    "b": 5,
+    "t": 1760006480000
+   },
+   "r:spec:-ist": {
+    "b": 2,
+    "t": 1760006540000
+   },
+   "r:spec:-logy": {
+    "b": 3,
+    "t": 1760006600000
+   },
+   "r:surg:-pexy": {
+    "b": 3,
+    "t": 1760006660000
+   },
+   "r:surg:-plasty": {
+    "b": 3,
+    "t": 1760006720000
+   },
+   "r:surg:-rrhaphy": {
+    "b": 5,
+    "t": 1760006780000
+   },
+   "r:surg:-stomy": {
+    "b": 1,
+    "t": 1760006840000
+   },
+   "r:surg:-tripsy": {
+    "b": 1,
+    "t": 1760006900000
+   },
+   "r:time:nyct/o": {
+    "b": 5,
+    "t": 1760006960000
+   },
+   "r:tpos:post-": {
+    "b": 5,
+    "t": 1760007020000
+   },
+   "r:tpos:pre-": {
+    "b": 1,
+    "t": 1760007080000
+   },
+   "r:tpos:pro-": {
+    "b": 2,
+    "t": 1760007140000
+   }
+  },
+  "session": {
+   "ids": [
+    "r:diag:-graphy",
+    "r:small:-ule",
+    "r:sdis:-itis",
+    "r:num:bi",
+    "r:pos:sinistro/o",
+    "an:Carcinogen"
+   ],
+   "queue": [
+    {
+     "id": "r:diag:-graphy",
+     "dir": "p2m"
+    },
+    {
+     "id": "r:small:-ule",
+     "dir": "p2m"
+    },
+    {
+     "id": "r:sdis:-itis",
+     "dir": "p2m"
+    },
+    {
+     "id": "r:num:bi",
+     "dir": "p2m"
+    },
+    {
+     "id": "r:pos:sinistro/o",
+     "dir": "p2m"
+    },
+    {
+     "id": "an:Carcinogen",
+     "dir": "p2m"
+    }
+   ],
+   "total": 6,
+   "done": 0,
+   "stats": {
+    "got": 0,
+    "hard": 0,
+    "again": 0
+   },
+   "per": {},
+   "label": "L3 L4 L5 · prefix, root, suffix"
+  },
+  "qhist": {
+   "1": {
+    "right": 7,
+    "total": 10
+   },
+   "2": {
+    "right": 12,
+    "total": 20
+   },
+   "3": {
+    "right": 40,
+    "total": 55
+   },
+   "4": {
+    "right": 18,
+    "total": 30
+   },
+   "5": {
+    "right": 9,
+    "total": 21
+   }
+  },
+  "fcCfg": {
+   "lecs": [
+    3,
+    4,
+    5
+   ],
+   "kinds": [
+    "prefix",
+    "root",
+    "suffix"
+   ],
+   "weak": false,
+   "dir": "p2m",
+   "shuffle": true
+  },
+  "prCfg": {
+   "mode": "mixed",
+   "lecs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "n": 25
+  },
+  "studyLec": 4,
+  "last": {
+   "type": "cards",
+   "label": "L3 L4 L5 · prefix, root, suffix"
+  }
+ },
+ "expected": {
+  "mastery": {
+   "Lecture 1 mastery": 70,
+   "Lecture 2 mastery": 45,
+   "Lecture 3 mastery": 50,
+   "Lecture 4 mastery": 45,
+   "Lecture 5 mastery": 28
+  },
+  "resume": "Resume flashcards (6 cards left)",
+  "weak": 49,
+  "known": 120
+ }
+}

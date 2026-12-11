@@ -1,4 +1,67 @@
-# HANDOFF: Medical Terminology Study Pack, Stage 1 (content)
+# HANDOFF: adding L06–L12 (branch `feat/l06-l12`)
+
+The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\Users\freef\Desktop\medterm-L06-L12\REPO_REPORT.md`.
+
+## Branch
+- `feat/l06-l12` was created from `origin/main` @ `2475c88`. Its upstream is unset on purpose, so a bare `git push` cannot reach main.
+- `security-hardening` is unchanged @ `576acda`.
+- Scratch folder: `StudyPack/.render/`, listed in `.git/info/exclude` and never committed.
+
+## Baseline (2026-12-11, untouched branch)
+- `python -I StudyPack/tools/check_content.py`: ALL CHECKS PASSED (exit 0), with 1 WARN: L3–L5 share 91% outside 70–90%.
+- Questions per lecture:
+
+  | Lecture | Questions | Typed |
+  |---|---:|---:|
+  | L1 | 27 | 10 |
+  | L2 | 43 | 28 |
+  | L3 | 305 | 274 |
+  | L4 | 215 | 186 |
+  | L5 | 149 | 127 |
+  | **Total** | **739** | **625** |
+
+  - Ids run q001–q739.
+- Section rows: L3 88 · L4 43 · L5 32. Analysis terms: L1 5 · L2 10 · L3 15 · L4 23 · L5 20.
+- Parity: `python -I -X utf8 qa/grader_parity.py && node qa/grader_parity.js` (run from StudyPack) gives 75/75.
+- `node StudyPack/pdf/build_pdf.js`: OK, 33 pages.
+- `node StudyPack/site/build.js`: OK, 1232 KB.
+- `npx playwright test` (run from StudyPack/qa): 23/23 passed in 2.8 min.
+- The rebuilt content.json equals the committed one except `meta.generated`. A copy is at `StudyPack/.render/baseline_content.json`.
+
+## Decisions (Phase 0, approved 2026-12-11)
+- Proposal A: ids and progress stay stable. L1–L5 are built in a frozen first pass. Each new lecture is built in its own pass with its own seed, and its ids are appended from q740. `content/frozen_ids.json` + `tools/freeze_ids.py`.
+- Proposal B: balance warnings only. L1+L2 ≤ 15%; each L3+ lecture at 0.5–2× the median questions per row; each L3+ lecture ≥ 8 questions per level. Print the actual values in every STOP report.
+- Slide typos: `SLIDE_TYPOS` / `ACCEPT_BOTH` / `TYPO_WORDS`, exactly as L1–L5 use them. `acceptNotSlide` only for "built correctly, but not the slide's word".
+- L1–L5 stay frozen. When an L6+ slide prints a word that an L1–L5 question accepts as "not on the slide", list it in the STOP report (check_content WARN); do not change L1–L5.
+- Transcriptions go in `StudyPack/content/transcripts/L06.md…L12.md`. They are used only for L6+ (`corpus_for`).
+- Exam info stays unchanged; ask again in Phase 3.
+- `lectureWeights` in `build_content.py` is left exactly as it is (L1–L5 only, read by nothing). Do not extend it.
+
+## Phase 1 (done, committed: "generalise lecture count (no content change)")
+- Code:
+  - `bank.qfp`; two-pass `bank_for()` + `corpus_for()` in `build_content.py`; `\d+` lecture regexes.
+  - `check_content.py`: frozen-id check, per-lecture corpus, LECS from meta, balance warnings.
+  - `app.html`: LECS from meta. `build_pdf.js`: TABLE_LECS.
+  - `site.spec.js`: LECS + `expectLecs()` + saved-progress test (`qa/fixtures/saved-progress-v1.json`, expected values recorded on main @ 2475c88).
+- Checks:
+  - check_content PASS; parity 75/75; PDF and site builds OK.
+  - content.json = baseline except `meta.generated`; print.html identical.
+  - Fake-L6 simulation: L1–L5 identical, ids from q740, stable across reruns.
+  - A tampered fingerprint makes the check FAIL, as intended.
+- Playwright was run offline (no network on 2026-12-11 evening). Every failure was an external-resource load error (Google Fonts / cdnjs), except the known issue below. The saved-progress test passed whenever its page loaded.
+
+## Known issue (pre-existing, NOT fixed; list it in the Phase 3 PR)
+- `layout … › horizontal overflow on practice` (e.g. 444 px at 400 px, 594 px at 390 px).
+- It happens sometimes, and only when the web fonts fail to load (offline). It was seen on main's own build too (`HEAD` index.html: 463 px at 400 px), so it is not caused by this branch. Likely cause: the wider fallback font on the practice screen.
+
+## Next step
+- Wait for "go" for L06.
+- Before L06's final checks, re-run `npx playwright test` once on a working network. If it is not 24/24 apart from the overflow above, STOP.
+- Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
+
+---
+
+# (Archive) HANDOFF: Medical Terminology Study Pack, Stage 1 (content)
 
 ## Goal
 Stage 1 of 5: `StudyPack\content\content.json` becomes the single verified source for the PDF and the website. The user's spec asks for:

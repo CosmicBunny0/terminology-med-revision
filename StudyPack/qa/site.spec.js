@@ -8,6 +8,9 @@ const URL = process.env.BASE_URL || "file:///" + path.resolve(__dirname, "..", "
 const SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
 const CONTENT = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content", "content.json"), "utf8"));
+const LECS = (CONTENT.meta.lectures || []).map(l => l.n);   // the lecture list the site reads (meta.lectures)
+// every test that loops over LECS fails first if the list is empty or lost one of L1–L5
+const expectLecs = () => expect(LECS, "meta.lectures must hold L1–L5").toEqual(expect.arrayContaining([1, 2, 3, 4, 5]));
 
 function watchErrors(page) {
   const errs = [];
@@ -145,8 +148,9 @@ test("works with localStorage throwing", async ({ page }) => {
 /* ---------- practice ---------- */
 test("practice: 30 quizzes x all modes, MCQs valid; typed answers", async ({ page }) => {
   const errs = watchErrors(page);
+  expectLecs();
   await page.goto(URL + "#practice");
-  const r = await page.evaluate(() => {
+  const r = await page.evaluate(LECS => {
     const { makeQuiz, overlap, retryForm } = window.MT, bad = [];
     let mcqs = 0;
     const checkMcq = (q, where) => {
@@ -160,11 +164,11 @@ test("practice: 30 quizzes x all modes, MCQs valid; typed answers", async ({ pag
       if (m) { const c = o.filter(p => window.MT.meaningOfPart(p, m[1]) && overlap(window.MT.meaningOfPart(p, m[1]), m[2])).length; if (c !== 1) bad.push(`${where} ${q.id} ${c} parts share the meaning: ${o.join(" | ")}`); }
     };
     for (const mode of ["mixed", "spell", "mcq", "analyze"]) for (let i = 0; i < 30; i++) {
-      const qs = makeQuiz(mode, [1, 2, 3, 4, 5], 40);
+      const qs = makeQuiz(mode, LECS, 40);
       qs.forEach(q => { if (q.type === "mcq") checkMcq(q, mode); const rf = retryForm(q); if (rf.type === "mcq") checkMcq(rf, "retry"); });
     }
     return { bad, mcqs };
-  });
+  }, LECS);
   expect(r.bad, r.bad.slice(0, 10).join("\n")).toEqual([]);
   expect(r.mcqs).toBeGreaterThan(500);
 
@@ -206,9 +210,10 @@ test("practice: 30 quizzes x all modes, MCQs valid; typed answers", async ({ pag
 
 /* ---------- study completeness ---------- */
 test("every content.json row appears in Study", async ({ page }) => {
+  expectLecs();
   await page.goto(URL + "#study");
   let total = 0;
-  for (const l of [1, 2, 3, 4, 5]) {
+  for (const l of LECS) {
     await page.click(`button[data-lec="${l}"]`);
     for (const s of CONTENT.sections.filter(x => x.lec === l)) {
       const n = await page.locator(`tr[data-row="${s.id}"]`).count();
@@ -244,12 +249,13 @@ test("look-alikes: every part has the colour of its own table (prefixes were gre
 });
 
 test("practice: lengths 15/25/40/60; exact count, or a clear message when fewer exist", async ({ page }) => {
+  expectLecs();
   await page.goto(URL + "#practice");
   await expect(page.locator("button[data-n]")).toHaveText(["15", "25", "40", "60"]);
   const pick = async (lec, n) => {
     await page.evaluate(() => { window.MT.PR.run = null; }); await page.click('.tab[data-tab="home"]'); await page.click('.tab[data-tab="practice"]');
     await page.click('button[data-mode="mixed"]');
-    for (const x of [1, 2, 3, 4, 5]) { const on = await page.getAttribute(`button.chip[data-lec="${x}"]`, "aria-pressed") === "true"; if (on !== (x === lec)) await page.click(`button.chip[data-lec="${x}"]`); }
+    for (const x of LECS) { const on = await page.getAttribute(`button.chip[data-lec="${x}"]`, "aria-pressed") === "true"; if (on !== (x === lec)) await page.click(`button.chip[data-lec="${x}"]`); }
     await page.click(`button[data-n="${n}"]`);
     await page.click('[data-a="start"]');
   };
@@ -371,5 +377,31 @@ test("partial marks: analysis + two blanks, Arabic feedback RTL with hyphen runs
   expect(b[0]).toContain('<bdi dir="ltr">-ist</bdi>');
   expect(b[1]).toContain('<bdi dir="ltr">hypo-</bdi>');
   expect(b[2]).toContain("&amp;");
+  expect(errs, errs.join("\n")).toEqual([]);
+});
+
+/* ---------- saved progress survives new lectures ---------- */
+// fixtures/saved-progress-v1.json = localStorage in the format of main @ 2475c88; "expected" was recorded on that build
+test("saved progress (current format) loads unchanged: card ids, L1–L5 mastery, weak cards, resume", async ({ page }) => {
+  const errs = watchErrors(page);
+  const FX = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "saved-progress-v1.json"), "utf8"));
+  await page.goto(URL + "#home");
+  await page.evaluate(s => { localStorage.clear(); for (const [k, v] of Object.entries(s)) localStorage.setItem("mt:" + k, JSON.stringify(v)); }, FX.state);
+  await page.reload();
+  const got = await page.evaluate(ids => {
+    const bx = window.MT.store.get("boxes", {});
+    return {
+      missing: ids.filter(id => !window.MT.CARD[id]),
+      mastery: Object.fromEntries([...document.querySelectorAll('[role="meter"]')].map(m => [m.getAttribute("aria-label"), +m.getAttribute("aria-valuenow")])),
+      resume: document.querySelector('[data-act="resume"]')?.textContent.trim() ?? null,
+      weak: Object.keys(bx).filter(id => window.MT.CARD[id] && bx[id].b <= 2).length,
+    };
+  }, [...Object.keys(FX.state.boxes), ...FX.state.session.ids]);
+  expect(got.missing, "saved card ids that no longer exist").toEqual([]);
+  for (const [label, v] of Object.entries(FX.expected.mastery)) expect(got.mastery[label], label).toBe(v);
+  expect(got.resume).toBe(FX.expected.resume);
+  expect(got.weak).toBe(FX.expected.weak);
+  await page.click('[data-act="resume"]');
+  await expect(page.locator("#flip")).toBeVisible();
   expect(errs, errs.join("\n")).toEqual([]);
 });

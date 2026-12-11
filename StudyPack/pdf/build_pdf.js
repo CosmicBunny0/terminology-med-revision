@@ -119,9 +119,10 @@ ${s.rows.map(r => `<tr><td>${partHTML(r.part, s.kind)}${r.alts.length ? `<div cl
 </tbody></table>`;
 }
 const lecConcepts = l => byLec(C.concepts, l).filter(c => !["numchart", "anti"].includes(c.id));
+const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length);   // lectures that have word-part tables
 const tables = `
-<section class="part-open"><div class="pn">2</div><h2>Word-part tables <span>L3 · L4 · L5</span></h2></section>
-${[3, 4, 5].map(l => `
+<section class="part-open"><div class="pn">2</div><h2>Word-part tables <span>${TABLE_LECS.map(l => "L" + l).join(" · ")}</span></h2></section>
+${TABLE_LECS.map(l => `
 <h3 class="lec">Lecture ${l} — ${esc(lecTitle(l).title)}</h3>
 ${lecConcepts(l).length ? `<div class="concepts">${lecConcepts(l).map(concept).join("")}</div>` : ""}
 ${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}`).join("")}`;

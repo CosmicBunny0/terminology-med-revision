@@ -18,9 +18,14 @@ Score 1–100 = band floor (easy 1 · medium 26 · hard 51 · max 76) + points, 
   · +4 two-part transfer (+2 more across lectures; a one-part transfer is capped at +6 = start of the hard band)
   · +5 error-find / odd-one-out · analysis: +3 per graded field beyond the first, +4 multi-step.  Ties broken by a seeded number.
 """
-import re, random
+import re, random, json, hashlib
 
 LEVELS = ["easy", "medium", "hard", "max"]
+
+
+def qfp(q):
+    """fingerprint of a question without its id (content/frozen_ids.json): any change to text, key, options, score… changes it."""
+    return hashlib.sha1(json.dumps({k: v for k, v in q.items() if k != "id"}, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 FLOOR = {"easy": 1, "medium": 26, "hard": 51, "max": 76}
 TYPED_KINDS = {"typed", "typed2", "analyze"}
 NO_MISTAKE = ["no mistake", "no mistakes", "none", "correct", "all correct"]

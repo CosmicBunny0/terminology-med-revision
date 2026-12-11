@@ -3,13 +3,14 @@ Run:  python -I StudyPack/tools/check_content.py      (imports build_content, so
 Gates R0–R8 (CLAUDE.md, Stage 3b): evidence, grounding of answer + every distractor, slide-typo words, def/extra parts,
 synonym clashes, exactly one correct answer, difficulty + score bands, coverage, counts.
 """
-import json, os, sys, re, collections
+import json, os, sys, re, collections, statistics
 sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_content as B  # same synonym rules + slide corpus the generator uses
 import slide_data as D
+import bank
 
 C = json.load(open(os.path.join(HERE, "..", "content", "content.json"), encoding="utf-8"))
 errors, warns = [], []
@@ -38,7 +39,10 @@ for k, keys in SCHEMA.items():
             E(f"{k}[{i}] needs lec (int) + slide")
 
 # ---------------- content: sections / analysis ----------------
+LECS = [l["n"] for l in C["meta"]["lectures"]]
+if not set(range(1, 6)) <= set(LECS): E(f"meta.lectures {LECS} is missing one of L1–L5")
 for s in C["sections"]:
+    B.CORPUS = B.corpus_for(s["lec"])   # each item is grounded in the slide text of its own lecture (and the earlier ones)
     if s["kind"] not in ("prefix", "root", "suffix"): E(f"section {s['id']} bad kind")
     seen = set()
     for r in s["rows"]:
@@ -66,7 +70,8 @@ LEVELS = ["easy", "medium", "hard", "max"]
 BAND = {"easy": (1, 25), "medium": (26, 50), "hard": (51, 75), "max": (76, 100)}
 SKILLS = {"recall", "reverse", "spell", "analyze", "discriminate", "apply-rule", "error-find"}
 FILES = {s["file"]: s for s in D.META["sources"]}
-TYPO_SLIDE = {"oligouria", "polioencephalities", "hemi thorax", "diarrrhea", "reputure"}
+TYPO_SLIDE = {re.sub(r"\s*\(.*\)$", "", t[1]).lower() for t in D.SLIDE_TYPOS if t[3] == "accept"}   # slide spellings of medical words
+# (lec, page) never used as evidence (CLAUDE.md exclusions); kept as data because the excluded pages are listed per lecture by hand
 EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 1)}
 # meanings that only come from a definition (def) or nowhere (extra): never a target or a distractor (R3)
 SLIDE_M = {p["meaning"].lower() for a in C["analysis"] for p in a["parts"] if p["meaning"] and p["from"] in ("slide", "table")}
@@ -121,8 +126,30 @@ def is_part(x):
     return x in PART_FORMS or x.lower() in {f.lower() for f in PART_FORMS}
 
 
+# frozen ids (content/frozen_ids.json): a locked lecture's questions must stay byte-identical, ids are never reused
+FZ = B.FROZEN
+QI = {q["id"]: q for q in Q}
+for fid, v in FZ["ids"].items():
+    if v["lec"] in FZ["locked"]:
+        if fid not in QI: E(f"frozen {fid} (L{v['lec']}) is missing")
+        elif bank.qfp(QI[fid]) != v["fp"]: E(f"frozen {fid} (L{v['lec']}) changed")
+for q in Q:
+    if q["lec"] in FZ["locked"] and q["id"] not in FZ["ids"]: E(f"{q['id']} is a new question in locked lecture L{q['lec']}")
+    elif q["id"] in FZ["ids"] and FZ["ids"][q["id"]]["fp"] != bank.qfp(q) and q["lec"] not in FZ["locked"]:
+        E(f"{q['id']} reuses a frozen id for a different question")
+unfrozen = [q["id"] for q in Q if q["id"] not in FZ["ids"]]
+if unfrozen: warns.append(f"{len(unfrozen)} question ids not in frozen_ids.json yet ({unfrozen[0]}…); run tools/freeze_ids.py once approved")
+# an L1–L5 "built correctly, but not the slide's word" answer that a later lecture's slides print (L1–L5 stay frozen: report only)
+if B.NEW_LECS:
+    last = B.corpus_for(B.NEW_LECS[-1])
+    for q in Q:
+        for a in q.get("acceptNotSlide", []):
+            if q["lec"] in FZ["locked"] and re.search(r"(?<![a-z])" + re.escape(B.gnorm(a)) + r"(?![a-z])", last):
+                warns.append(f"{q['id']} (L{q['lec']}) acceptNotSlide '{a}' is printed on a later lecture's slides")
+
 slots = collections.Counter()
 for q in Q:
+    B.CORPUS = B.corpus_for(q["lec"])
     qid, k = q["id"], q.get("kind")
     if k not in KINDS: E(f"{qid} bad kind {k}"); continue
     if q["type"] != KINDS[k]: E(f"{qid} legacy type {q['type']} does not match kind {k}")
@@ -253,33 +280,49 @@ cnt = collections.Counter((q["lec"], q["difficulty"]) for q in Q)
 typ = collections.Counter((q["lec"], q["kind"] in ("typed", "typed2", "analyze")) for q in Q)
 print("\nLecture | easy | medium | hard | max | total | typed")
 print("--------|-----:|-------:|-----:|----:|------:|------:")
-for l in range(1, 6):
+for l in LECS:
     row = [cnt[(l, d)] for d in LEVELS]
-    print(f"L{l}      | {row[0]:4} | {row[1]:6} | {row[2]:4} | {row[3]:3} | {sum(row):5} | {typ[(l, True)]:5}")
-tot = [sum(cnt[(l, d)] for l in range(1, 6)) for d in LEVELS]
-print(f"Total   | {tot[0]:4} | {tot[1]:6} | {tot[2]:4} | {tot[3]:3} | {len(Q):5} | {sum(typ[(l, True)] for l in range(1, 6)):5}")
-short = [f"L{l} {d}: {cnt[(l, d)]}" for l in range(1, 6) for d in LEVELS if cnt[(l, d)] < 8]
+    print(f"{'L%d' % l:<8}| {row[0]:4} | {row[1]:6} | {row[2]:4} | {row[3]:3} | {sum(row):5} | {typ[(l, True)]:5}")
+tot = [sum(cnt[(l, d)] for l in LECS) for d in LEVELS]
+print(f"Total   | {tot[0]:4} | {tot[1]:6} | {tot[2]:4} | {tot[3]:3} | {len(Q):5} | {sum(typ[(l, True)] for l in LECS):5}")
+short = [f"L{l} {d}: {cnt[(l, d)]}" for l in LECS for d in LEVELS if cnt[(l, d)] < 8]
 print("\nShortfalls (< 8 per lecture × level):", ", ".join(short) or "none")
 hist = collections.Counter((q["score"] - 1) // 10 for q in Q)
 print("\nScore histogram")
 for b in range(10):
     print(f"{b * 10 + 1:3}–{b * 10 + 10:3} | {hist[b]:4} {'#' * (hist[b] // 5)}")
 typed_share = prod
-share = sum(q["lec"] >= 3 for q in Q) / len(Q)
-print(f"\ntyped share {typed_share:.0%} · L3+L4+L5 share {share:.0%} · by type {dict(collections.Counter(q['type'] for q in Q))}")
+print(f"\ntyped share {typed_share:.0%} · by type {dict(collections.Counter(q['type'] for q in Q))}")
 print("by skill", dict(collections.Counter(q["skill"] for q in Q)))
 PAT = sorted({q["pattern"] for q in Q}, key=lambda x: int(x[1:]))
 pc = collections.Counter((q["lec"], q["pattern"]) for q in Q)
 print("\nLecture × pattern\n     " + " ".join(f"{p:>4}" for p in PAT))
-for l in range(1, 6):
-    print(f"L{l}   " + " ".join(f"{pc[(l, p)]:4}" for p in PAT))
+for l in LECS:
+    print(f"{'L%d' % l:<5}" + " ".join(f"{pc[(l, p)]:4}" for p in PAT))
 lp = collections.Counter((q["difficulty"], q["pattern"]) for q in Q)
 print("\nLevel × pattern\n       " + " ".join(f"{p:>4}" for p in PAT))
 for d in LEVELS:
     print(f"{d:6} " + " ".join(f"{lp[(d, p)]:4}" for p in PAT))
 print(f"MCQ answer slots {dict(sorted(slots.items()))} · T/F {len(tfs)} ({len(tfs) / len(Q):.1%}) · top templates {[(t, round(n / len(Q) * 100, 1)) for t, n in tplc.most_common(4)]}")
 if typed_share < 0.35: E(f"typed share {typed_share:.0%} < 35%")
-if not 0.7 <= share <= 0.9: warns.append(f"L3–L5 share {share:.0%} outside 70–90%")
+# lecture balance (warnings only). Replaces the old "L3–L5 share 70–90%" gate, which assumed 5 lectures.
+# 1) the intro lectures L1+L2 stay ≤ 15% of the bank; 2) every content lecture (L3+) has questions in proportion to its
+# slide-table rows (0.5×–2× the median questions-per-row); 3) every content lecture has ≥ 8 questions at each level.
+intro = sum(q["lec"] in (1, 2) for q in Q) / len(Q)
+rows_of = collections.Counter(s["lec"] for s in C["sections"] if s["id"] != "anti" for r in s["rows"])
+qn = collections.Counter(q["lec"] for q in Q)
+ratio = {l: qn[l] / rows_of[l] for l in LECS if l >= 3 and rows_of[l]}
+med = statistics.median(ratio.values()) if ratio else 0
+print(f"\nBalance: L1+L2 share {intro:.1%} (≤ 15%) · median questions/row {med:.2f}")
+for l in LECS:
+    if l < 3: continue
+    rel = ratio[l] / med if l in ratio and med else None
+    lv = {d: cnt[(l, d)] for d in LEVELS}
+    print(f"  L{l}: {qn[l]} q / {rows_of[l]} rows = {ratio.get(l, 0):.2f} ({rel:.2f}× median)" if rel is not None else f"  L{l}: {qn[l]} q / 0 rows",
+          "· per level", lv)
+    if rel is not None and not 0.5 <= rel <= 2: warns.append(f"L{l} questions/row {ratio[l]:.2f} is {rel:.2f}× the median (want 0.5–2×)")
+    if min(lv.values()) < 8: warns.append(f"L{l} has < 8 questions at a level: {lv}")
+if intro > 0.15: warns.append(f"L1+L2 share {intro:.1%} > 15%")
 for w in warns[:20]: print("WARN", w)
 if errors:
     for e in errors[:80]: print("FAIL", e)

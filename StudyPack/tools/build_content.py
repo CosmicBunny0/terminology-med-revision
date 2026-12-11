@@ -6,7 +6,7 @@ Run:  python -I StudyPack/tools/build_content.py   then   python -I StudyPack/to
 Question bank (Stage 3b): every question is slide-grounded (rules R0–R8 in CLAUDE.md / HANDOFF.md) and carries
 difficulty (easy|medium|hard|max), skill, score (1–100, computed below) and evidence [{file, page, quote}].
 """
-import json, os, re, random, sys, datetime, unicodedata
+import json, os, re, random, sys, datetime, unicodedata, types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,11 +22,11 @@ NPAGES = {s["lec"]: s["pages"] for s in D.META["sources"]}
 
 def pages(src):
     """'L3 p4, p7–9' -> '4, 7–9'"""
-    return re.sub(r"L\d p|p", "", src).strip()
+    return re.sub(r"L\d+ p|p", "", src).strip()
 
 
 def lec_of(src):
-    return int(re.match(r"L(\d)", src).group(1))
+    return int(re.match(r"L(\d+)", src).group(1))
 
 
 # =====================================================================================
@@ -48,10 +48,10 @@ def gnorm(s):
     return s.strip().rstrip(".")
 
 
-def _corpus():
+def _corpus(extra=""):
     txt = open(os.path.join(CONTENT_DIR, "slide-transcription.md"), encoding="utf-8").read()
     layer = json.load(open(os.path.join(CONTENT_DIR, "slide-text-layer.json"), encoding="utf-8"))
-    c = gnorm(txt + "\n" + "\n".join(layer.values()))
+    c = gnorm(txt + "\n" + "\n".join(layer.values()) + extra)
     fixed = c
     for a, b in SILENT:
         fixed = fixed.replace(a, b)
@@ -60,6 +60,23 @@ def _corpus():
 
 
 CORPUS = _corpus()
+# the lectures whose questions are frozen byte-identical (content/frozen_ids.json "locked")
+FROZEN = json.load(open(os.path.join(CONTENT_DIR, "frozen_ids.json"), encoding="utf-8"))
+LOCKED = set(FROZEN["locked"])
+NEW_LECS = sorted(l["lec"] for l in D.META["lectures"] if l["lec"] not in LOCKED)
+_CORPUS_OF = {}
+
+
+def corpus_for(lec):
+    """slide text a lecture's items may be grounded in: locked lectures see only the L1–L5 corpus (so they never change);
+    a new lecture sees it plus content/transcripts/L06.md … up to its own lecture (so a later lecture never changes it)."""
+    if lec in LOCKED:
+        return CORPUS
+    if lec not in _CORPUS_OF:
+        extra = "".join("\n" + open(os.path.join(CONTENT_DIR, "transcripts", f"L{l:02d}.md"), encoding="utf-8").read()
+                        for l in NEW_LECS if l <= lec)
+        _CORPUS_OF[lec] = _corpus(extra)
+    return _CORPUS_OF[lec]
 
 
 def grounded(s):
@@ -251,7 +268,7 @@ ANALYSIS_QUOTE = {
 # colour splits shown on the slides (slide-transcription.md, "Colour splits"): term -> (lec, page, split)
 COLOUR = {}
 for line in open(os.path.join(CONTENT_DIR, "slide-transcription.md"), encoding="utf-8").read().split("## Colour splits", 1)[1].splitlines()[1:]:
-    m = re.match(r"L(\d) p(\d+): (.*)", line.strip())
+    m = re.match(r"L(\d+) p(\d+): (.*)", line.strip())
     if not m: continue
     for item in m[3].split(" · "):
         sp = re.sub(r"\s*\(.*\)$", "", item).strip()
@@ -880,6 +897,7 @@ def M9(p):
 
 
 # ---------------- max: synonym pairs and odd-one-out ----------------
+# keyed by lecture 3/4/5 on purpose: X5/X6/X3 belong to the pre-bank.py generator and nothing calls them now
 SYN_PAIRS = {3: [("mon/o", "uni"), ("di", "bi"), ("levo", "sinistro/o"), ("dia", "per"), ("per", "trans"), ("macro", "mega"), ("xanth/o", "icter/")],
              4: [("-algia", "-dynia"), ("un-", "a-"), ("in-", "un-"), ("pre-", "pro-"), ("-iatrics", "-iatry"), ("-ist", "-iatrist")],
              5: [("-cle", "-ole"), ("-ula", "-ule"), ("-ac", "-ic"), ("-al", "-ous"), ("-form", "-oid")]}
@@ -954,7 +972,43 @@ def CQ(c):
 # generate: Stage 3b exam-grade bank (tools/bank.py — pattern library P1–P14, documented score weights)
 # =====================================================================================
 import bank
-Q = bank.build(sys.modules[__name__])
+_G = globals()
+VIEW = ("ROWS", "analysis", "LOOK", "DEF_WORDS", "plurals", "RULE_EX", "CORPUS", "D", "SEED")
+
+
+def bank_for(lecs, seed, corpus):
+    """bank.build on a view of the data that holds only these lectures (bank.build and the helpers here read these
+    module globals at call time). The locked lectures are built exactly as before; each new lecture gets its own seed,
+    so adding a lecture never changes the questions of another one."""
+    saved = {k: _G[k] for k in VIEW}
+    rows = [r for r in ROWS if r["lec"] in lecs]
+    dw = {}
+    for r in rows:
+        if r["word"] and r["def1"]:
+            dw.setdefault(gnorm(r["def1"]), set()).add(r["word"])
+    _G.update(ROWS=rows, analysis=[a for a in analysis if a["lec"] in lecs], LOOK=[g for g in LOOK if all(r["lec"] in lecs for r in g)],
+              DEF_WORDS=dw, plurals=[p for p in plurals if p["lec"] in lecs], RULE_EX=[x for x in RULE_EX if term_lec(x[0]) in lecs],
+              CORPUS=corpus, D=types.SimpleNamespace(**{**vars(D), "CONCEPT_Q": [c for c in D.CONCEPT_Q if c["lec"] in lecs]}), SEED=seed)
+    try:
+        return bank.build(sys.modules[__name__])
+    finally:
+        _G.update(saved)
+
+
+# pass 1: the locked lectures (L1–L5), unchanged.  pass 2: each new lecture on its own, appended after them; a question
+# keeps its frozen id when its fingerprint matches, otherwise it gets the next never-used number.
+Q = bank_for(LOCKED, SEED, CORPUS)
+seen = {(q["kind"], gnorm(q["q"])) for q in Q}
+fp_id = {v["fp"]: k for k, v in FROZEN["ids"].items()}
+next_id = max(int(k[1:]) for k in FROZEN["ids"]) + 1
+for lec in NEW_LECS:
+    for q in bank_for({lec}, SEED + lec, corpus_for(lec)):   # comes sorted by (difficulty, score, tie)
+        if (q["kind"], gnorm(q["q"])) in seen:   # same question as an earlier lecture's: keep the earlier one
+            continue
+        seen.add((q["kind"], gnorm(q["q"])))
+        q["id"] = fp_id.get(bank.qfp(q)) or f"q{next_id:03d}"
+        next_id += q["id"] == f"q{next_id:03d}"
+        Q.append(q)
 
 content = {"meta": meta, "concepts": concepts, "rules_intro": rules_intro, "rules": rules, "pronunciation": pronunciation,
            "plurals": plurals, "sections": sections, "analysis": analysis, "lookalikes": lookalikes,

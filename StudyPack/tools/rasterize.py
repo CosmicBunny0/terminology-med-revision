@@ -1,4 +1,5 @@
-"""Render every slide page to StudyPack/content/pages/L{n}_p{NN}.png (110 dpi; dense image tables at 150 dpi)."""
+"""Render every slide page to StudyPack/content/pages/L{n}_p{NN}.png (110 dpi; dense image tables at 150 dpi).
+L1–L5 only: those PDFs sat next to the repo when it was built; they are not in git, so the list cannot come from data."""
 import pymupdf, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "StudyPack", "content", "pages")
