@@ -119,8 +119,20 @@ ${s.rows.map(r => `<tr><td>${partHTML(r.part, s.kind)}${r.alts.length ? `<div cl
 </tbody></table>`;
 }
 const lecConcepts = l => byLec(C.concepts, l).filter(c => !["numchart", "anti"].includes(c.id));
-// lectures that have word-part tables or specialty tables (L06+)
-const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length || byLec(C.specialties, l).length);
+// lectures that have word-part tables, specialty tables (L06+) or glossary tables (L07+)
+const GLOSS = C.glossary || [];
+const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length || byLec(C.specialties, l).length || byLec(GLOSS, l).length);
+const GL_COLS = { disease: ["Term", "Meaning"], abbrev: ["Abbreviation", "Meaning", "Example"], idiom: ["Idiom", "Meaning", "Medical term", "Example"] };
+function glossaryTables(list) {
+  return Object.keys(GL_COLS).map(t => {
+    const rows = list.filter(g => g.table === t);
+    if (!rows.length) return "";
+    const a = rows[0].slide, b = rows[rows.length - 1].slide;
+    return `<h4 class="tt">${esc(C.glossaryTables[t])} ${ref(rows[0].lec, a === b ? a : `${a}–${b}`)}</h4>
+<table class="t"><thead><tr>${GL_COLS[t].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+${rows.map(g => `<tr><td><b>${esc(g.term)}</b>${t !== "abbrev" ? " " + ref(g.lec, g.slide) : ""}</td><td>${esc(g.meaning)}</td>${t === "idiom" ? `<td><b>${esc(g.medical || "—")}</b></td>` : ""}${t !== "disease" ? `<td class="exm">${esc(g.example)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  }).join("");
+}
 function specialtyTable(list) {
   if (!list.length) return "";
   return `<h4 class="tt">Physicians' specialty ${ref(list[0].lec, `${list[0].slide}–${list[list.length - 1].slide}`)}</h4>
@@ -133,7 +145,8 @@ ${TABLE_LECS.map(l => `
 <h3 class="lec">Lecture ${l} — ${esc(lecTitle(l).title)}</h3>
 ${lecConcepts(l).length ? `<div class="concepts">${lecConcepts(l).map(concept).join("")}</div>` : ""}
 ${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}
-${specialtyTable(byLec(C.specialties, l))}`).join("")}`;
+${specialtyTable(byLec(C.specialties, l))}
+${glossaryTables(byLec(GLOSS, l))}`).join("")}`;
 
 /* ---------- part 3: analysis ---------- */
 const FROM = { slide: "", table: "", def: "", extra: "*" };

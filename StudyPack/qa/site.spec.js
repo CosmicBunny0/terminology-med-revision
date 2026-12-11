@@ -443,3 +443,46 @@ test("specialties: every row in Study, flashcards both ways, Arabic feedback RTL
   await page.screenshot({ path: path.join(SHOTS, "specialty-feedback-375.png"), fullPage: false });
   expect(errs, errs.join("\n")).toEqual([]);
 });
+
+test("glossary: every L07 row in Study, flashcards both ways, other-row answer named, ';' meaning in one LTR run at 375px", async ({ page }) => {
+  const GL = CONTENT.glossary || [];
+  expect(GL.length, "content.json must hold the L07 glossary rows").toBeGreaterThan(0);
+  await page.setViewportSize({ width: 375, height: 812 });
+  const errs = watchErrors(page);
+  await page.goto(URL + "#study");
+  for (const l of [...new Set(GL.map(g => g.lec))]) {
+    await page.click(`button[data-lec="${l}"]`);
+    for (const t of [...new Set(GL.filter(g => g.lec === l).map(g => g.table))]) {
+      await page.click(`details[data-sec="gl-${t}"] summary`);
+      await expect(page.locator(`tr[data-gl="${t}"]`)).toHaveCount(GL.filter(g => g.lec === l && g.table === t).length);
+      await noOverflow(page, `L${l} ${t} table`);
+      if (t !== "idiom") await page.click(`details[data-sec="gl-${t}"] summary`);   // collapse, so the next summary is not under the sticky header
+    }
+  }
+  await page.screenshot({ path: path.join(SHOTS, "glossary-375.png"), fullPage: false });
+  // flashcards: one row of each table, term -> meaning and meaning -> term
+  for (const g of [...new Map(GL.map(g => [g.table, g])).values()]) {
+    for (const dir of ["p2m", "m2p"]) {
+      await page.goto(URL + "#cards");
+      await page.evaluate(([id, dir]) => { const { FC } = window.MT; FC.cfg = { ...FC.cfg, dir, shuffle: false }; FC.begin([id], "gl"); }, [g.id, dir]);
+      await expect(page.locator("#flip .front")).toContainText(dir === "p2m" ? g.term : g.meaning);
+      await page.click("#flip");
+      await expect(page.locator("#flip .back")).toContainText(dir === "p2m" ? g.meaning : g.term);
+      await noOverflow(page, `${g.table} card ${dir}`);
+    }
+  }
+  // a different row's term typed in: the feedback names that row, and a meaning with ";" stays one LTR run
+  await page.goto(URL + "#practice");
+  const q = await page.evaluate(() => { const { BANK, PR } = window.MT; const q = BANK.Q.find(x => x.kind === "typed" && x.tpl === "GLd:0" && x.term === "Acute");
+    PR.begin([{ ...q, bank: true }], "gl"); return q; });
+  await page.fill("#tin", "sign");
+  await page.locator("#tform button").click();
+  const ar = page.locator(".fb .ar[dir=rtl]").first();
+  await expect(ar).toContainText("Sign");
+  await expect(ar).toContainText("Acute");
+  const runs = await ar.locator("bdi[dir=ltr]").allTextContents();
+  expect(runs.some(r => r.includes("A mark; objective evidence")), runs.join(" | ")).toBe(true);
+  await noOverflow(page, "glossary feedback");
+  await page.screenshot({ path: path.join(SHOTS, "glossary-feedback-375.png"), fullPage: false });
+  expect(errs, errs.join("\n")).toEqual([]);
+});

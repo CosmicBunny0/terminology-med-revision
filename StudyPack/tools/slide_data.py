@@ -18,6 +18,7 @@ META = {
         {"lec": 5, "file": "Lecture 5-Medical Terminology - Clinical - Fall 26-27.pdf", "by": "Made by Assoc. Prof. Dr. Amira A. Alqazar · edited by Dr. Hagar Belal Ahmad", "pages": 9},
         {"lec": 0, "file": "Medical terminology Training Sheet.pdf", "by": "Dr. Hagar Belal Ahmad Abo-Zalam", "pages": 1},
         {"lec": 6, "file": "06 - Lecture 06 - Suffixes and Medical Specialties.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 10},
+        {"lec": 7, "file": "07 - Lecture 07 - Disease Terms and Pharmaceutical Abbreviations.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 21},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -35,6 +36,7 @@ META = {
         {"lec": 4, "title": "Prefixes (time/position, disease, degree, negative) + suffixes (specialties, condition, disease)"},
         {"lec": 5, "title": "Suffixes (recording/instruments, small, surgery, adjective)"},
         {"lec": 6, "title": "Fields of medical practice: physicians' specialty"},
+        {"lec": 7, "title": "Medical terms related to disease, pharmacy abbreviations, medical idioms"},
     ],
 }
 
@@ -386,6 +388,92 @@ SPECIALTIES = [
 # and a narrower specialty never gets its wider sibling as a distractor (Neurology ⊂ Neurological surgery)
 SP_BROAD = {"Family practice", "Internal medicine", "General surgery"}
 SP_WIDER = {"Neurology": "Neurological surgery"}
+
+# ---------- GLOSSARY TABLES (L07+: Term | Meaning tables with no word parts) ----------
+# GL(lec, page, table, term as printed, [other accepted forms], meaning as printed, example=slide example, medical=slide "Medical terminology")
+# table: "disease" (Term | Meaning), "abbrev" (Abbreviation | Meaning | Example), "idiom" (idiom slide: Meaning + Medical terminology)
+GL_TABLES = {"disease": "Medical terms related to disease", "abbrev": "Pharmacy abbreviations", "idiom": "Medical idioms"}
+
+
+def GL(lec, page, table, term, accept, meaning, example=None, medical=None):
+    return {"lec": lec, "page": page, "table": table, "term": term, "accept": accept, "meaning": meaning, "example": example, "medical": medical}
+
+
+GLOSSARY = [
+    # L07 pages 3–6 (disease), 8 (abbrev), 10–21 (idiom); see content/transcripts/L07.md. Rows keep the slide's order.
+    GL(7, 3, "disease", "Marked", [], "Significant"),
+    GL(7, 3, "disease", "Unremarkable", [], "Not significant"),
+    GL(7, 3, "disease", "Sign", [], "A mark; objective evidence of disease that can be seen or verified by an examiner."),
+    GL(7, 3, "disease", "Symptom", [], "Occurrence; subjective evidence of disease that is perceived by the patient and often noted in his or her own words."),
+    GL(7, 3, "disease", "Syndrome", [], "A combination of symptoms and signs (running together) that give a different clinical picture indicating a particular condition or disease."),
+    GL(7, 4, "disease", "Acute", [], "Sharp; having intense, often severe symptoms and a short course."),
+    GL(7, 4, "disease", "Chronic", [], "A condition developing slowly and persisting over time."),
+    GL(7, 4, "disease", "Benign", [], "Mild or noncancerous."),
+    GL(7, 4, "disease", "Malignant", [], "Harmful or cancerous."),
+    GL(7, 4, "disease", "Degeneration", [], "Gradual deterioration of normal cells and body functions."),
+    GL(7, 4, "disease", "Degenerative disease", [], "Any disease in which there is deterioration of structure or function of tissue."),
+    GL(7, 4, "disease", "Diagnosis", [], "Determination of the presence of a disease based on an evaluation of symptoms, signs, and test findings (results)."),
+    GL(7, 5, "disease", "Etiology", [], "Cause of a disease"),
+    GL(7, 5, "disease", "Exacerbation", [], "Increase in severity of a disease with aggravation of symptoms"),
+    GL(7, 5, "disease", "Remission", [], "A period in which symptoms and signs stop or abate"),
+    GL(7, 5, "disease", "Febrile", [], "Relating to a fever (elevated temperature)"),
+    GL(7, 5, "disease", "Gross", [], "Large; visible to the naked eye"),
+    GL(7, 5, "disease", "Idiopathic", [], "A condition occurring without a clearly identified cause"),
+    GL(7, 5, "disease", "Localized", [], "Limited to a definite area or part"),
+    GL(7, 6, "disease", "Systemic", [], "Relating to the whole body rather than only a part"),
+    GL(7, 6, "disease", "Malaise", [], "A feeling of unwellness, often the first indication of illness"),
+    GL(7, 6, "disease", "Equivocal", [], "Vague, questionable"),
+    GL(7, 6, "disease", "Morbidity", [], "Sick; a state of disease"),
+    GL(7, 6, "disease", "Mortality", [], "Death; state of being mortal"),
+    GL(7, 6, "disease", "Progressive", [], "The advance of a condition as signs and symptoms increase in severity"),
+    GL(7, 6, "disease", "Prophylaxis", [], "A process that prevents disease."),
+    GL(7, 6, "disease", "Recurrent", [], "To occur again; describes a return of symptoms and signs after a period of quiescence"),
+    GL(7, 8, "abbrev", "a.c.", [], "Before meals", example="Take the medication 30 minutes a.c."),
+    GL(7, 8, "abbrev", "p.c.", [], "After meals", example="Take the medication 30 minutes p.c."),
+    GL(7, 8, "abbrev", "c.", [], "With food", example="Take the medication c. food."),
+    GL(7, 8, "abbrev", "q.d.", [], "Every day (once daily)", example="Take one tablet q.d."),
+    GL(7, 8, "abbrev", "b.i.d.", [], "Twice a day", example="Take one tablet b.i.d."),
+    GL(7, 8, "abbrev", "t.i.d.", [], "Three times a day", example="Take one tablet t.i.d."),
+    GL(7, 8, "abbrev", "q.i.d.", [], "Four times a day", example="Take one tablet q.i.d."),
+    GL(7, 8, "abbrev", "q4h", [], "Every 4 hours", example="Take one tablet q4h."),
+    GL(7, 8, "abbrev", "q6h", [], "Every 6 hours", example="Take one tablet q6h."),
+    GL(7, 8, "abbrev", "q8h", [], "Every 8 hours", example="Take one tablet q8h."),
+    GL(7, 8, "abbrev", "q.a.m.", [], "Every morning", example="Take one tablet q.a.m."),
+    GL(7, 8, "abbrev", "q.p.m.", [], "Every evening", example="Take one tablet q.p.m."),
+    GL(7, 8, "abbrev", "PRN", [], "As needed", example="Take one tablet PRN for pain."),
+    GL(7, 8, "abbrev", "Stat", [], "Immediately", example="Administer the medication stat."),
+    GL(7, 8, "abbrev", "SOS", [], "If necessary", example="Take one tablet SOS for pain."),
+    GL(7, 10, "idiom", "Alive and kicking", [], "Healthy, active, full of energy, and still functioning well, especially after difficulties or illness.", medical="Alive / In good health",
+       example="My grandfather is 90 years old but still alive and kicking."),
+    GL(7, 11, "idiom", "As pale as a ghost", [], "Extremely pale in the face, usually because of fear, shock, illness, or weakness.", medical="Pallor",
+       example="She was as pale as a ghost after hearing the bad news."),
+    GL(7, 12, "idiom", "At death's door", [], "Extremely ill or very close to dying.", medical="Critically ill",
+       example="He was at death's door after the severe accident."),
+    GL(7, 13, "idiom", "Back on one's feet", [], "To recover from an illness or injury and return to normal health and daily activities.", medical="Recovered / Convalescent",
+       example="After two weeks in the hospital, he is finally back on his feet."),
+    GL(7, 14, "idiom", "Go under the knife", [], "To undergo surgery or a surgical operation.", medical="Undergo surgery",
+       example="She had to go under the knife to remove her appendix."),
+    GL(7, 15, "idiom", "Go viral", [], "To become extremely popular or widely shared very quickly on the internet.",
+       example="Her educational video went viral on TikTok."),
+    GL(7, 16, "idiom", "Feel on top of the world", [], "To feel extremely healthy, energetic, and physically well.", medical="Optimal health",
+       example="After recovering from the flu, I feel on top of the world."),
+    GL(7, 17, "idiom", "Under the weather", [], "To feel slightly ill, unwell, or not in good health.", medical="Malaise",
+       example="I'm feeling a bit under the weather today, so I'm staying home."),
+    GL(7, 18, "idiom", "Sick as a dog", [], "To feel extremely ill or feeling very unwell.", medical="Severe illness",
+       example="I was sick as a dog yesterday, so I couldn't attend the lecture."),
+    GL(7, 19, "idiom", "Get a charley horse", [], "To experience a sudden, painful muscle cramp, usually in the leg, especially the calf muscle.", medical="Muscle cramp",
+       example="He woke up with a charley horse in his calf."),
+    GL(7, 20, "idiom", "Run in the family", [], "A particular characteristic, habit, talent, or medical condition is common among several members of the same family, often because it is inherited or influenced by genetics.",
+       medical="Hereditary / Familial", example="Diabetes runs in my family."),
+    GL(7, 21, "idiom", "Feel faint", [], "To feel as if you are about to lose consciousness or faint. It may be accompanied by dizziness, weakness, blurred vision, or sweating.",
+       medical="Presyncope (Near-syncope)", example="She felt faint after standing in the hot sun for a long time."),
+]
+# max two-blank questions: only rows that sit next to each other on the same slide page (checked in bank.py)
+GL_PAIRS = [("Marked", "Unremarkable"), ("Sign", "Symptom"), ("Acute", "Chronic"), ("Benign", "Malignant"), ("Degeneration", "Degenerative disease"),
+            ("Exacerbation", "Remission"), ("Morbidity", "Mortality"), ("a.c.", "p.c."), ("q.a.m.", "q.p.m.")]
+# near-synonym rows: never a distractor (MCQ) or a false T/F swap for each other
+GL_CLOSE = [{"Exacerbation", "Progressive"}, {"Degeneration", "Degenerative disease"}, {"PRN", "SOS"},
+            {"At death's door", "Sick as a dog"}, {"Alive and kicking", "Feel on top of the world", "Back on one's feet"}]
 
 # ---------- WORD-STRUCTURE ANALYSIS ----------
 # part = [type, text, meaning, src]; type p/r/v/s; src: "slide" = split+meaning shown on the slide,

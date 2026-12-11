@@ -243,6 +243,13 @@ specialties = [{"id": f"l{s['lec']}sp:{s['specialty']}", "lec": s["lec"], "slide
                 "names": s["names"], "scope": s["scope"], "specialist": s["specialist"], "people": s["people"],
                 "quote": f"{s['specialty']} | {s['scope']} | {s['specialist']}"} for s in D.SPECIALTIES]
 
+# glossary tables (L07 onward): term | meaning (+ example / medical term), exactly as printed. A dotted abbreviation is also
+# accepted without its dots (b.i.d. = bid); the slide form stays the shown answer.
+glossary = [{"id": f"l{g['lec']}gl:{g['table']}:{g['term']}", "lec": g["lec"], "slide": str(g["page"]), "table": g["table"], "term": g["term"],
+             "accept": list(dict.fromkeys([g["term"]] + g["accept"] + ([g["term"].replace(".", "")] if "." in g["term"] else []))),
+             "meaning": g["meaning"], "example": g["example"], "medical": g["medical"],
+             "quote": " | ".join(x for x in (g["term"], g["meaning"], g["example"], g["medical"]) if x)} for g in D.GLOSSARY]
+
 A = D.A
 EXTRA_ANALYSIS = [
     A("Antenatal", 4, "L4 p4", [["p", "ante", "before", "table"], ["r", "nat", "birth", "def"], ["s", "al", "pertaining to", "table"]], "Before birth"),
@@ -978,7 +985,7 @@ def CQ(c):
 # =====================================================================================
 import bank
 _G = globals()
-VIEW = ("ROWS", "analysis", "LOOK", "DEF_WORDS", "plurals", "RULE_EX", "CORPUS", "D", "SEED", "specialties")
+VIEW = ("ROWS", "analysis", "LOOK", "DEF_WORDS", "plurals", "RULE_EX", "CORPUS", "D", "SEED", "specialties", "glossary")
 
 
 def bank_for(lecs, seed, corpus):
@@ -991,7 +998,7 @@ def bank_for(lecs, seed, corpus):
     for r in rows:
         if r["word"] and r["def1"]:
             dw.setdefault(gnorm(r["def1"]), set()).add(r["word"])
-    _G.update(specialties=[s for s in specialties if s["lec"] in lecs], ROWS=rows, analysis=[a for a in analysis if a["lec"] in lecs], LOOK=[g for g in LOOK if all(r["lec"] in lecs for r in g)],
+    _G.update(specialties=[s for s in specialties if s["lec"] in lecs], glossary=[g for g in glossary if g["lec"] in lecs], ROWS=rows, analysis=[a for a in analysis if a["lec"] in lecs], LOOK=[g for g in LOOK if all(r["lec"] in lecs for r in g)],
               DEF_WORDS=dw, plurals=[p for p in plurals if p["lec"] in lecs], RULE_EX=[x for x in RULE_EX if term_lec(x[0]) in lecs],
               CORPUS=corpus, D=types.SimpleNamespace(**{**vars(D), "CONCEPT_Q": [c for c in D.CONCEPT_Q if c["lec"] in lecs]}), SEED=seed)
     try:
@@ -1017,7 +1024,7 @@ for lec in NEW_LECS:
 
 content = {"meta": meta, "concepts": concepts, "rules_intro": rules_intro, "rules": rules, "pronunciation": pronunciation,
            "plurals": plurals, "sections": sections, "analysis": analysis, "lookalikes": lookalikes,
-           "spellingTraps": spellingTraps, "specialties": specialties, "questions": Q,
+           "spellingTraps": spellingTraps, "specialties": specialties, "glossary": glossary, "glossaryTables": D.GL_TABLES, "questions": Q,
            "bank": {"levels": bank.LEVELS, "band": bank.FLOOR, "seed": SEED, "scoreDoc": bank.__doc__.split("Score 1–100", 1)[1].strip(),
                     "mix": {"easy": 20, "medium": 35, "hard": 30, "max": 15},
                     "lectureWeights": {"1": 8, "2": 12, "3": 40, "4": 22, "5": 18}}}

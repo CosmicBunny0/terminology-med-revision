@@ -69,9 +69,21 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - Known overflow issue seen again ONLINE (463 px at 400 px, practice screen, `layout 400x850 dark`). It passed 8/8 on rerun, so it is intermittent and not only a font-loading problem. Still pre-existing (same width on main).
 - Checks: check_content PASS; L1–L5 questions = baseline; parity 77/77 plus a full L6 sweep (945/945); PDF 34 pages; Playwright online 25/25.
 
+## Phase 2 · L07 "Disease terms · Pharmacy abbreviations · Medical idioms" (done, committed: "add L07 glossary tables")
+- New type `GLOSSARY` (`slide_data.py` `GL()` → `content.json` `glossary[]` + `glossaryTables`, id `l7gl:<table>:<term>`). Tables: disease (p3–6, 27 rows), abbrev (p8, 15), idiom (p10–21, 12). Transcription: `content/transcripts/L07.md`. p21 "To" restored (user decision). The 2 idioms named only in the p9 cover art are left out; CLAUDE.md idiom rule narrowed to L07 pp10–21.
+- A dotted abbreviation also accepts its dot-free form (b.i.d. = bid); the slide form is the shown answer.
+- 169 questions (q902–q1070, NOT frozen yet: run `tools/freeze_ids.py` once approved):
+  - disease: typed meaning → term (hard P13), MCQ (easy), T/F (medium; false swaps never use `GL_CLOSE` near-synonyms)
+  - abbrev: MCQ meaning (easy), typed meaning → abbreviation (medium P6), MCQ blanked slide example (medium)
+  - idiom: MCQ meaning → idiom (easy), idiom → medical term and medical term → idiom (medium; "Go viral" has no medical term)
+  - max: 9 two-blank questions (P9), only for `GL_PAIRS` rows that sit next to each other on one slide page (bank.py asserts it). Neutral stem ("Two neighbouring rows…"), each blank graded like the one-blank typed question.
+- Wrong typed answer that is another row's term: errorMap names that row (as L06). Meanings lose their trailing period inside stems/notes.
+- `app.html` BIDI_RX now includes ";" (approved): a meaning like "Sharp; having…" stays one LTR run. Display only. Affected notes: L3 q086, q166 + T/F corrections q157–q160, q428, q432, q628, q631; L7 notes with ";" (list in `.render/L07/semicolon_notes.txt`).
+- check_content R7: an "idiom" question is allowed only with evidence from L07 pp10–21.
+- Site: Study tables per glossary table (`glossaryBlock`), flashcard kinds Disease terms / Abbreviations / Idioms, bank mistakes link to the card. PDF: three tables under Lecture 7. New Playwright test "glossary: …".
+
 ## Next step
-- L07 steps A–B done: `content/transcripts/L07.md` (uncommitted until the L07 commit). Waiting for answers on the L07 schema (disease terms, abbreviations, idioms) and the flagged p21 word.
-- Before L06's final checks, re-run `npx playwright test` once on a working network. If it is not 24/24 apart from the overflow above, STOP.
+- Wait for the user's review of L07. Then freeze L07 ids, then L08.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

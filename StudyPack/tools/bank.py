@@ -687,6 +687,77 @@ def build(B):
                 f"غلط. {o['specialist']} هو أخصائي {o['specialty']}. " + ar, "SPtf:1",
                 correction=f"The specialist for {sp['specialty']} is the {sp['specialist']}.")
 
+    # glossary tables (L07+; no word parts): disease terms, pharmacy abbreviations, medical idioms. Every cell is slide text.
+    GLS = list(getattr(B, "glossary", []))
+
+    def gl_ev(g):
+        return B.ev(g["lec"], int(g["slide"]), g["quote"])
+
+    def M(x):   # a meaning inside a stem or note: no trailing period ("…not in good health.?")
+        return x.rstrip(".") if x else x
+
+    def close(g, o):   # near-synonym rows (D.GL_CLOSE): never each other's distractor or false T/F swap
+        return any({g["term"], o["term"]} <= c for c in D.GL_CLOSE)
+
+    def gl_mcq(g, level, q, key, field, others, tplid, ar):
+        ds = [o for o in others if o[field] and M(o[field]).lower() != M(key).lower() and not close(g, o)]
+        if len(ds) < 3: return
+        rng.shuffle(ds)
+        f = (lambda x: M(x)) if field != "term" else (lambda x: x)
+        add(g["lec"], "mcq", "P14", level, "recall" if level == "easy" else "reverse", q, f(key), [f(key)], [gl_ev(g)] + [gl_ev(o) for o in ds[:3]],
+            ["gl:" + g["term"].lower()], ar, tplid, options=mcq_opts(f(key), [f(o[field]) for o in ds[:3]]))
+
+    def gl_emap(g):
+        """a typed answer that is another row's term: name that row (as L06 does)."""
+        rf = ref(g["lec"], g["slide"])
+        return {a.lower(): f"{o['term']} معناه على السلايد: {M(o['meaning'])} ({ref(o['lec'], o['slide'])}). الإجابة هنا: {g['term']} ({rf})."
+                for o in GLS if o is not g and o["table"] == g["table"] for a in o["accept"]}
+
+    for i, g in enumerate(GLS):
+        evd, tag, rf = [gl_ev(g)], ["gl:" + g["term"].lower()], ref(g["lec"], g["slide"])
+        same = [o for o in GLS if o is not g and o["table"] == g["table"]]
+        acc = [a.lower() for a in g["accept"]]
+        if g["table"] == "disease":
+            ar = f"معنى {g['term']} على السلايد: {M(g['meaning'])} ({rf})."
+            add(g["lec"], "typed", "P13", "hard", "reverse", f"Write the term: …… means \"{M(g['meaning'])}\".", g["term"], acc, evd, tag, ar, "GLd:0",
+                term=g["term"], errorMap=gl_emap(g))
+            gl_mcq(g, "easy", f"According to the slide, {g['term']} means:", g["meaning"], "meaning", same, "GLd:1", ar)
+            swaps = [o for o in same if not close(g, o)]
+            o = swaps[i % len(swaps)] if swaps and i % 2 else None
+            if o is None:
+                add(g["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, {g['term']} means \"{M(g['meaning'])}\".", True, ["true"], evd, tag, "صح. " + ar, "GLd:2")
+            else:
+                add(g["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, {g['term']} means \"{M(o['meaning'])}\".", False, ["false"], evd + [gl_ev(o)], tag,
+                    f"غلط. \"{M(o['meaning'])}\" معنى {o['term']}. " + ar, "GLd:3", correction=f"{g['term']} means \"{M(g['meaning'])}\".")
+        elif g["table"] == "abbrev":
+            ex = g["example"] if g["example"].endswith(g["term"]) and g["term"].endswith(".") else M(g["example"])   # keep an abbreviation's own dot
+            ar = f"الاختصار {g['term']} معناه {g['meaning']} — مثال السلايد: {ex} ({rf})."
+            gl_mcq(g, "easy", f"On the slide, the abbreviation {g['term']} means:", g["meaning"], "meaning", same, "GLa:0", ar)
+            add(g["lec"], "typed", "P6", "medium", "spell", f"Write the abbreviation for \"{M(g['meaning'])}\": ……", g["term"], acc, evd, tag, ar, "GLa:1",
+                term=g["term"], errorMap=gl_emap(g))
+            blank = re.sub(re.escape(g["term"]), "……", g["example"], flags=re.I).rstrip(".")
+            gl_mcq(g, "medium", f"Complete the slide example so it means \"{M(g['meaning'])}\": {blank}", g["term"], "term", same, "GLa:2", ar)
+        else:
+            ar = f"التعبير {g['term']} معناه: {M(g['meaning'])}" + (f" — والمصطلح الطبي على السلايد: {g['medical']}" if g["medical"] else "") + f" ({rf})."
+            gl_mcq(g, "easy", f"Which idiom on the slides means \"{M(g['meaning'])}\"?", g["term"], "term", same, "GLi:0", ar)
+            if g["medical"]:   # "Go viral" has no medical term: meaning → idiom only
+                gl_mcq(g, "medium", f"The idiom \"{g['term']}\" matches which medical term on the slide?", g["medical"], "medical", same, "GLi:1", ar)
+                gl_mcq(g, "medium", f"Which idiom matches the medical term \"{g['medical']}\" on the slide?", g["term"], "term", [o for o in same if o["medical"]], "GLi:2", ar)
+
+    # max: two neighbouring rows of one slide table, two blanks; each blank is graded like the one-blank typed question
+    BY_TERM = {g["term"]: g for g in GLS}
+    for ta, tb in D.GL_PAIRS:
+        if ta not in BY_TERM or tb not in BY_TERM: continue
+        a, b = BY_TERM[ta], BY_TERM[tb]
+        assert a["slide"] == b["slide"] and GLS.index(b) == GLS.index(a) + 1, f"GL_PAIRS {ta}/{tb}: not neighbouring rows on one slide page"
+        what = "abbreviation" if a["table"] == "abbrev" else "term"
+        q = f"Two neighbouring rows of the slide table: write each {what}. 1) …… means \"{M(a['meaning'])}\". 2) …… means \"{M(b['meaning'])}\"."
+        ar = f"الصفين جنب بعض في جدول السلايد: {a['term']} معناه {M(a['meaning'])} · {b['term']} معناه {M(b['meaning'])} ({ref(a['lec'], a['slide'])})."
+        add(a["lec"], "typed2", "P9", "max", "reverse", q, f"{a['term']} / {b['term']}", [], [gl_ev(a), gl_ev(b)],
+            ["gl:" + a["term"].lower(), "gl:" + b["term"].lower()], ar, "GL2:" + a["table"], term=a["term"],
+            blanks=[{"answer": a["term"], "accept": [x.lower() for x in a["accept"]], "errorMap": gl_emap(a)},
+                    {"answer": b["term"], "accept": [x.lower() for x in b["accept"]], "errorMap": gl_emap(b)}])
+
     # contrasts from the slide look-alike tables
     k = 0
     for g in LOOK:
