@@ -22,6 +22,7 @@ META = {
         {"lec": 8, "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf", "by": "Made by Assoc. Prof. Amira A. ALgazar · edited by Dr. Hagar Belal Ahmad", "pages": 10},
         {"lec": 9, "file": "09 - Lecture 09 - Eye and Vision.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 14},
         {"lec": 10, "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 11},
+        {"lec": 11, "file": "11 - Lecture 11 - Cardiovascular System.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 13},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -43,6 +44,7 @@ META = {
         {"lec": 8, "title": "Roots: cells & tissues, nervous system, endocrine system; nervous-system suffixes"},
         {"lec": 9, "title": "Eye and vision; the respiratory system"},
         {"lec": 10, "title": "Lymphatic system; blood and immunity"},
+        {"lec": 11, "title": "Cardiovascular system"},
     ],
 }
 
@@ -460,6 +462,17 @@ SECTIONS = [
         ["-hemia", "condition of blood", "hypocalcemia", "Deficiency of calcium in blood"],
         ["-penia", "decrease in", "leukopenia", "Deficiency of leukocytes in blood"],
         ["-poiesis", "formation, production", "erythropoiesis", "Production of erythrocytes"]]),
+    # ---------- L11 CARDIOVASCULAR SYSTEM (content/transcripts/L11.md; rows lower-cased like L3–L5) ----------
+    S("l11heart", 11, "L11 p3–4", "root", "Roots pertaining to the heart and blood vessels", [
+        ["cardi/o", "heart", "cardiomyopathy", "Any disease of heart muscle"],
+        ["atri/o", "atrium", "interatrial", "Between the atria"],
+        ["ventricul/o", "cavity, ventricle", "ventriculotomy", "Surgical incision of a ventricle"],
+        ["angi/o", "vessel", "angiogram", "X-ray of a blood vessel"],
+        ["vas/o, vascul/o", "vessel, duct", "vasodilation", "Widening of a blood vessel"],
+        ["ven/o, ven/i", "vein", "venous", "Pertaining to a vein"],
+        ["phleb/o", "vein", "phlebectasia", "Dilatation of a vein"],
+        ["arter, arteri/o", "artery", "arteriorrhexis", "Rupture of an artery", "The slide prints “Arter/arteri/o”."],
+        ["varic/o", "twisted and swollen vein", "varicosity", "Varix, varicose vein"]]),
 ]
 
 # ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
@@ -509,7 +522,9 @@ SP_WIDER = {"Neurology": "Neurological surgery"}
 GL_TABLES = {"disease": "Medical terms related to disease", "abbrev": "Pharmacy abbreviations", "idiom": "Medical idioms",
              # L9+: more Term | Meaning tables (questions as "disease")
              "eyediag": "Diagnostic terms related to eye", "respsym": "Symptomatic terms related to respiratory system",
-             "respdiag": "Diagnostic terms related to respiratory system"}
+             "respdiag": "Diagnostic terms related to respiratory system",
+             "heartwall": "The heart wall: three layers", "cvsterms": "Important terms related to the cardiovascular system",
+             "bpterms": "Blood pressure terms"}
 
 
 def GL(lec, page, table, term, accept, meaning, example=None, medical=None):
@@ -599,15 +614,40 @@ GLOSSARY = [
     GL(9, 14, "respdiag", "Bronchospasm", [], "Sudden contraction or tightening of bronchial muscle."),
     GL(9, 14, "respdiag", "Emphysema", [], "Obstructive pulmonary disease characterized by overexpansion of the alveoli with air, with destructive changes in their walls resulting in loss of lung elasticity and gas exchange."),
     GL(9, 14, "respdiag", "Pneumonia", [], "Inflammation in the lung caused by infection from bacteria, viruses, fungi, or parasites, or resulting from aspiration of chemicals."),
+    # L11 pages 5 (heart wall), 6–9 (important CVS terms), 10 (blood pressure terms); see content/transcripts/L11.md
+    GL(11, 5, "heartwall", "Epicardium", [], "The outer membrane surrounding and enclosing the heart."),
+    GL(11, 5, "heartwall", "Myocardium", [], "The thick, muscular layer."),
+    GL(11, 5, "heartwall", "Endocardium", [], "The membrane that lines the interior cavities of the heart."),
+    GL(11, 6, "cvsterms", "Arteriosclerosis", [], "Thickening, loss of elasticity, and calcification (hardening) of the arterial walls."),
+    GL(11, 6, "cvsterms", "Atherosclerosis", [], "Buildup of fatty substances within the walls of arteries."),
+    GL(11, 7, "cvsterms", "Atheromatous Plaque", [], "A swollen area within the lining of an artery caused by the buildup of fat/lipids."),
+    GL(11, 7, "cvsterms", "Thrombus", [], "A stationary blood clot."),
+    GL(11, 7, "cvsterms", "Embolus", [], "A clot (e.g., air, fat, foreign object) carried in the bloodstream that obstructs when it lodges (embolus = a stopper)."),
+    GL(11, 8, "cvsterms", "Arrhythmia", [], "Any kind of irregularity or loss of rhythm of the heartbeat."),
+    GL(11, 8, "cvsterms", "Bradycardia", [], "Slow heart rate (< 60 beats/minute)."),
+    GL(11, 8, "cvsterms", "Coronary Artery Disease (CAD)", ["Coronary Artery Disease", "CAD"], "A condition affecting the arteries of the heart that reduces blood flow and delivery of oxygen and nutrients to the myocardium, most often caused by atherosclerosis."),
+    GL(11, 9, "cvsterms", "Hypertension (HTN)", ["Hypertension", "HTN"], "Persistently high blood pressure"),
+    GL(11, 9, "cvsterms", "Stenosis", [], "Narrowing"),
+    GL(11, 9, "cvsterms", "Ischemia", [], "Decreased blood flow to tissue caused by constriction or occlusion of a blood vessel"),
+    GL(11, 9, "cvsterms", "Angina Pectoris", [], "Chest pain caused by a temporary loss of oxygenated blood to heart muscle, often caused by narrowing of the coronary arteries (angina = to choke)"),
+    GL(11, 9, "cvsterms", "Myocardial Infarction (MI)", ["Myocardial Infarction", "MI"], "Death of myocardial tissue due to loss of blood flow (ischemia) as a result of an occlusion (plugging) of a coronary artery, usually caused by atherosclerosis"),
+    GL(11, 9, "cvsterms", "Myocarditis", [], "Inflammation of the myocardium, most often caused by viral or bacterial infection"),
+    GL(11, 10, "bpterms", "Diastole", [], "Relaxation phase; blood enters the ventricles from the atria."),
+    GL(11, 10, "bpterms", "Systole", [], "Contraction phase; blood is ejected through the aorta and pulmonary artery."),
+    GL(11, 10, "bpterms", "Normotension", [], "Normal blood pressure."),
+    GL(11, 10, "bpterms", "Hypotension", [], "Low blood pressure."),
+    GL(11, 10, "bpterms", "Hypertension", [], "High blood pressure."),
 ]
 # max two-blank questions: only rows that sit next to each other on the same slide page (checked in bank.py)
 GL_PAIRS = [("Marked", "Unremarkable"), ("Sign", "Symptom"), ("Acute", "Chronic"), ("Benign", "Malignant"), ("Degeneration", "Degenerative disease"),
             ("Exacerbation", "Remission"), ("Morbidity", "Mortality"), ("a.c.", "p.c."), ("q.a.m.", "q.p.m."),
-            ("Glaucoma", "Cataract"), ("Hyperventilation", "Hypoventilation")]
+            ("Glaucoma", "Cataract"), ("Hyperventilation", "Hypoventilation"),
+            ("Thrombus", "Embolus"), ("Diastole", "Systole"), ("Hypotension", "Hypertension")]
 # near-synonym rows: never a distractor (MCQ) or a false T/F swap for each other
 GL_CLOSE = [{"Exacerbation", "Progressive"}, {"Degeneration", "Degenerative disease"}, {"PRN", "SOS"},
             {"At death's door", "Sick as a dog"}, {"Alive and kicking", "Feel on top of the world", "Back on one's feet"},
-            {"Asthma", "Bronchospasm"}, {"Glaucoma", "Intraocular pressure"}]
+            {"Asthma", "Bronchospasm"}, {"Glaucoma", "Intraocular pressure"},
+            {"Arteriosclerosis", "Atherosclerosis", "Atheromatous Plaque"}, {"Ischemia", "Myocardial Infarction (MI)"}]
 
 # ---------- WORD-STRUCTURE ANALYSIS ----------
 # part = [type, text, meaning, src]; type p/r/v/s; src: "slide" = split+meaning shown on the slide,

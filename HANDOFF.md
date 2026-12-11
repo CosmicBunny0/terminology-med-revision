@@ -137,8 +137,16 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
   spot-check `.render/L10/spotcheck.md` (seed 20261215, 10/10 PASS).
 - Checks: check_content PASS; L1–L7 identical; parity 77/77 + L10 sweep 391/391; builds OK; Playwright 26/26 online.
 
+## Phase 2 · L11 "Cardiovascular system" (done, committed: "add L11 Cardiovascular system")
+- Word-part section `l11heart` p3–4 (9 rows). Glossary tables `heartwall` p5 (3), `cvsterms` p6–9 (14),
+  `bpterms` p10 (5). No splits → no analysis. Prose slides p6 bullets, p10 panel, p11–p12 left out (L11-1).
+- bank.py MK(): a stem that asks for a term masks that term inside its meaning ("[term] = a stopper").
+- 85 questions q1388–q1472 (frozen). max 3 (WARN, rule B). Counts `.render/L11/counts.md`;
+  spot-check `.render/L11/spotcheck.md` (seed 20261216, 10/10 PASS).
+- Checks: check_content PASS; L1–L7 identical; parity 77/77 + L11 sweep 668/668; builds OK; Playwright 26/26 online.
+
 ## Next step
-- L11 (overnight run): steps A–I per OVERNIGHT_RULES.md.
+- L12 (overnight run): steps A–I per OVERNIGHT_RULES.md. Then MORNING_REPORT.md.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

@@ -707,6 +707,9 @@ def build(B):
     def M(x):   # a meaning inside a stem or note: no trailing period ("…not in good health.?")
         return x.rstrip(".") if x else x
 
+    def MK(g):   # meaning in a stem that asks for the term: the term itself is masked (L11 "embolus = a stopper")
+        return re.sub(re.escape(g["term"]), "[term]", M(g["meaning"]), flags=re.I)
+
     def close(g, o):   # near-synonym rows (D.GL_CLOSE): never each other's distractor or false T/F swap
         return any({g["term"], o["term"]} <= c for c in D.GL_CLOSE)
 
@@ -730,7 +733,7 @@ def build(B):
         acc = [a.lower() for a in g["accept"]]
         if g["table"] not in ("abbrev", "idiom"):   # disease and every later Term | Meaning table
             ar = f"معنى {g['term']} على السلايد: {M(g['meaning'])} ({rf})."
-            add(g["lec"], "typed", "P13", "hard", "reverse", f"Write the term: …… means \"{M(g['meaning'])}\".", g["term"], acc, evd, tag, ar, "GLd:0",
+            add(g["lec"], "typed", "P13", "hard", "reverse", f"Write the term: …… means \"{MK(g)}\".", g["term"], acc, evd, tag, ar, "GLd:0",
                 term=g["term"], errorMap=gl_emap(g))
             gl_mcq(g, "easy", f"According to the slide, {g['term']} means:", g["meaning"], "meaning", same, "GLd:1", ar)
             swaps = [o for o in same if not close(g, o)]
@@ -762,7 +765,7 @@ def build(B):
         a, b = BY_TERM[ta], BY_TERM[tb]
         assert a["slide"] == b["slide"] and GLS.index(b) == GLS.index(a) + 1, f"GL_PAIRS {ta}/{tb}: not neighbouring rows on one slide page"
         what = "abbreviation" if a["table"] == "abbrev" else "term"
-        q = f"Two neighbouring rows of the slide table: write each {what}. 1) …… means \"{M(a['meaning'])}\". 2) …… means \"{M(b['meaning'])}\"."
+        q = f"Two neighbouring rows of the slide table: write each {what}. 1) …… means \"{MK(a)}\". 2) …… means \"{MK(b)}\"."
         ar = f"الصفين جنب بعض في جدول السلايد: {a['term']} معناه {M(a['meaning'])} · {b['term']} معناه {M(b['meaning'])} ({ref(a['lec'], a['slide'])})."
         add(a["lec"], "typed2", "P9", "max", "reverse", q, f"{a['term']} / {b['term']}", [], [gl_ev(a), gl_ev(b)],
             ["gl:" + a["term"].lower(), "gl:" + b["term"].lower()], ar, "GL2:" + a["table"], term=a["term"],
