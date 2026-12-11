@@ -81,6 +81,13 @@
     "doctor": "Dr. Hagar Belal Ahmad",
     "file": "09 - Lecture 09 - Eye and Vision.pdf",
     "pages": 14
+   },
+   {
+    "n": 10,
+    "title": "Lymphatic system; blood and immunity",
+    "doctor": "Dr. Shaimaa Gomaa Ibrahim",
+    "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+    "pages": 11
    }
   ],
   "generated": "2026-12-12",
@@ -3375,6 +3382,203 @@
      "note": "",
      "page": 12,
      "quote": "-pnea | breathing | apnea; bradypnea; tachypnea; hypopnea; hyperpnea; dyspnea; eupnea; orthopnea | Inability to breathe or absence of breathing; Slow breathing; Fast breathing; Shallow breathing; Increased rate and depth of breathing; Difficulty breathing; Normal breathing; Ability to breathe only in an upright position"
+    }
+   ]
+  },
+  {
+   "id": "l10lymph",
+   "lec": 10,
+   "slide": "5",
+   "kind": "root",
+   "title": "Roots pertaining to the lymphatic system",
+   "rows": [
+    {
+     "part": "lymph/o",
+     "alts": [],
+     "meaning": "lymph",
+     "example": "lymphoma",
+     "definition": "Lymphoid neoplasm",
+     "note": "Also on L10 p8 with the meaning “lymphocyte”.",
+     "page": 5,
+     "quote": "lymph/o | lymph | lymphoma | Lymphoid neoplasm"
+    },
+    {
+     "part": "lymphaden/o",
+     "alts": [],
+     "meaning": "lymph node",
+     "example": "lymphadenitis",
+     "definition": "Inflammation of the lymph nodes",
+     "note": "",
+     "page": 5,
+     "quote": "lymphaden/o | lymph node | lymphadenitis | Inflammation of the lymph nodes"
+    },
+    {
+     "part": "lymphangi/o",
+     "alts": [],
+     "meaning": "lymphatic vessel",
+     "example": "lymphangiogram",
+     "definition": "X-ray of lymphatic vessels",
+     "note": "",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    },
+    {
+     "part": "thym/o",
+     "alts": [],
+     "meaning": "thymus gland",
+     "example": "thymectomy",
+     "definition": "Surgical removal of thymus gland",
+     "note": "",
+     "page": 5,
+     "quote": "thym/o | thymus gland | thymectomy | Surgical removal of thymus gland"
+    },
+    {
+     "part": "tonsill/o",
+     "alts": [],
+     "meaning": "tonsil",
+     "example": "tonsillitis",
+     "definition": "Inflammation of tonsil",
+     "note": "",
+     "page": 5,
+     "quote": "tonsill/o | tonsil | tonsillitis | Inflammation of tonsil"
+    },
+    {
+     "part": "splen/o",
+     "alts": [],
+     "meaning": "spleen",
+     "example": "asplenia",
+     "definition": "Absence of spleen",
+     "note": "",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    }
+   ]
+  },
+  {
+   "id": "l10blood",
+   "lec": 10,
+   "slide": "8–9",
+   "kind": "root",
+   "title": "Roots pertaining to the blood and immunity",
+   "rows": [
+    {
+     "part": "myel/o",
+     "alts": [],
+     "meaning": "bone marrow",
+     "example": "myelogenous",
+     "definition": "Produced in bone marrow",
+     "note": "Also on L8 p5: myel/o = spinal cord (also bone marrow).",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    },
+    {
+     "part": "hem/o",
+     "alts": [],
+     "meaning": "blood",
+     "example": "hematology",
+     "definition": "Study of blood",
+     "note": "",
+     "page": 8,
+     "quote": "hem/o | blood | hematology | Study of blood"
+    },
+    {
+     "part": "erythr/o",
+     "alts": [],
+     "meaning": "red blood cell",
+     "example": "erythrocytosis",
+     "definition": "Increase in red blood cells",
+     "note": "Also on L3 p36 with the meaning “red”.",
+     "page": 8,
+     "quote": "erythr/o | red blood cell | erythrocytosis | Increase in red blood cells"
+    },
+    {
+     "part": "lymph/o",
+     "alts": [],
+     "meaning": "lymphocyte",
+     "example": "lymphoblastosis",
+     "definition": "Excess lymphoblasts in the blood",
+     "note": "Also on L10 p5 with the meaning “lymph”.",
+     "page": 8,
+     "quote": "lymph/o | lymphocyte | lymphoblastosis | Excess lymphoblasts in the blood"
+    },
+    {
+     "part": "thromb/o",
+     "alts": [],
+     "meaning": "blood clot",
+     "example": "thrombolysis",
+     "definition": "Dissolving of clot in blood vessels",
+     "note": "",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    },
+    {
+     "part": "thrombocyte/o",
+     "alts": [],
+     "meaning": "platelet",
+     "example": "thrombocytopenia",
+     "definition": "decrease in the number of platelets in the blood",
+     "note": "",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "part": "immun/o",
+     "alts": [],
+     "meaning": "immunity, immune system",
+     "example": "immunize",
+     "definition": "To render immunity",
+     "note": "",
+     "page": 9,
+     "quote": "immun/o | immunity, immune system | immunize | To render immunity"
+    }
+   ]
+  },
+  {
+   "id": "l10bsuf",
+   "lec": 10,
+   "slide": "10",
+   "kind": "suffix",
+   "title": "Suffixes pertaining to the blood",
+   "rows": [
+    {
+     "part": "-emia",
+     "alts": [],
+     "meaning": "condition of blood",
+     "example": "hypocalcemia",
+     "definition": "Deficiency of calcium in blood",
+     "note": "",
+     "page": 10,
+     "quote": "-emia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    },
+    {
+     "part": "-hemia",
+     "alts": [],
+     "meaning": "condition of blood",
+     "example": "hypocalcemia",
+     "definition": "Deficiency of calcium in blood",
+     "note": "",
+     "page": 10,
+     "quote": "-hemia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    },
+    {
+     "part": "-penia",
+     "alts": [],
+     "meaning": "decrease in",
+     "example": "leukopenia",
+     "definition": "Deficiency of leukocytes in blood",
+     "note": "",
+     "page": 10,
+     "quote": "-penia | decrease in | leukopenia | Deficiency of leukocytes in blood"
+    },
+    {
+     "part": "-poiesis",
+     "alts": [],
+     "meaning": "formation, production",
+     "example": "erythropoiesis",
+     "definition": "Production of erythrocytes",
+     "note": "",
+     "page": 10,
+     "quote": "-poiesis | formation, production | erythropoiesis | Production of erythrocytes"
     }
    ]
   }
@@ -6785,6 +6989,44 @@
      "part": "laryng/o",
      "meaning": "larynx",
      "example": "laryngoscope"
+    }
+   ],
+   "tip": "",
+   "tipIsExtra": false
+  },
+  {
+   "title": "Lymphaden/o · Lymphangi/o",
+   "lec": 10,
+   "slide": "L10 p5",
+   "rows": [
+    {
+     "part": "lymphaden/o",
+     "meaning": "lymph node",
+     "example": "lymphadenitis"
+    },
+    {
+     "part": "lymphangi/o",
+     "meaning": "lymphatic vessel",
+     "example": "lymphangiogram"
+    }
+   ],
+   "tip": "",
+   "tipIsExtra": false
+  },
+  {
+   "title": "Thromb/o · Thrombocyte/o",
+   "lec": 10,
+   "slide": "L10 p9",
+   "rows": [
+    {
+     "part": "thromb/o",
+     "meaning": "blood clot",
+     "example": "thrombolysis"
+    },
+    {
+     "part": "thrombocyte/o",
+     "meaning": "platelet",
+     "example": "thrombocytopenia"
     }
    ],
    "tip": "",
@@ -86457,6 +86699,2419 @@
     "glaucoma / cataract",
     "glcataract",
     "glglaucoma"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1343",
+   "lec": 10,
+   "slide": "8",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "On the slide, Hem/o (as in Hematology) means:",
+   "options": [
+    "blood",
+    "bone marrow",
+    "immunity, immune system",
+    "platelet"
+   ],
+   "answer": "blood",
+   "key": "blood",
+   "accept": [
+    "blood"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "hem/o معناها blood — مثال السلايد: Hematology = Study of blood (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "hem/o | blood | hematology | Study of blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "immun/o | immunity, immune system | immunize | To render immunity"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    }
+   ],
+   "tests": [
+    "hem/o"
+   ],
+   "tpl": "P14e:1",
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: hem/o = blood (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: hem/o = blood (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: hem/o = blood (L10·s8)."
+   },
+   "score": 4,
+   "tie": 350074,
+   "leak": [
+    "blood",
+    "hemo"
+   ]
+  },
+  {
+   "id": "q1344",
+   "lec": 10,
+   "slide": "5",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "According to the slides, the root Tonsill/o means:",
+   "options": [
+    "spleen",
+    "lymph",
+    "lymphatic vessel",
+    "tonsil"
+   ],
+   "answer": "tonsil",
+   "key": "tonsil",
+   "accept": [
+    "tonsil"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "tonsill/o معناها tonsil — مثال السلايد: Tonsillitis = Inflammation of tonsil (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "tonsill/o | tonsil | tonsillitis | Inflammation of tonsil"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymph/o | lymph | lymphoma | Lymphoid neoplasm"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    }
+   ],
+   "tests": [
+    "tonsill/o"
+   ],
+   "tpl": "P14e:0",
+   "errorMap": {
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: tonsill/o = tonsil (L10·s5)."
+   },
+   "score": 4,
+   "tie": 721330,
+   "leak": [
+    "tonsil",
+    "tonsillo"
+   ]
+  },
+  {
+   "id": "q1345",
+   "lec": 10,
+   "slide": "5",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "On the slide, Lymphaden/o (as in Lymphadenitis) means:",
+   "options": [
+    "spleen",
+    "lymph node",
+    "thymus gland",
+    "lymphatic vessel"
+   ],
+   "answer": "lymph node",
+   "key": "lymph node",
+   "accept": [
+    "lymph node"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymphaden/o معناها lymph node — مثال السلايد: Lymphadenitis = Inflammation of the lymph nodes (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphaden/o | lymph node | lymphadenitis | Inflammation of the lymph nodes"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "thym/o | thymus gland | thymectomy | Surgical removal of thymus gland"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    }
+   ],
+   "tests": [
+    "lymphaden/o"
+   ],
+   "tpl": "P14e:1",
+   "errorMap": {
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5)."
+   },
+   "score": 8,
+   "tie": 199719,
+   "leak": [
+    "lymph node",
+    "lymphadeno"
+   ]
+  },
+  {
+   "id": "q1346",
+   "lec": 10,
+   "slide": "5",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "What does the root Splen/o mean in Asplenia? ……",
+   "options": [],
+   "answer": [
+    "spleen"
+   ],
+   "key": "spleen",
+   "accept": [
+    "spleen"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "splen/o معناها spleen — مثال السلايد: Asplenia = Absence of spleen (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    }
+   ],
+   "tests": [
+    "splen/o"
+   ],
+   "tpl": "P2e:2",
+   "hint": true,
+   "errorMap": {
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: splen/o = spleen (L10·s5)."
+   },
+   "score": 8,
+   "tie": 468120,
+   "leak": [
+    "spleen",
+    "spleno"
+   ]
+  },
+  {
+   "id": "q1347",
+   "lec": 10,
+   "slide": "9",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "According to the slides, the root Thromb/o means:",
+   "options": [
+    "immunity, immune system",
+    "platelet",
+    "blood clot",
+    "lymphocyte"
+   ],
+   "answer": "blood clot",
+   "key": "blood clot",
+   "accept": [
+    "blood clot"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thromb/o معناها blood clot — مثال السلايد: Thrombolysis = Dissolving of clot in blood vessels (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "immun/o | immunity, immune system | immunize | To render immunity"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "lymph/o | lymphocyte | lymphoblastosis | Excess lymphoblasts in the blood"
+    }
+   ],
+   "tests": [
+    "thromb/o"
+   ],
+   "tpl": "P14e:0",
+   "errorMap": {
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "thrombocyte/o": "thrombocyte/o معناها platelet (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9)."
+   },
+   "score": 8,
+   "tie": 623071,
+   "leak": [
+    "blood clot",
+    "thrombo"
+   ]
+  },
+  {
+   "id": "q1348",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "What does the root Thrombocyte/o mean in Thrombocytopenia? ……",
+   "options": [],
+   "answer": [
+    "platelet"
+   ],
+   "key": "platelet",
+   "accept": [
+    "platelet"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thrombocyte/o معناها platelet — مثال السلايد: Thrombocytopenia = decrease in the number of platelets in the blood (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    }
+   ],
+   "tests": [
+    "thrombocyte/o"
+   ],
+   "tpl": "P2e:2",
+   "hint": true,
+   "errorMap": {
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9)."
+   },
+   "score": 8,
+   "tie": 830661,
+   "leak": [
+    "platelet",
+    "thrombocyteo"
+   ]
+  },
+  {
+   "id": "q1349",
+   "lec": 10,
+   "slide": "5",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Lymphoma, the root Lymph/o means ……",
+   "options": [],
+   "answer": [
+    "lymph",
+    "lymphocyte"
+   ],
+   "key": "lymph",
+   "accept": [
+    "lymph",
+    "lymphocyte"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymph/o معناها lymph — مثال السلايد: Lymphoma = Lymphoid neoplasm (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymph/o | lymph | lymphoma | Lymphoid neoplasm"
+    }
+   ],
+   "tests": [
+    "lymph/o"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "splen/o": "splen/o معناها spleen (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5)."
+   },
+   "score": 9,
+   "tie": 98607,
+   "leak": [
+    "lymph",
+    "lympho"
+   ]
+  },
+  {
+   "id": "q1350",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Leukopenia, the suffix -Penia means ……",
+   "options": [],
+   "answer": [
+    "decrease in"
+   ],
+   "key": "decrease in",
+   "accept": [
+    "decrease in"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-penia معناها decrease in — مثال السلايد: Leukopenia = Deficiency of leukocytes in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-penia | decrease in | leukopenia | Deficiency of leukocytes in blood"
+    }
+   ],
+   "tests": [
+    "-penia"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10)."
+   },
+   "score": 9,
+   "tie": 129961,
+   "leak": [
+    "decrease in",
+    "penia"
+   ]
+  },
+  {
+   "id": "q1351",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "-Poiesis in \"Erythropoiesis\" means ……",
+   "options": [],
+   "answer": [
+    "formation, production",
+    "formation",
+    "production"
+   ],
+   "key": "formation, production",
+   "accept": [
+    "formation, production",
+    "formation",
+    "production"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-poiesis معناها formation, production — مثال السلايد: Erythropoiesis = Production of erythrocytes (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-poiesis | formation, production | erythropoiesis | Production of erythrocytes"
+    }
+   ],
+   "tests": [
+    "-poiesis"
+   ],
+   "tpl": "P2e:1",
+   "hint": true,
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10)."
+   },
+   "score": 10,
+   "tie": 542,
+   "leak": [
+    "formation,production",
+    "poiesis"
+   ]
+  },
+  {
+   "id": "q1352",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "-Emia in \"Hypocalcemia\" means ……",
+   "options": [],
+   "answer": [
+    "condition of blood"
+   ],
+   "key": "condition of blood",
+   "accept": [
+    "condition of blood"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-emia معناها condition of blood — مثال السلايد: Hypocalcemia = Deficiency of calcium in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-emia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-emia"
+   ],
+   "tpl": "P2e:1",
+   "hint": true,
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -hemia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10)."
+   },
+   "score": 10,
+   "tie": 234158,
+   "leak": [
+    "condition of blood",
+    "emia"
+   ]
+  },
+  {
+   "id": "q1353",
+   "lec": 10,
+   "slide": "5",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Thymectomy, the root Thym/o means ……",
+   "options": [],
+   "answer": [
+    "thymus gland"
+   ],
+   "key": "thymus gland",
+   "accept": [
+    "thymus gland"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thym/o معناها thymus gland — مثال السلايد: Thymectomy = Surgical removal of thymus gland (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "thym/o | thymus gland | thymectomy | Surgical removal of thymus gland"
+    }
+   ],
+   "tests": [
+    "thym/o"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5)."
+   },
+   "score": 10,
+   "tie": 247652,
+   "leak": [
+    "thymo",
+    "thymus gland"
+   ]
+  },
+  {
+   "id": "q1354",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Lymphoblastosis, the root Lymph/o means ……",
+   "options": [],
+   "answer": [
+    "lymphocyte",
+    "lymph"
+   ],
+   "key": "lymphocyte",
+   "accept": [
+    "lymphocyte",
+    "lymph"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymph/o معناها lymphocyte — مثال السلايد: Lymphoblastosis = Excess lymphoblasts in the blood (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "lymph/o | lymphocyte | lymphoblastosis | Excess lymphoblasts in the blood"
+    }
+   ],
+   "tests": [
+    "lymph/o"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "thrombocyte/o": "thrombocyte/o معناها platelet (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8)."
+   },
+   "score": 10,
+   "tie": 256995,
+   "leak": [
+    "lympho",
+    "lymphocyte"
+   ]
+  },
+  {
+   "id": "q1355",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "What does the root Erythr/o mean in Erythrocytosis? ……",
+   "options": [],
+   "answer": [
+    "red blood cell"
+   ],
+   "key": "red blood cell",
+   "accept": [
+    "red blood cell"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "erythr/o معناها red blood cell — مثال السلايد: Erythrocytosis = Increase in red blood cells (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "erythr/o | red blood cell | erythrocytosis | Increase in red blood cells"
+    }
+   ],
+   "tests": [
+    "erythr/o"
+   ],
+   "tpl": "P2e:2",
+   "hint": true,
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8)."
+   },
+   "score": 10,
+   "tie": 402372,
+   "leak": [
+    "erythro",
+    "red blood cell"
+   ]
+  },
+  {
+   "id": "q1356",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "The suffix -Hemia means ……",
+   "options": [],
+   "answer": [
+    "condition of blood"
+   ],
+   "key": "condition of blood",
+   "accept": [
+    "condition of blood"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-hemia معناها condition of blood — مثال السلايد: Hypocalcemia = Deficiency of calcium in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-hemia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-hemia"
+   ],
+   "tpl": "P2e0:0",
+   "hint": true,
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10)."
+   },
+   "score": 10,
+   "tie": 534157,
+   "leak": [
+    "condition of blood",
+    "hemia"
+   ]
+  },
+  {
+   "id": "q1357",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Myelogenous, the root Myel/o means ……",
+   "options": [],
+   "answer": [
+    "bone marrow"
+   ],
+   "key": "bone marrow",
+   "accept": [
+    "bone marrow"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "myel/o معناها bone marrow — مثال السلايد: Myelogenous = Produced in bone marrow (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    }
+   ],
+   "tests": [
+    "myel/o"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8)."
+   },
+   "score": 10,
+   "tie": 568109,
+   "leak": [
+    "bone marrow",
+    "myelo"
+   ]
+  },
+  {
+   "id": "q1358",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "In the term Immunize, the root Immun/o means ……",
+   "options": [],
+   "answer": [
+    "immunity, immune system",
+    "immunity",
+    "immune system"
+   ],
+   "key": "immunity, immune system",
+   "accept": [
+    "immunity, immune system",
+    "immunity",
+    "immune system"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "immun/o معناها immunity, immune system — مثال السلايد: Immunize = To render immunity (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "immun/o | immunity, immune system | immunize | To render immunity"
+    }
+   ],
+   "tests": [
+    "immun/o"
+   ],
+   "tpl": "P2e:0",
+   "hint": true,
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: immun/o = immunity, immune system (L10·s9)."
+   },
+   "score": 11,
+   "tie": 481434,
+   "leak": [
+    "immunity,immune system",
+    "immuno"
+   ]
+  },
+  {
+   "id": "q1359",
+   "lec": 10,
+   "slide": "5",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "easy",
+   "skill": "recall",
+   "q": "What does the root Lymphangi/o mean in Lymphangiogram? ……",
+   "options": [],
+   "answer": [
+    "lymphatic vessel"
+   ],
+   "key": "lymphatic vessel",
+   "accept": [
+    "lymphatic vessel"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymphangi/o معناها lymphatic vessel — مثال السلايد: Lymphangiogram = X-ray of lymphatic vessels (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    }
+   ],
+   "tests": [
+    "lymphangi/o"
+   ],
+   "tpl": "P2e:2",
+   "hint": true,
+   "errorMap": {
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5)."
+   },
+   "score": 11,
+   "tie": 581061,
+   "leak": [
+    "lymphangio",
+    "lymphatic vessel"
+   ]
+  },
+  {
+   "id": "q1360",
+   "lec": 10,
+   "slide": "5",
+   "type": "tf",
+   "kind": "tf",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "discriminate",
+   "q": "True or false: according to the slides, lymphangi/o means \"lymphatic vessel\".",
+   "options": [],
+   "answer": true,
+   "key": true,
+   "accept": [
+    "true"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "صح. lymphangi/o معناها lymphatic vessel — مثال السلايد: Lymphangiogram = X-ray of lymphatic vessels (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    }
+   ],
+   "tests": [
+    "lymphangi/o"
+   ],
+   "tpl": "P14tf:0",
+   "score": 29,
+   "tie": 402663,
+   "leak": [],
+   "errorMap": {}
+  },
+  {
+   "id": "q1361",
+   "lec": 10,
+   "slide": "9",
+   "type": "tf",
+   "kind": "tf",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "discriminate",
+   "q": "True or false: according to the slides, thrombocyte/o means \"blood clot\".",
+   "options": [],
+   "answer": false,
+   "key": false,
+   "accept": [
+    "false"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "غلط: thrombocyte/o = platelet، و \"blood clot\" دي thromb/o (L10·s9). thrombocyte/o معناها platelet — مثال السلايد: Thrombocytopenia = decrease in the number of platelets in the blood (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "thrombocyte/o"
+   ],
+   "tpl": "P14tf:1",
+   "correction": "thrombocyte/o = platelet; \"blood clot\" is thromb/o.",
+   "score": 29,
+   "tie": 926350,
+   "leak": [],
+   "errorMap": {}
+  },
+  {
+   "id": "q1362",
+   "lec": 10,
+   "slide": "5",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "According to the slides, which root means \"lymph\"?",
+   "options": [
+    "lymph/o",
+    "lymphangi/o",
+    "splen/o",
+    "tonsill/o"
+   ],
+   "answer": "lymph/o",
+   "key": "lymph/o",
+   "accept": [
+    "lymph/o"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymph/o معناها lymph — مثال السلايد: Lymphoma = Lymphoid neoplasm (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymph/o | lymph | lymphoma | Lymphoid neoplasm"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "tonsill/o | tonsil | tonsillitis | Inflammation of tonsil"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    }
+   ],
+   "tests": [
+    "lymph/o"
+   ],
+   "tpl": "P14m:0",
+   "errorMap": {
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5).",
+    "splen/o": "splen/o معناها spleen (L10·s5). الإجابة هنا: lymph/o = lymph (L10·s5)."
+   },
+   "score": 33,
+   "tie": 189041,
+   "leak": [
+    "lymph/o",
+    "lympho"
+   ]
+  },
+  {
+   "id": "q1363",
+   "lec": 10,
+   "slide": "5",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "\"thymus gland\" is the meaning of which root?",
+   "options": [
+    "splen/o",
+    "lymphaden/o",
+    "thym/o",
+    "lymphangi/o"
+   ],
+   "answer": "thym/o",
+   "key": "thym/o",
+   "accept": [
+    "thym/o"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thym/o معناها thymus gland — مثال السلايد: Thymectomy = Surgical removal of thymus gland (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "thym/o | thymus gland | thymectomy | Surgical removal of thymus gland"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphaden/o | lymph node | lymphadenitis | Inflammation of the lymph nodes"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "splen/o | spleen | asplenia | Absence of spleen"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    }
+   ],
+   "tests": [
+    "thym/o"
+   ],
+   "tpl": "P14m:1",
+   "errorMap": {
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: thym/o = thymus gland (L10·s5)."
+   },
+   "score": 33,
+   "tie": 343094,
+   "leak": [
+    "thym/o",
+    "thymo"
+   ]
+  },
+  {
+   "id": "q1364",
+   "lec": 10,
+   "slide": "9",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "According to the slides, which root means \"immunity, immune system\"?",
+   "options": [
+    "myel/o",
+    "thromb/o",
+    "lymph/o",
+    "immun/o"
+   ],
+   "answer": "immun/o",
+   "key": "immun/o",
+   "accept": [
+    "immun/o"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "immun/o معناها immunity, immune system — مثال السلايد: Immunize = To render immunity (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "immun/o | immunity, immune system | immunize | To render immunity"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "lymph/o | lymphocyte | lymphoblastosis | Excess lymphoblasts in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "immun/o"
+   ],
+   "tpl": "P14m:0",
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: immun/o = immunity, immune system (L10·s9).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: immun/o = immunity, immune system (L10·s9)."
+   },
+   "score": 33,
+   "tie": 506571,
+   "leak": [
+    "immun/o",
+    "immuno"
+   ]
+  },
+  {
+   "id": "q1365",
+   "lec": 10,
+   "slide": "8",
+   "type": "mcq",
+   "kind": "mcq",
+   "pattern": "P14",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "\"lymphocyte\" is the meaning of which root?",
+   "options": [
+    "myel/o",
+    "lymph/o",
+    "hem/o",
+    "thrombocyte/o"
+   ],
+   "answer": "lymph/o",
+   "key": "lymph/o",
+   "accept": [
+    "lymph/o"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymph/o معناها lymphocyte — مثال السلايد: Lymphoblastosis = Excess lymphoblasts in the blood (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "lymph/o | lymphocyte | lymphoblastosis | Excess lymphoblasts in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "hem/o | blood | hematology | Study of blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    }
+   ],
+   "tests": [
+    "lymph/o"
+   ],
+   "tpl": "P14m:1",
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8).",
+    "thrombocyte/o": "thrombocyte/o معناها platelet (L10·s9). الإجابة هنا: lymph/o = lymphocyte (L10·s8)."
+   },
+   "score": 33,
+   "tie": 644924,
+   "leak": [
+    "lymph/o",
+    "lympho"
+   ]
+  },
+  {
+   "id": "q1366",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P4",
+   "difficulty": "medium",
+   "skill": "isolate",
+   "q": "Erythropoiesis means …… of erythrocytes.",
+   "options": [],
+   "answer": [
+    "production"
+   ],
+   "key": "production",
+   "accept": [
+    "production"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-poiesis معناها formation, production — مثال السلايد: Erythropoiesis = Production of erythrocytes (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-poiesis | formation, production | erythropoiesis | Production of erythrocytes"
+    }
+   ],
+   "tests": [
+    "-poiesis"
+   ],
+   "tpl": "P4:0",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -poiesis = formation, production (L10·s10)."
+   },
+   "term": "erythropoiesis",
+   "score": 37,
+   "tie": 65931,
+   "leak": [
+    "erythropoiesis",
+    "poiesis",
+    "production"
+   ]
+  },
+  {
+   "id": "q1367",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "medium",
+   "skill": "isolate",
+   "q": "The suffix in the term \"Leukopenia\" means ……",
+   "options": [],
+   "answer": [
+    "decrease in"
+   ],
+   "key": "decrease in",
+   "accept": [
+    "decrease in"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-penia معناها decrease in — مثال السلايد: Leukopenia = Deficiency of leukocytes in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-penia | decrease in | leukopenia | Deficiency of leukocytes in blood"
+    }
+   ],
+   "tests": [
+    "-penia"
+   ],
+   "tpl": "P2:0",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10)."
+   },
+   "term": "leukopenia",
+   "score": 37,
+   "tie": 331858,
+   "leak": [
+    "decrease in",
+    "leukopenia",
+    "penia"
+   ]
+  },
+  {
+   "id": "q1368",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "medium",
+   "skill": "isolate",
+   "q": "In \"Hypocalcemia\", the suffix means ……",
+   "options": [],
+   "answer": [
+    "condition of blood"
+   ],
+   "key": "condition of blood",
+   "accept": [
+    "condition of blood"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-emia معناها condition of blood — مثال السلايد: Hypocalcemia = Deficiency of calcium in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-emia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-emia"
+   ],
+   "tpl": "P2:1",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -hemia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10)."
+   },
+   "term": "hypocalcemia",
+   "score": 38,
+   "tie": 217181,
+   "leak": [
+    "condition of blood",
+    "emia",
+    "hypocalcemia"
+   ]
+  },
+  {
+   "id": "q1369",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P2",
+   "difficulty": "medium",
+   "skill": "isolate",
+   "q": "Give the slide meaning of the suffix in Hypocalcemia: ……",
+   "options": [],
+   "answer": [
+    "condition of blood"
+   ],
+   "key": "condition of blood",
+   "accept": [
+    "condition of blood"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-hemia معناها condition of blood — مثال السلايد: Hypocalcemia = Deficiency of calcium in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-hemia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-hemia"
+   ],
+   "tpl": "P2:2",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -hemia = condition of blood (L10·s10)."
+   },
+   "term": "hypocalcemia",
+   "score": 38,
+   "tie": 449144,
+   "leak": [
+    "condition of blood",
+    "hemia",
+    "hypocalcemia"
+   ]
+  },
+  {
+   "id": "q1370",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "Which suffix on the slides means \"condition of blood\"? Write it: ……",
+   "options": [],
+   "answer": [
+    "-emia",
+    "emia",
+    "-hemia",
+    "hemia"
+   ],
+   "key": "-emia",
+   "accept": [
+    "-emia",
+    "emia",
+    "-hemia",
+    "hemia"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-emia معناها condition of blood — مثال السلايد: Hypocalcemia = Deficiency of calcium in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-emia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-emia"
+   ],
+   "tpl": "P6:1",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -hemia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "decrease in": "decrease in دا معنى -penia (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-penia": "-penia معناها decrease in (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -emia = condition of blood (L10·s10)."
+   },
+   "score": 39,
+   "tie": 119645,
+   "leak": [
+    "emia"
+   ]
+  },
+  {
+   "id": "q1371",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "Which root on the slides means \"blood\"? Write it: ……",
+   "options": [],
+   "answer": [
+    "hem/o",
+    "hemo",
+    "hem"
+   ],
+   "key": "hem/o",
+   "accept": [
+    "hem/o",
+    "hemo",
+    "hem"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "hem/o معناها blood — مثال السلايد: Hematology = Study of blood (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "hem/o | blood | hematology | Study of blood"
+    }
+   ],
+   "tests": [
+    "hem/o"
+   ],
+   "tpl": "P6:1",
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: hem/o = blood (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: hem/o = blood (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: hem/o = blood (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: hem/o = blood (L10·s8)."
+   },
+   "score": 39,
+   "tie": 570482,
+   "leak": [
+    "hem/o",
+    "hemo"
+   ]
+  },
+  {
+   "id": "q1372",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "Write the suffix that means \"decrease in\".",
+   "options": [],
+   "answer": [
+    "-penia",
+    "penia"
+   ],
+   "key": "-penia",
+   "accept": [
+    "-penia",
+    "penia"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-penia معناها decrease in — مثال السلايد: Leukopenia = Deficiency of leukocytes in blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-penia | decrease in | leukopenia | Deficiency of leukocytes in blood"
+    }
+   ],
+   "tests": [
+    "-penia"
+   ],
+   "tpl": "P6:0",
+   "errorMap": {
+    "condition of blood": "condition of blood دا معنى -emia (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-emia": "-emia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-hemia": "-hemia معناها condition of blood (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation,production": "formation, production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "formation": "formation دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "production": "production دا معنى -poiesis (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10).",
+    "-poiesis": "-poiesis معناها formation, production (L10·s10). الإجابة هنا: -penia = decrease in (L10·s10)."
+   },
+   "score": 40,
+   "tie": 695094,
+   "leak": [
+    "penia"
+   ]
+  },
+  {
+   "id": "q1373",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "Which root on the slides means \"blood clot\"? Write it: ……",
+   "options": [],
+   "answer": [
+    "thromb/o",
+    "thrombo",
+    "thromb"
+   ],
+   "key": "thromb/o",
+   "accept": [
+    "thromb/o",
+    "thrombo",
+    "thromb"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thromb/o معناها blood clot — مثال السلايد: Thrombolysis = Dissolving of clot in blood vessels (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "thromb/o"
+   ],
+   "tpl": "P6:1",
+   "errorMap": {
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "thrombocyte/o": "thrombocyte/o معناها platelet (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9)."
+   },
+   "score": 40,
+   "tie": 703218,
+   "leak": [
+    "thromb/o",
+    "thrombo"
+   ]
+  },
+  {
+   "id": "q1374",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "Write the root that means \"bone marrow\".",
+   "options": [],
+   "answer": [
+    "myel/o",
+    "myelo",
+    "myel"
+   ],
+   "key": "myel/o",
+   "accept": [
+    "myel/o",
+    "myelo",
+    "myel"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "myel/o معناها bone marrow — مثال السلايد: Myelogenous = Produced in bone marrow (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    }
+   ],
+   "tests": [
+    "myel/o"
+   ],
+   "tpl": "P6:0",
+   "errorMap": {
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: myel/o = bone marrow (L10·s8)."
+   },
+   "score": 41,
+   "tie": 449108,
+   "leak": [
+    "myel/o",
+    "myelo"
+   ]
+  },
+  {
+   "id": "q1375",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "\"red blood cell\" — write the root: ……",
+   "options": [],
+   "answer": [
+    "erythr/o",
+    "erythro",
+    "erythr"
+   ],
+   "key": "erythr/o",
+   "accept": [
+    "erythr/o",
+    "erythro",
+    "erythr"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "erythr/o معناها red blood cell — مثال السلايد: Erythrocytosis = Increase in red blood cells (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "erythr/o | red blood cell | erythrocytosis | Increase in red blood cells"
+    }
+   ],
+   "tests": [
+    "erythr/o"
+   ],
+   "tpl": "P6:2",
+   "errorMap": {
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "lymph/o": "lymph/o معناها lymphocyte (L10·s8). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8).",
+    "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: erythr/o = red blood cell (L10·s8)."
+   },
+   "score": 41,
+   "tie": 680371,
+   "leak": [
+    "erythr/o",
+    "erythro"
+   ]
+  },
+  {
+   "id": "q1376",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P6",
+   "difficulty": "medium",
+   "skill": "reverse",
+   "q": "\"platelet\" — write the root: ……",
+   "options": [],
+   "answer": [
+    "thrombocyte/o",
+    "thrombocyteo",
+    "thrombocyte"
+   ],
+   "key": "thrombocyte/o",
+   "accept": [
+    "thrombocyte/o",
+    "thrombocyteo",
+    "thrombocyte"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thrombocyte/o معناها platelet — مثال السلايد: Thrombocytopenia = decrease in the number of platelets in the blood (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    }
+   ],
+   "tests": [
+    "thrombocyte/o"
+   ],
+   "tpl": "P6:2",
+   "errorMap": {
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9)."
+   },
+   "score": 42,
+   "tie": 632372,
+   "leak": [
+    "thrombocyte/o",
+    "thrombocyteo"
+   ]
+  },
+  {
+   "id": "q1377",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P8",
+   "difficulty": "hard",
+   "skill": "discriminate",
+   "q": "Thromb/o means \"blood clot\", while Thrombocyte/o means ……",
+   "options": [],
+   "answer": [
+    "platelet"
+   ],
+   "key": "platelet",
+   "accept": [
+    "platelet"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "thrombocyte/o = platelet، أما thromb/o = blood clot (L10·s9). thrombocyte/o معناها platelet — مثال السلايد: Thrombocytopenia = decrease in the number of platelets in the blood (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "thrombocyte/o"
+   ],
+   "tpl": "P8:1",
+   "errorMap": {
+    "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+    "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9)."
+   },
+   "score": 65,
+   "tie": 727083,
+   "leak": [
+    "platelet",
+    "thrombocyteo"
+   ]
+  },
+  {
+   "id": "q1378",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P3",
+   "difficulty": "hard",
+   "skill": "reverse",
+   "q": "…… = \"Study of blood\". Write the slide term.",
+   "options": [],
+   "answer": [
+    "hematology"
+   ],
+   "key": "hematology",
+   "accept": [
+    "hematology"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Hematology — hem/o = blood (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "hem/o | blood | hematology | Study of blood"
+    }
+   ],
+   "tests": [
+    "hem/o",
+    "hematology"
+   ],
+   "tpl": "P3:1",
+   "term": "hematology",
+   "score": 66,
+   "tie": 925912,
+   "leak": [
+    "hematology",
+    "hemo"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1379",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "Write the term: …… is produced in bone marrow.",
+   "options": [],
+   "answer": [
+    "myelogenous"
+   ],
+   "key": "myelogenous",
+   "accept": [
+    "myelogenous"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Myelogenous — myel/o = bone marrow (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "myel/o | bone marrow | myelogenous | Produced in bone marrow"
+    }
+   ],
+   "tests": [
+    "myel/o",
+    "myelogenous"
+   ],
+   "tpl": "P13:0",
+   "term": "myelogenous",
+   "score": 67,
+   "tie": 134042,
+   "leak": [
+    "myelo",
+    "myelogenous"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1380",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "Write the slide term for: \"Deficiency of calcium in blood\" ……",
+   "options": [],
+   "answer": [
+    "hypocalcemia"
+   ],
+   "key": "hypocalcemia",
+   "accept": [
+    "hypocalcemia"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Hypocalcemia — -hemia = condition of blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-hemia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-hemia",
+    "hypocalcemia"
+   ],
+   "tpl": "P13:2",
+   "term": "hypocalcemia",
+   "score": 67,
+   "tie": 135890,
+   "leak": [
+    "hemia",
+    "hypocalcemia"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1381",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "…… = \"Dissolving of clot in blood vessels\". Write the slide term.",
+   "options": [],
+   "answer": [
+    "thrombolysis"
+   ],
+   "key": "thrombolysis",
+   "accept": [
+    "thrombolysis"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Thrombolysis — thromb/o = blood clot (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "thromb/o",
+    "thrombolysis"
+   ],
+   "tpl": "P13:1",
+   "term": "thrombolysis",
+   "score": 67,
+   "tie": 343271,
+   "leak": [
+    "thrombo",
+    "thrombolysis"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1382",
+   "lec": 10,
+   "slide": "10",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "…… = \"Deficiency of calcium in blood\". Write the slide term.",
+   "options": [],
+   "answer": [
+    "hypocalcemia"
+   ],
+   "key": "hypocalcemia",
+   "accept": [
+    "hypocalcemia"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Hypocalcemia — -emia = condition of blood (L10·s10). (L10·s10)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 10,
+     "quote": "-emia | condition of blood | hypocalcemia | Deficiency of calcium in blood"
+    }
+   ],
+   "tests": [
+    "-emia",
+    "hypocalcemia"
+   ],
+   "tpl": "P13:1",
+   "term": "hypocalcemia",
+   "score": 67,
+   "tie": 354060,
+   "leak": [
+    "emia",
+    "hypocalcemia"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1383",
+   "lec": 10,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "Write the slide term for: \"Increase in red blood cells\" ……",
+   "options": [],
+   "answer": [
+    "erythrocytosis"
+   ],
+   "key": "erythrocytosis",
+   "accept": [
+    "erythrocytosis"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Erythrocytosis — erythr/o = red blood cell (L10·s8). (L10·s8)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 8,
+     "quote": "erythr/o | red blood cell | erythrocytosis | Increase in red blood cells"
+    }
+   ],
+   "tests": [
+    "erythr/o",
+    "erythrocytosis"
+   ],
+   "tpl": "P13:2",
+   "term": "erythrocytosis",
+   "score": 67,
+   "tie": 647423,
+   "leak": [
+    "erythro",
+    "erythrocytosis"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1384",
+   "lec": 10,
+   "slide": "5",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P8",
+   "difficulty": "hard",
+   "skill": "discriminate",
+   "q": "Lymphaden/o means \"lymph node\", while Lymphangi/o means ……",
+   "options": [],
+   "answer": [
+    "lymphatic vessel"
+   ],
+   "key": "lymphatic vessel",
+   "accept": [
+    "lymphatic vessel"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "lymphangi/o = lymphatic vessel، أما lymphaden/o = lymph node (L10·s5). lymphangi/o معناها lymphatic vessel — مثال السلايد: Lymphangiogram = X-ray of lymphatic vessels (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphaden/o | lymph node | lymphadenitis | Inflammation of the lymph nodes"
+    }
+   ],
+   "tests": [
+    "lymphangi/o"
+   ],
+   "tpl": "P8:1",
+   "errorMap": {
+    "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+    "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5)."
+   },
+   "score": 68,
+   "tie": 263489,
+   "leak": [
+    "lymphangio",
+    "lymphatic vessel"
+   ]
+  },
+  {
+   "id": "q1385",
+   "lec": 10,
+   "slide": "9",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P13",
+   "difficulty": "hard",
+   "skill": "spell",
+   "q": "Write the slide term for: \"decrease in the number of platelets in the blood\" ……",
+   "options": [],
+   "answer": [
+    "thrombocytopenia"
+   ],
+   "key": "thrombocytopenia",
+   "accept": [
+    "thrombocytopenia"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "الكلمة زي السلايد: Thrombocytopenia — thrombocyte/o = platelet (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    }
+   ],
+   "tests": [
+    "thrombocyte/o",
+    "thrombocytopenia"
+   ],
+   "tpl": "P13:2",
+   "term": "thrombocytopenia",
+   "score": 68,
+   "tie": 374286,
+   "leak": [
+    "thrombocyteo",
+    "thrombocytopenia"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1386",
+   "lec": 10,
+   "slide": "5",
+   "type": "analyze",
+   "kind": "typed2",
+   "pattern": "P8",
+   "difficulty": "max",
+   "skill": "discriminate",
+   "q": "Lymphangi/o means …… , while Lymphaden/o means …… .",
+   "options": [],
+   "answer": [
+    "lymphatic vessel / lymph node"
+   ],
+   "key": "lymphatic vessel / lymph node",
+   "accept": [],
+   "acceptNotSlide": [],
+   "explain_ar": "lymphangi/o = lymphatic vessel (L10·s5)؛ lymphaden/o = lymph node (L10·s5). (L10·s5)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphangi/o | lymphatic vessel | lymphangiogram | X-ray of lymphatic vessels"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 5,
+     "quote": "lymphaden/o | lymph node | lymphadenitis | Inflammation of the lymph nodes"
+    }
+   ],
+   "tests": [
+    "lymphaden/o",
+    "lymphangi/o"
+   ],
+   "tpl": "P8:2",
+   "blanks": [
+    {
+     "answer": "lymphatic vessel",
+     "accept": [
+      "lymphatic vessel"
+     ],
+     "errorMap": {
+      "lymph node": "lymph node دا معنى lymphaden/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "lymphaden/o": "lymphaden/o معناها lymph node (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5).",
+      "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymphangi/o = lymphatic vessel (L10·s5)."
+     }
+    },
+    {
+     "answer": "lymph node",
+     "accept": [
+      "lymph node"
+     ],
+     "errorMap": {
+      "lymphatic vessel": "lymphatic vessel دا معنى lymphangi/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "lymphangi/o": "lymphangi/o معناها lymphatic vessel (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "lymph": "lymph دا معنى lymph/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "lymph/o": "lymph/o معناها lymph (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "thymus gland": "thymus gland دا معنى thym/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "thym/o": "thym/o معناها thymus gland (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "tonsil": "tonsil دا معنى tonsill/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "tonsill/o": "tonsill/o معناها tonsil (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5).",
+      "spleen": "spleen دا معنى splen/o (L10·s5). الإجابة هنا: lymphaden/o = lymph node (L10·s5)."
+     }
+    }
+   ],
+   "score": 92,
+   "tie": 3278,
+   "leak": [
+    "lymph node",
+    "lymphadeno",
+    "lymphangio",
+    "lymphatic vessel",
+    "lymphatic vessel / lymph node"
+   ],
+   "errorMap": {}
+  },
+  {
+   "id": "q1387",
+   "lec": 10,
+   "slide": "9",
+   "type": "analyze",
+   "kind": "typed2",
+   "pattern": "P8",
+   "difficulty": "max",
+   "skill": "discriminate",
+   "q": "Thrombocyte/o means …… , while Thromb/o means …… .",
+   "options": [],
+   "answer": [
+    "platelet / blood clot"
+   ],
+   "key": "platelet / blood clot",
+   "accept": [],
+   "acceptNotSlide": [],
+   "explain_ar": "thrombocyte/o = platelet (L10·s9)؛ thromb/o = blood clot (L10·s9). (L10·s9)",
+   "evidence": [
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thrombocyte/o | platelet | thrombocytopenia | decrease in the number of platelets in the blood"
+    },
+    {
+     "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf",
+     "page": 9,
+     "quote": "thromb/o | blood clot | thrombolysis | Dissolving of clot in blood vessels"
+    }
+   ],
+   "tests": [
+    "thromb/o",
+    "thrombocyte/o"
+   ],
+   "tpl": "P8:2",
+   "blanks": [
+    {
+     "answer": "platelet",
+     "accept": [
+      "platelet"
+     ],
+     "errorMap": {
+      "blood clot": "blood clot دا معنى thromb/o (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "thromb/o": "thromb/o معناها blood clot (L10·s9). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9).",
+      "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thrombocyte/o = platelet (L10·s9)."
+     }
+    },
+    {
+     "answer": "blood clot",
+     "accept": [
+      "blood clot"
+     ],
+     "errorMap": {
+      "platelet": "platelet دا معنى thrombocyte/o (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "thrombocyte/o": "thrombocyte/o معناها platelet (L10·s9). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "bone marrow": "bone marrow دا معنى myel/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "myel/o": "myel/o معناها bone marrow (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "blood": "blood دا معنى hem/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "hem/o": "hem/o معناها blood (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "red blood cell": "red blood cell دا معنى erythr/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "erythr/o": "erythr/o معناها red blood cell (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "lymphocyte": "lymphocyte دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9).",
+      "lymph": "lymph دا معنى lymph/o (L10·s8). الإجابة هنا: thromb/o = blood clot (L10·s9)."
+     }
+    }
+   ],
+   "score": 92,
+   "tie": 100742,
+   "leak": [
+    "blood clot",
+    "platelet",
+    "platelet / blood clot",
+    "thrombo",
+    "thrombocyteo"
    ],
    "errorMap": {}
   }

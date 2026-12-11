@@ -128,8 +128,17 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
   `.render/L09/spotcheck.md` (seed 20261214, 10/10 PASS).
 - Checks: check_content PASS; L1–L7 identical; parity 76/76 + L9 sweep 1164/1164; builds OK; Playwright 26/26 online.
 
+## Phase 2 · L10 "Lymphatic system; blood and immunity" (done, committed: "add L10 Lymphatic system; blood and immunity")
+- Word-part sections: `l10lymph` p5 (6), `l10blood` p8–9 (7), `l10bsuf` p10 (4) = 17 rows. No colour splits →
+  no analysis terms, no P1/P11 (DECISIONS L10-2). Concept slides p2–p4 left out (L10-1).
+- lymph/o (p5 lymph, p8 lymphocyte), myel/o (L8), erythr/o (L3): own rows with notes (L10-3).
+- Look-alike groups "Lymphaden/o · Lymphangi/o", "Thromb/o · Thrombocyte/o".
+- 45 questions q1343–q1387 (frozen). Hard 9 / max 2 (WARN, rule B). Counts `.render/L10/counts.md`;
+  spot-check `.render/L10/spotcheck.md` (seed 20261215, 10/10 PASS).
+- Checks: check_content PASS; L1–L7 identical; parity 77/77 + L10 sweep 391/391; builds OK; Playwright 26/26 online.
+
 ## Next step
-- L10 (overnight run): steps A–I per OVERNIGHT_RULES.md. L10 has some pages with a text layer: still render and look.
+- L11 (overnight run): steps A–I per OVERNIGHT_RULES.md.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

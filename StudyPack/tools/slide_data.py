@@ -21,6 +21,7 @@ META = {
         {"lec": 7, "file": "07 - Lecture 07 - Disease Terms and Pharmaceutical Abbreviations.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 21},
         {"lec": 8, "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf", "by": "Made by Assoc. Prof. Amira A. ALgazar · edited by Dr. Hagar Belal Ahmad", "pages": 10},
         {"lec": 9, "file": "09 - Lecture 09 - Eye and Vision.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 14},
+        {"lec": 10, "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 11},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -41,6 +42,7 @@ META = {
         {"lec": 7, "title": "Medical terms related to disease, pharmacy abbreviations, medical idioms"},
         {"lec": 8, "title": "Roots: cells & tissues, nervous system, endocrine system; nervous-system suffixes"},
         {"lec": 9, "title": "Eye and vision; the respiratory system"},
+        {"lec": 10, "title": "Lymphatic system; blood and immunity"},
     ],
 }
 
@@ -437,6 +439,27 @@ SECTIONS = [
         ["-pnea", "breathing", "apnea · bradypnea · tachypnea · hypopnea · hyperpnea · dyspnea · eupnea · orthopnea",
          "Inability to breathe or absence of breathing · Slow breathing · Fast breathing · Shallow breathing · Increased rate and depth of breathing"
          " · Difficulty breathing · Normal breathing · Ability to breathe only in an upright position"]]),
+    # ---------- L10 LYMPHATIC SYSTEM, BLOOD & IMMUNITY (content/transcripts/L10.md; rows lower-cased like L3–L5) ----------
+    S("l10lymph", 10, "L10 p5", "root", "Roots pertaining to the lymphatic system", [
+        ["lymph/o", "lymph", "lymphoma", "Lymphoid neoplasm", "Also on L10 p8 with the meaning “lymphocyte”."],
+        ["lymphaden/o", "lymph node", "lymphadenitis", "Inflammation of the lymph nodes"],
+        ["lymphangi/o", "lymphatic vessel", "lymphangiogram", "X-ray of lymphatic vessels"],
+        ["thym/o", "thymus gland", "thymectomy", "Surgical removal of thymus gland"],
+        ["tonsill/o", "tonsil", "tonsillitis", "Inflammation of tonsil"],
+        ["splen/o", "spleen", "asplenia", "Absence of spleen"]]),
+    S("l10blood", 10, "L10 p8–9", "root", "Roots pertaining to the blood and immunity", [
+        ["myel/o", "bone marrow", "myelogenous", "Produced in bone marrow", "Also on L8 p5: myel/o = spinal cord (also bone marrow)."],
+        ["hem/o", "blood", "hematology", "Study of blood"],
+        ["erythr/o", "red blood cell", "erythrocytosis", "Increase in red blood cells", "Also on L3 p36 with the meaning “red”."],
+        ["lymph/o", "lymphocyte", "lymphoblastosis", "Excess lymphoblasts in the blood", "Also on L10 p5 with the meaning “lymph”."],
+        ["thromb/o", "blood clot", "thrombolysis", "Dissolving of clot in blood vessels"],
+        ["thrombocyte/o", "platelet", "thrombocytopenia", "decrease in the number of platelets in the blood"],
+        ["immun/o", "immunity, immune system", "immunize", "To render immunity"]]),
+    S("l10bsuf", 10, "L10 p10", "suffix", "Suffixes pertaining to the blood", [
+        ["-emia", "condition of blood", "hypocalcemia", "Deficiency of calcium in blood"],
+        ["-hemia", "condition of blood", "hypocalcemia", "Deficiency of calcium in blood"],
+        ["-penia", "decrease in", "leukopenia", "Deficiency of leukocytes in blood"],
+        ["-poiesis", "formation, production", "erythropoiesis", "Production of erythrocytes"]]),
 ]
 
 # ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
@@ -749,6 +772,8 @@ CONFUSE = [
     # L8: neighbouring rows of one slide, spelled alike, different slide meanings (DECISIONS.md L08-3)
     {"t": "Cerebr/o · Cerebell/o", "src": "L8 p7", "rows": [["cerebr/o", "cerebrum", "cerebrospinal"], ["cerebell/o", "cerebellum", "supracerebellar"]], "tip": ""},
     {"t": "Pharng/o · Laryng/o", "src": "L9 p11", "rows": [["pharng/o", "pharynx", "pharyngeal"], ["laryng/o", "larynx", "laryngoscope"]], "tip": ""},
+    {"t": "Lymphaden/o · Lymphangi/o", "src": "L10 p5", "rows": [["lymphaden/o", "lymph node", "lymphadenitis"], ["lymphangi/o", "lymphatic vessel", "lymphangiogram"]], "tip": ""},
+    {"t": "Thromb/o · Thrombocyte/o", "src": "L10 p9", "rows": [["thromb/o", "blood clot", "thrombolysis"], ["thrombocyte/o", "platelet", "thrombocytopenia"]], "tip": ""},
 ]
 
 # ---------- CONCEPT QUESTIONS (every option is slide text; "o"[0] is the correct answer) ----------
