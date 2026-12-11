@@ -188,7 +188,7 @@ ROW_PAGES = {
     "l8cell": [3] * 9, "l8nerv": [5] * 6 + [6] * 4 + [7] * 5, "l8nsuf": [8] * 7, "l8endo": [10] * 9,
     "l9eye": [3] * 3, "l9esuf": [3] * 2, "l9tear": [4] * 3, "l9struct": [5] * 6 + [6] * 6, "l9lung": [10] * 4, "l9resp": [11] * 7, "l9pnea": [12],
     "l10lymph": [5] * 6, "l10blood": [8] * 4 + [9] * 3, "l10bsuf": [10] * 4,
-    "l11heart": [3] * 4 + [4] * 5, "l12skin": [7] * 4 + [9] * 4 + [11] * 3}
+    "l11heart": [3] * 4 + [4] * 5}
 # exact slide text where the row data differs from the slide (slide spellings / silent English fixes)
 QUOTE_OVERRIDE = {
     "hydr/o": "hydr/o | water, fluid | dehydrate | to loss water",
@@ -207,7 +207,6 @@ QUOTE_OVERRIDE = {
     "myx": "Myx or Muco | Mucus or mucus membrane | Myxoma | Tumor of mucus tissue",
     "parathyr/o": "Parathyr/o, Parathyroid /o | Parathyroid Gland | Parathyrotropic | Acting on the parathyroid gland",
     "arter": "Arter/arteri/o | Artery | Arteriorrhexis | Rupture of an artery",
-    "caus/o": "Caus/o | Burn, burning | Causalgia | Buring sensation in skin and muscles due to nerve damage",
 }
 TITLE_QUOTE = {"cond": "Suffix that mean “condition of”", "small": "suffixes that mean “small”"}
 

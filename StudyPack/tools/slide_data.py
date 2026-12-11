@@ -23,7 +23,6 @@ META = {
         {"lec": 9, "file": "09 - Lecture 09 - Eye and Vision.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 14},
         {"lec": 10, "file": "10 - Lecture 10 - Lymphatic System, Blood, and Immunity.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 11},
         {"lec": 11, "file": "11 - Lecture 11 - Cardiovascular System.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 13},
-        {"lec": 12, "file": "Lecture (12) Terminology (Skin)- 2027.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 33},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -46,7 +45,6 @@ META = {
         {"lec": 9, "title": "Eye and vision; the respiratory system"},
         {"lec": 10, "title": "Lymphatic system; blood and immunity"},
         {"lec": 11, "title": "Cardiovascular system"},
-        {"lec": 12, "title": "Integumentary system (skin)"},
     ],
 }
 
@@ -475,19 +473,6 @@ SECTIONS = [
         ["phleb/o", "vein", "phlebectasia", "Dilatation of a vein"],
         ["arter, arteri/o", "artery", "arteriorrhexis", "Rupture of an artery", "The slide prints “Arter/arteri/o”."],
         ["varic/o", "twisted and swollen vein", "varicosity", "Varix, varicose vein"]]),
-    # ---------- L12 INTEGUMENTARY SYSTEM (content/transcripts/L12.md; rows lower-cased like L3–L5) ----------
-    S("l12skin", 12, "L12 p7–11", "root", "Roots pertaining to skin", [
-        ["derm/o, dermat/o", "skin", "dermatome", "Instrument for cutting the skin"],
-        ["kerat/o", "keratin", "keratosis", "Horny layer of the skin", "Also on L9 p5 with another meaning: kerat/o = cornea."],
-        ["melan/o", "dark, black", "melanocyte", "Cell that forms melanin", "Also on L3 p36 (black, dark)."],
-        ["albino/o", "white", "albinism", "Congenital disorder characterized by extremely fair skin color due to lack of melanin"],
-        ["hidr/o, idr/o", "sweat, perspiration", "hyperhidrosis", "Excessive sweating"],
-        ["seb/o", "sebum", "seborrhea", "Excessive flow of sebum"],
-        ["trich/o", "hair", "trichomycosis", "Fungal infection of the hair"],
-        ["onych/o", "nail", "onychia", "Inflammation of the nail and the nail bed"],
-        ["caus/o", "burn, burning", "causalgia", "Burning sensation in skin and muscles due to nerve damage"],
-        ["diaphor", "to carry through", "diaphoresis", "Profuse sweating", "The slide prints “Diaphor” with no combining form."],
-        ["pil/o", "hair", "pilosebaceous", "Pertaining to oily hair"]]),
 ]
 
 # ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
@@ -539,9 +524,7 @@ GL_TABLES = {"disease": "Medical terms related to disease", "abbrev": "Pharmacy 
              "eyediag": "Diagnostic terms related to eye", "respsym": "Symptomatic terms related to respiratory system",
              "respdiag": "Diagnostic terms related to respiratory system",
              "heartwall": "The heart wall: three layers", "cvsterms": "Important terms related to the cardiovascular system",
-             "bpterms": "Blood pressure terms",
-             "skinlayers": "Skin layers", "skinsym": "Symptomatic terms (skin)", "epitumor": "Epidermal tumors & nevus",
-             "skindiag": "Diagnostic terms (skin)", "skindrug": "Drug categories used in the integumentary system"}
+             "bpterms": "Blood pressure terms"}
 
 
 def GL(lec, page, table, term, accept, meaning, example=None, medical=None):
@@ -654,57 +637,17 @@ GLOSSARY = [
     GL(11, 10, "bpterms", "Normotension", [], "Normal blood pressure."),
     GL(11, 10, "bpterms", "Hypotension", [], "Low blood pressure."),
     GL(11, 10, "bpterms", "Hypertension", [], "High blood pressure."),
-    # L12 tables: p3 skin layers; p12, p15, p16, p18 symptomatic; p20 epidermal tumors & nevus; p24, p25, p28 diagnostic; p31–32 drugs
-    GL(12, 3, "skinlayers", "Epidermis", [], "Outer layer."),
-    GL(12, 3, "skinlayers", "Dermis", [], "Inner layer."),
-    GL(12, 3, "skinlayers", "Subcutaneous tissue", ["Hypodermis"], "Layer beneath the dermis (Hypodermis)."),
-    GL(12, 12, "skinsym", "Lesion", [], "An area of pathologically altered tissue. (Two types: primary and secondary)"),
-    GL(12, 12, "skinsym", "Primary lesions", [], "Lesions arising from previously normal skin."),
-    GL(12, 12, "skinsym", "Secondary lesions", [], "Lesions that result in changes in primary lesions. [loss of skin surface]."),
-    GL(12, 12, "skinsym", "Vascular lesions", [], "Lesions of a blood vessel."),
-    GL(12, 15, "skinsym", "Macule (macula)", ["Macule", "Macula"], "A change in the color of skin , a flat spot on the skin up to 1 cm across."),
-    GL(12, 15, "skinsym", "Petechia", [], "A hemorrhagic reddish-brown spot on the skin that indicates rupture of blood vessels."),
-    GL(12, 16, "skinsym", "Papule", [], "A small pimple or swelling or solid mass on the skin up to 0.5 cm in diameter."),
-    GL(12, 16, "skinsym", "Nodule", [], "A solid mass greater than 1 cm, which extends deeper into the epidermis."),
-    GL(12, 16, "skinsym", "Tumor", [], "A solid mass larger than 1–2 cm."),
-    GL(12, 16, "skinsym", "Wheal", [], "An area of localized skin edema (swelling) or an elevated, fluid-filled sac (blister) within or under the epidermis up to 0.5 cm diameter."),
-    GL(12, 16, "skinsym", "Bulla", ["Bullae"], "A fluid filled sac or lesion that appears when fluid is trapped under a thin layer of skin. A blister larger than 0.5 cm (e.g., a second-degree burn) (bulla = bubble)."),
-    GL(12, 18, "skinsym", "Ulcer", [], "An open sore on the skin or mucous membrane that can bleed and scar and is sometimes accompanied by infection."),
-    GL(12, 18, "skinsym", "Fissure", [], "A linear crack in the skin."),
-    GL(12, 18, "skinsym", "Cherry angioma", [], "A small, round, bright-red blood vessel tumor on the skin, often on the trunk of the elderly."),
-    GL(12, 18, "skinsym", "Purpuric lesions, Purpura", ["Purpuric lesions", "Purpura"], "Lesions as a result of hemorrhages into the skin."),
-    GL(12, 20, "epitumor", "Epidermal tumors", [], "Skin tumors arising from the epidermis."),
-    GL(12, 20, "epitumor", "Nevus", [], "A congenital malformation of the skin that can be epidermal or vascular."),
-    GL(12, 24, "skindiag", "Dermatosis", [], "Any disorder of the skin."),
-    GL(12, 24, "skindiag", "Acne", [], "An inflammation of the sebaceous glands and hair follicles of the skin evidenced by comedones, pustules, or nodules on the skin (acne = point)."),
-    GL(12, 24, "skindiag", "Albinism", [], "A hereditary condition characterized by a partial or total lack of melanin pigment (particularly in the eyes, skin, and hair)."),
-    GL(12, 24, "skindiag", "Burn", [], "Any injury to body tissue caused by heat, chemicals, electricity, radiation, or gases."),
-    GL(12, 24, "skindiag", "Dermatitis", [], "An inflammation of the skin characterized by redness, pruritus (itching), and various lesions."),
-    GL(12, 25, "skindiag", "Eczema", [], "to boil out; the term is often used interchangeably with dermatitis to denote a skin condition characterized by the appearance of inflamed, swollen papules and vesiicles that crust and scale, often with sensations of itching and burning."),
-    GL(12, 25, "skindiag", "Abscess", [], "A localized collection of pus in a cavity formed by the inflammation of surrounding tissues that heals when drained or excised (abscessus = a going away)."),
-    GL(12, 25, "skindiag", "Gangrene", [], "An eating sore; death of tissue associated with a loss of blood supply resulting from trauma or an inflammatory or infectious process such as seen in complications of frostbite, severe burns and diabetes mellitus ."),
-    GL(12, 28, "skindiag", "Lupus", [], "A chronic autoimmune disease characterized by inflammation of various parts of the body (lupus = wolf)."),
-    GL(12, 28, "skindiag", "Scabies", [], "A contagious disease caused by a parasite (mite) that invades the skin, causing an intense itch—most often found at articulations between the fingers or toes, elbow, etc. (scabo = to scratch)."),
-    GL(12, 28, "skindiag", "Tinea", [], "A group of fungal skin diseases identified by the body part that is affected, including tinea corporis (body), commonly called ringworm, and tinea pedis (foot), also called athlete's foot."),
-    GL(12, 31, "skindrug", "Anesthetic", [], "A drug that temporarily blocks transmission of nerve conduction to produce a loss of sensations (e.g., pain)."),
-    GL(12, 31, "skindrug", "Antibiotic", [], "A drug that kills or inhibits the growth of microorganisms (Bacteria)."),
-    GL(12, 31, "skindrug", "Antihistamine", [], "A drug that blocks the effects of histamine in the Body."),
-    GL(12, 31, "skindrug", "Antifungal", [], "A drug that kills or prevents the growth of fungi."),
-    GL(12, 32, "skindrug", "Anti-inflammatory", [], "A drug that decrease inflammation or inflammatory response corticosteroids are synthetic (man-made) used for treating skin conditions such as rash, dermatitis, itching, eczema, and psoriasis. Topical corticosteroids have potent anti-inflammatory actions and also suppress the immune response."),
 ]
 # max two-blank questions: only rows that sit next to each other on the same slide page (checked in bank.py)
 GL_PAIRS = [("Marked", "Unremarkable"), ("Sign", "Symptom"), ("Acute", "Chronic"), ("Benign", "Malignant"), ("Degeneration", "Degenerative disease"),
             ("Exacerbation", "Remission"), ("Morbidity", "Mortality"), ("a.c.", "p.c."), ("q.a.m.", "q.p.m."),
             ("Glaucoma", "Cataract"), ("Hyperventilation", "Hypoventilation"),
-            ("Thrombus", "Embolus"), ("Diastole", "Systole"), ("Hypotension", "Hypertension"),
-            ("Epidermis", "Dermis"), ("Papule", "Nodule")]
+            ("Thrombus", "Embolus"), ("Diastole", "Systole"), ("Hypotension", "Hypertension")]
 # near-synonym rows: never a distractor (MCQ) or a false T/F swap for each other
 GL_CLOSE = [{"Exacerbation", "Progressive"}, {"Degeneration", "Degenerative disease"}, {"PRN", "SOS"},
             {"At death's door", "Sick as a dog"}, {"Alive and kicking", "Feel on top of the world", "Back on one's feet"},
             {"Asthma", "Bronchospasm"}, {"Glaucoma", "Intraocular pressure"},
-            {"Arteriosclerosis", "Atherosclerosis", "Atheromatous Plaque"}, {"Ischemia", "Myocardial Infarction (MI)"},
-            {"Eczema", "Dermatitis"}, {"Lesion", "Primary lesions", "Secondary lesions", "Vascular lesions"}, {"Wheal", "Bulla"},
-            {"Petechia", "Purpuric lesions, Purpura"}, {"Antibiotic", "Antifungal"}]
+            {"Arteriosclerosis", "Atherosclerosis", "Atheromatous Plaque"}, {"Ischemia", "Myocardial Infarction (MI)"}]
 
 # ---------- WORD-STRUCTURE ANALYSIS ----------
 # part = [type, text, meaning, src]; type p/r/v/s; src: "slide" = split+meaning shown on the slide,
@@ -1016,7 +959,6 @@ SLIDE_TYPOS = [
     ["L4 p14", "Diarrrhea (example word)", "Diarrhea", "accept"],
     ["L2 p16", "Rule numbered 4 twice", "listed here as rule 4b", "note"],
     ["L9 p11", "Pharng/o", "Pharyng/o", "accept"],
-    ["L12 p11", "Buring sensation", "Burning sensation", "silent"],
 ]
 # typed answers: every form below is accepted wherever the key is accepted (slide form + standard form)
 ACCEPT_BOTH = {"oliguria": ["oligouria"], "hemithorax": ["hemi thorax"], "polioencephalitis": ["polioencephalities"],

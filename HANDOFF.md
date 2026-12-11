@@ -145,17 +145,8 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
   spot-check `.render/L11/spotcheck.md` (seed 20261216, 10/10 PASS).
 - Checks: check_content PASS; L1–L7 identical; parity 77/77 + L11 sweep 668/668; builds OK; Playwright 26/26 online.
 
-## Phase 2 · L12 "Integumentary system (skin)" (done, committed: "add L12 Integumentary system (skin)")
-- Word-part section `l12skin` p7–11 (11 rows). Glossary tables `skinlayers` p3 (3), `skinsym` p12–18 (15),
-  `epitumor` p20 (2), `skindiag` p24–28 (11), `skindrug` p31–32 (5). No colour-code splits → no analysis.
-- p14 small-print chart and prose slides left out (DECISIONS L12-1, L12-2). "Buring" fixed silently; "vesiicles" kept.
-- 136 questions q1473–q1608 (frozen). max 2 (WARN, rule B). Counts `.render/L12/counts.md`;
-  spot-check `.render/L12/spotcheck.md` (seed 20261217, 10/10 PASS).
-- Checks: check_content PASS; L1–L7 identical; parity 74/74 + L12 sweep 1031/1031; builds OK; Playwright 26/26 online.
-
 ## Next step
-- Overnight run finished: read `StudyPack/.render/MORNING_REPORT.md`. Nothing is pushed.
-- Phase 3 (needs the user): renames, exam info, PR.
+- L12 (overnight run): steps A–I per OVERNIGHT_RULES.md. Then MORNING_REPORT.md.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

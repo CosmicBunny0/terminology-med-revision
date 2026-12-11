@@ -85,7 +85,7 @@ SKILLS = {"recall", "reverse", "spell", "analyze", "discriminate", "apply-rule",
 FILES = {s["file"]: s for s in D.META["sources"]}
 TYPO_SLIDE = {re.sub(r"\s*\(.*\)$", "", t[1]).lower() for t in D.SLIDE_TYPOS if t[3] == "accept"}   # slide spellings of medical words
 # (lec, page) never used as evidence (CLAUDE.md exclusions); kept as data because the excluded pages are listed per lecture by hand
-EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 1), (6, 1), (6, 9), (6, 10), (7, 1), (7, 2), (7, 7), (7, 9), (8, 1), (8, 2), (8, 4), (8, 9), (9, 1), (9, 2), (9, 9), (10, 1), (10, 6), (10, 7), (10, 11), (11, 1), (11, 13), (12, 1), (12, 8), (12, 10), (12, 19), (12, 21), (12, 29), (12, 30), (12, 33)}
+EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 1), (6, 1), (6, 9), (6, 10), (7, 1), (7, 2), (7, 7), (7, 9), (8, 1), (8, 2), (8, 4), (8, 9), (9, 1), (9, 2), (9, 9), (10, 1), (10, 6), (10, 7), (10, 11), (11, 1), (11, 13)}
 # meanings that only come from a definition (def) or nowhere (extra): never a target or a distractor (R3)
 SLIDE_M = {p["meaning"].lower() for a in C["analysis"] for p in a["parts"] if p["meaning"] and p["from"] in ("slide", "table")}
 SLIDE_M |= {r["meaning"].lower() for s in C["sections"] for r in s["rows"]}
