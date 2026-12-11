@@ -65,11 +65,12 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - Scope stems mask the specialty's own name (3 rows: Internal medicine, General surgery, Cardiac surgery).
 - `SP_BROAD` (Family practice, Internal medicine, General surgery) are never distractors in a scope → specialty MCQ. `SP_WIDER`: Neurology never gets Neurological surgery as a distractor.
 - Site: Study table (`specialtyBlock`), "Specialties" flashcards (both directions), bank mistakes link to the specialty card. PDF: table under Lecture 6 in part 2. New Playwright test "specialties: …".
-- L06 ids are NOT in `frozen_ids.json` yet. After approval, run `python -I StudyPack/tools/freeze_ids.py`.
+- Fix (approved): a scope stem masks the specialty name as "[specialty]" so it can't be mistaken for an answer blank "……". L06 ids q740–q901 are frozen in `frozen_ids.json` (901 ids).
+- Known overflow issue seen again ONLINE (463 px at 400 px, practice screen, `layout 400x850 dark`). It passed 8/8 on rerun, so it is intermittent and not only a font-loading problem. Still pre-existing (same width on main).
 - Checks: check_content PASS; L1–L5 questions = baseline; parity 77/77 plus a full L6 sweep (945/945); PDF 34 pages; Playwright online 25/25.
 
 ## Next step
-- Wait for "go" for L07.
+- L07 steps A–B done: `content/transcripts/L07.md` (uncommitted until the L07 commit). Waiting for answers on the L07 schema (disease terms, abbreviations, idioms) and the flagged p21 word.
 - Before L06's final checks, re-run `npx playwright test` once on a working network. If it is not 24/24 apart from the overflow above, STOP.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 

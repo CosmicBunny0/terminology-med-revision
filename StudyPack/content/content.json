@@ -49934,7 +49934,7 @@
    "pattern": "P14",
    "difficulty": "medium",
    "skill": "reverse",
-   "q": "Which specialty has this scope of practice on the slide: …… is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta",
+   "q": "Which specialty has this scope of practice on the slide: [specialty] is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta",
    "options": [
     "Cardiac surgery",
     "Psychiatry",
@@ -50333,7 +50333,7 @@
    "pattern": "P14",
    "difficulty": "medium",
    "skill": "reverse",
-   "q": "Which specialty has this scope of practice on the slide: …… is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties",
+   "q": "Which specialty has this scope of practice on the slide: [specialty] is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties",
    "options": [
     "Oncology",
     "Ophthalmology",
@@ -50561,7 +50561,7 @@
    "pattern": "P14",
    "difficulty": "medium",
    "skill": "reverse",
-   "q": "Which specialty has this scope of practice on the slide: ……, also known as general ……, is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases",
+   "q": "Which specialty has this scope of practice on the slide: [specialty], also known as general [specialty], is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases",
    "options": [
     "Internal medicine",
     "Vascular Surgery",
@@ -53935,7 +53935,7 @@
    "pattern": "P7",
    "difficulty": "hard",
    "skill": "reverse",
-   "q": "Scope of practice: \"…… is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta\". Write the specialty: ……",
+   "q": "Scope of practice: \"[specialty] is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta\". Write the specialty: ……",
    "options": [],
    "answer": [
     "cardiac surgery"
@@ -54145,7 +54145,7 @@
    "pattern": "P7",
    "difficulty": "hard",
    "skill": "reverse",
-   "q": "Write the name of the specialty that suits this scope: …… is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties.",
+   "q": "Write the name of the specialty that suits this scope: [specialty] is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties.",
    "options": [],
    "answer": [
     "general surgery"
@@ -54495,7 +54495,7 @@
    "pattern": "P7",
    "difficulty": "hard",
    "skill": "reverse",
-   "q": "Scope of practice: \"……, also known as general ……, is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases\". Write the specialty: ……",
+   "q": "Scope of practice: \"[specialty], also known as general [specialty], is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases\". Write the specialty: ……",
    "options": [],
    "answer": [
     "internal medicine"
@@ -56314,7 +56314,7 @@
    "pattern": "P9",
    "difficulty": "max",
    "skill": "reverse",
-   "q": "Scope of practice: \"…… is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties\". Write the specialty …… and its specialist …… .",
+   "q": "Scope of practice: \"[specialty] is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties\". Write the specialty …… and its specialist …… .",
    "options": [],
    "answer": [
     "General surgery / General surgeon"
@@ -56780,7 +56780,7 @@
    "pattern": "P9",
    "difficulty": "max",
    "skill": "reverse",
-   "q": "Scope of practice: \"……, also known as general ……, is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases\". Write the specialty …… and its specialist …… .",
+   "q": "Scope of practice: \"[specialty], also known as general [specialty], is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases\". Write the specialty …… and its specialist …… .",
    "options": [],
    "answer": [
     "Internal medicine / Internist"
@@ -57592,7 +57592,7 @@
    "pattern": "P9",
    "difficulty": "max",
    "skill": "reverse",
-   "q": "Scope of practice: \"…… is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta\". Write the specialty …… and its specialist …… .",
+   "q": "Scope of practice: \"[specialty] is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta\". Write the specialty …… and its specialist …… .",
    "options": [],
    "answer": [
     "Cardiac surgery / Cardiac surgeon"

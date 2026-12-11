@@ -639,7 +639,7 @@ def build(B):
         """the slide scope with the specialty's own name blanked, so the stem never shows the answer (G2)."""
         s = sp["scope"]
         for n in sp["names"]:
-            s = re.sub(re.escape(n), "……", s, flags=re.I)
+            s = re.sub(re.escape(n), "[specialty]", s, flags=re.I)   # not "……": that marks the answer blanks
         return s.rstrip(".")
 
     def sp_ev(o):
