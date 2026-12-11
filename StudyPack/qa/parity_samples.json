@@ -1,7 +1,7 @@
 [
  {
-  "id": "q292",
-  "resp": "ORTHOSIS",
+  "id": "q865",
+  "resp": "RHEUMATOLOGY",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -12,135 +12,47 @@
   }
  },
  {
-  "id": "q292",
-  "resp": "orthsis",
-  "why": "o dropped",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! الـ o هنا جزء من الـ prefix ortho (straight, upright, L3·s34) — اكتبه كامل. الصح: orthosis (L3·s34).",
-   "index": 4,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q292",
-  "resp": "ortohosis",
-  "why": "o added",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"ort\" زيادة — مش موجودة في كلمة السلايد. الصح: orthosis (L3·s34).",
-   "index": 3,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q292",
-  "resp": "orthossi",
-  "why": "letters swapped",
-  "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "المعنى في السلايد: orthosis. الكلمة زي السلايد: Orthosis — ortho = straight, upright (L3·s34).",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q533",
-  "resp": "DISINFECTANT",
-  "why": "correct, case",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q533",
-  "resp": "disoinfectant",
-  "why": "o added",
-  "py": {
-   "ok": false,
-   "code": "E4",
-   "ar": "قريبة جدًا! الـ o بعد \"dis\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: disinfectant (L4·s7).",
-   "index": 3,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q533",
-  "resp": "disinfectatn",
-  "why": "letters swapped",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"disinfecta‹t›…\"). راجع الإملاء زي السلايد. الصح: disinfectant (L4·s7).",
-   "index": 10,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q524",
-  "resp": "MALNUTRITION",
-  "why": "correct, case",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q524",
-  "resp": "malnutritin",
+  "id": "q865",
+  "resp": "rheumatlogy",
   "why": "o dropped",
   "py": {
    "ok": false,
    "code": "E4",
-   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"malnutriti\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: malnutrition (L4·s5).",
-   "index": 10,
+   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"rheumat\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: rheumatology (L6·s7).",
+   "index": 7,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q524",
-  "resp": "malonutrition",
+  "id": "q865",
+  "resp": "rheoumatology",
   "why": "o added",
   "py": {
    "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"mal\" زيادة — مش موجودة في كلمة السلايد. الصح: malnutrition (L4·s5).",
+   "code": "E4",
+   "ar": "قريبة جدًا! الـ o بعد \"rhe\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: rheumatology (L6·s7).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q524",
-  "resp": "malnutritino",
+  "id": "q865",
+  "resp": "rheumatoloyg",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"malnutriti‹n›…\"). راجع الإملاء زي السلايد. الصح: malnutrition (L4·s5).",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"rheumatolo‹y›…\"). راجع الإملاء زي السلايد. الصح: rheumatology (L6·s7).",
    "index": 10,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q278",
-  "resp": "BICUSPID",
+  "id": "q546",
+  "resp": "DYSFUNCTION",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -151,273 +63,388 @@
   }
  },
  {
-  "id": "q278",
-  "resp": "bicouspid",
-  "why": "o added",
+  "id": "q546",
+  "resp": "dysfunctin",
+  "why": "o dropped",
   "py": {
    "ok": false,
    "code": "E4",
-   "ar": "قريبة جدًا! الـ o بعد \"bic\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: bicuspid (L3·s26).",
+   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"dysfuncti\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: dysfunction (L4·s5).",
+   "index": 9,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q546",
+  "resp": "dysofunction",
+  "why": "o added",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o بعد \"dys\" زيادة — مش موجودة في كلمة السلايد. الصح: dysfunction (L4·s5).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q278",
-  "resp": "bicuspdi",
+  "id": "q546",
+  "resp": "dysfunctino",
   "why": "letters swapped",
   "py": {
    "ok": false,
-   "code": "E5",
-   "ar": "المعنى في السلايد: bicuspid. الكلمة زي السلايد: Bicuspid — bi = two, twice (L3·s26).",
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 10 (\"dysfuncti‹n›…\"). راجع الإملاء زي السلايد. الصح: dysfunction (L4·s5).",
+   "index": 9,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q304",
-  "resp": "pyorhea",
+  "id": "q683",
+  "resp": "LITHOTRIPSY",
+  "why": "correct, case",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q683",
+  "resp": "lithtripsy",
+  "why": "o dropped",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "lithtripsy — راجع القاعدة 1: A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q683",
+  "resp": "litohotripsy",
+  "why": "o added",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o بعد \"lit\" زيادة — مش موجودة في كلمة السلايد. الصح: lithotripsy (L2·s10).",
+   "index": 3,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q683",
+  "resp": "lithotripys",
+  "why": "letters swapped",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 10 (\"lithotrip‹y›…\"). راجع الإملاء زي السلايد. الصح: lithotripsy (L2·s10).",
+   "index": 9,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q694",
+  "resp": "LAPAROTOMY",
+  "why": "correct, case",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q694",
+  "resp": "lapartomy",
+  "why": "o dropped",
+  "py": {
+   "ok": false,
+   "code": "E4",
+   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"lapar\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: laparotomy (L5·s6).",
+   "index": 5,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q694",
+  "resp": "lapoarotomy",
+  "why": "o added",
+  "py": {
+   "ok": false,
+   "code": "E4",
+   "ar": "قريبة جدًا! الـ o بعد \"lap\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: laparotomy (L5·s6).",
+   "index": 3,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q694",
+  "resp": "laparotoym",
+  "why": "letters swapped",
+  "py": {
+   "ok": false,
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 9 (\"laparoto‹y›…\"). راجع الإملاء زي السلايد. الصح: laparotomy (L5·s6).",
+   "index": 8,
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q549",
+  "resp": "hemorhage",
   "why": "rrh slip",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 5 (\"pyor‹h›…\"). الـ rrh لازم r مرتين + h. الصح: pyorrhea (L3·s20).",
-   "index": 4,
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 6 (\"hemor‹h›…\"). الـ rrh لازم r مرتين + h. الصح: hemorrhage (L4·s14).",
+   "index": 5,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q384",
-  "resp": "hernia",
+  "id": "q255",
+  "resp": "over,excess,abnormally high,high,increased",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "hernia دا معنى -cele (L4·s13). الإجابة هنا: -dynia = pain (L4·s13).",
+   "ar": "over, excess, abnormally high, high, increased دا معنى hyper- (L4·s6). الإجابة هنا: hypo- = under - below, abnormally low, decreased (L4·s6).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q682",
-  "resp": "lapartomy",
+  "id": "q119",
+  "resp": "away from",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "lapartomy — راجع القاعدة 1: A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
+   "ar": "away from دا معنى ab (L3·s38). الإجابة هنا: per = through (L3·s39).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q180",
-  "resp": "true,good,easy,normal",
+  "id": "q413",
+  "resp": "over,excess,abnormally high,high,increased",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "true, good, easy, normal دا معنى eu (L3·s32). الإجابة هنا: re = again, back (L3·s35).",
+   "ar": "over, excess, abnormally high, high, increased دا معنى hyper- (L4·s6). الإجابة هنا: super- = above or excess (L4·s6).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q842",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "الإجابة: family physician. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q842",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "الإجابة: family physician. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q842",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "المعنى في السلايد: family physician. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q842",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "المعنى في السلايد: family physician. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q269",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13).",
+   "ar": "الإجابة: calcium. calci = calcium، أما natr/i = sodium (L3·s16). calci معناها calcium (L3·s17).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q269",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13).",
+   "ar": "الإجابة: calcium. calci = calcium، أما natr/i = sodium (L3·s16). calci معناها calcium (L3·s17).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q269",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13). نفس الجزء في: cephalodynia (L4·s13).",
+   "ar": "المعنى في السلايد: calcium. calci = calcium، أما natr/i = sodium (L3·s16). calci معناها calcium (L3·s17).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q269",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "\"pain\" كلمة من تعريف cephalodynia (Pain in the head (headache))، مش معنى -dynia. معنى -dynia على السلايد: pain (L4·s13).",
+   "ar": "المعنى في السلايد: calcium. calci = calcium، أما natr/i = sodium (L3·s16). calci معناها calcium (L3·s17).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q256",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "الإجابة: instrument for viewing or for examining. -scope اتعلمناها في Cystoscope (L5·s3) = instrument for viewing or for examining — ونفس الجزء في Endoscope.",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q256",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "الإجابة: instrument for viewing or for examining. -scope اتعلمناها في Cystoscope (L5·s3) = instrument for viewing or for examining — ونفس الجزء في Endoscope.",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q256",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "المعنى في السلايد: instrument for viewing or for examining. -scope اتعلمناها في Cystoscope (L5·s3) = instrument for viewing or for examining — ونفس الجزء في Endoscope. نفس الجزء في: cystoscope (L5·s3).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q256",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "المعنى في السلايد: instrument for viewing or for examining. -scope اتعلمناها في Cystoscope (L5·s3) = instrument for viewing or for examining — ونفس الجزء في Endoscope. نفس الجزء في: cystoscope (L5·s3).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q548",
-  "resp": "cytoclasia",
+  "id": "q552",
+  "resp": "karyoclasia",
   "why": "accept-not-slide",
   "py": {
    "ok": true,
    "code": "OK-NS",
-   "ar": "صح كتركيب، بس الكلمة اللي في السلايد cytoclasis — اكتبها هي في الامتحان.",
+   "ar": "صح كتركيب، بس الكلمة اللي في السلايد karyoclasis — اكتبها هي في الامتحان.",
    "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q651",
-  "resp": "pimple",
+  "id": "q694",
+  "resp": "abdomen",
   "why": "meaning of a part of the term",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "دا معنى الـ root pust، مش الجزء المطلوب. التقسيم: pust | ule (L5·s4). الإجابة: small (L5·s4).",
+   "ar": "دا معنى الـ root lapar، مش الجزء المطلوب. التقسيم: lapar | o | tomy (L5·s6). الإجابة: laparotomy (L5·s6).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q735",
-  "resp": "vision",
+  "id": "q544",
+  "resp": "thick",
   "why": "meaning of a part of the term",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "\"vision\" كلمة من تعريف optometry (Measurement of vision (opt/o) for glasses)، مش معنى -metry. معنى -metry على السلايد: measurement (L5·s3).",
+   "ar": "المعنى في السلايد: pachyderma. الكلمة زي السلايد: Pachyderma — pachy- = thick (L4·s5).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q695",
-  "resp": "stone",
+  "id": "q182",
+  "resp": "right",
   "why": "meaning of a part of the term",
   "py": {
-   "ok": false,
-   "code": "E2",
-   "ar": "دا معنى الـ root lith، مش الجزء المطلوب. التقسيم: lith | o | tripsy (L5·s6). الإجابة: lithotripsy (L5·s6).",
-   "credit": 0,
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q722",
+  "id": "q061",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
@@ -429,7 +456,7 @@
   }
  },
  {
-  "id": "q722",
+  "id": "q061",
   "resp": "No mistake",
   "why": "P11 correct",
   "py": {
@@ -441,20 +468,20 @@
   }
  },
  {
-  "id": "q576",
+  "id": "q586",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى pachy- (thick, L4·s5) لـ brady. الصح: brady = slow. الباقي صح. → Slow heart rate",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -oid (similar to, L5·s8) لـ ive. الصح: ive = pertaining to. الباقي صح. → After a surgical operation",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q576",
-  "resp": "brady = slow",
+  "id": "q586",
+  "resp": "ive = pertaining to",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -465,20 +492,20 @@
   }
  },
  {
-  "id": "q575",
+  "id": "q568",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى olig/o (few or deficiency of, L4·s6) لـ pan. الصح: pan = all. الباقي صح. → Total paralysis",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى hydr/o (water, fluid, L3·s15) لـ lip. الصح: lip = fat. الباقي صح. → Fatty tumor",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q575",
-  "resp": "pan = all",
+  "id": "q568",
+  "resp": "lip = fat",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -489,20 +516,20 @@
   }
  },
  {
-  "id": "q585",
+  "id": "q721",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -megaly (enlargement, L4·s13) لـ pathy. الصح: pathy = disease. الباقي صح. → Any disease of the nervous system",
-   "credit": 0,
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q585",
-  "resp": "pathy = disease",
+  "id": "q721",
+  "resp": "No mistake",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -513,8 +540,8 @@
   }
  },
  {
-  "id": "q392",
-  "resp": "field of medicine",
+  "id": "q016",
+  "resp": "Combining vowel",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -525,19 +552,43 @@
   }
  },
  {
-  "id": "q392",
-  "resp": "breaking",
+  "id": "q016",
+  "resp": "Prefix",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت breaking، بس المطلوب field of medicine. -iatry معناها field of medicine — مثال السلايد: Psychiatry = Study of treatment of mental illness (L4·s10).",
+   "ar": "اخترت Prefix، بس المطلوب Combining vowel. ده تعريف الـ Combining vowel (L1). (L1·s12)",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q625",
+  "id": "q756",
+  "resp": "Emergency physician",
+  "why": "mcq right",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q756",
+  "resp": "Psychiatrist",
+  "why": "mcq wrong",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "اخترت Psychiatrist، بس المطلوب Emergency physician. تخصص Emergency medicine — الأخصائي اسمه Emergency physician (L6·s2).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q429",
   "resp": "A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
   "why": "mcq right",
   "py": {
@@ -549,43 +600,19 @@
   }
  },
  {
-  "id": "q625",
-  "resp": "When a prefix ends in a vowel and the root begins with a vowel, the final vowel is dropped from the prefix.",
+  "id": "q429",
+  "resp": "A combining vowel is not used before a suffix that begins with a vowel.",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت When a prefix ends in a vowel and the root begins with a vowel, the final vowel is dropped from the prefix.، بس المطلوب A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.. Sonogram: القاعدة 1 — A combining vowel is used to join root to root as well as to any suffix beginning with a consonant. (L2·s10)",
+   "ar": "اخترت A combining vowel is not used before a suffix that begins with a vowel.، بس المطلوب A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.. Cystocele: القاعدة 1 — A combining vowel is used to join root to root as well as to any suffix beginning with a consonant. (L2·s10)",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q013",
-  "resp": "False — the prefix is “a word part attached to the beginning of a word root to modify its meaning”",
-  "why": "mcq right",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q013",
-  "resp": "True",
-  "why": "mcq wrong",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "اخترت True، بس المطلوب False — the prefix is “a word part attached to the beginning of a word root to modify its meaning”. الـ prefix في الأول (beginning)، والـ suffix في الآخر (end). (L1·s11)",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q033",
+  "id": "q788",
   "resp": true,
   "why": "tf true",
   "py": {
@@ -597,31 +624,31 @@
   }
  },
  {
-  "id": "q033",
+  "id": "q788",
   "resp": false,
   "why": "tf false",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "صح (L2 p17). (L2·s17) صح (L2 p17). (L2·s17)",
+   "ar": "صح. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2). صح. تخصص Family practice — الأخصائي اسمه Family physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q158",
+  "id": "q784",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "endo = in, within; \"out, outside\" is ecto. غلط: endo = in, within، و \"out, outside\" دي ecto (L3·s40). endo معناها in, within — مثال السلايد: Endoscope = Device for viewing the inside of a cavity or organ (L3·s41).",
+   "ar": "The specialist for Ophthalmology is the Ophthalmologist. غلط. Obstetrician هو أخصائي Obstetrics. تخصص Ophthalmology — الأخصائي اسمه Ophthalmologist (L6·s7).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q158",
+  "id": "q784",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -633,21 +660,9 @@
   }
  },
  {
-  "id": "q376",
+  "id": "q776",
   "resp": true,
   "why": "tf true",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "Suffixes are the ENDING part of medical terms. غلط — الـ suffix هو الـ ending part. (L4·s9)",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q376",
-  "resp": false,
-  "why": "tf false",
   "py": {
    "ok": true,
    "code": null,
@@ -657,10 +672,22 @@
   }
  },
  {
-  "id": "q367",
+  "id": "q776",
+  "resp": false,
+  "why": "tf false",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "صح. تخصص Colon and rectal surgery (Colorectal surgery) — الأخصائي اسمه Colon and rectal surgeon (L6·s5). صح. تخصص Colon and rectal surgery (Colorectal surgery) — الأخصائي اسمه Colon and rectal surgeon (L6·s5).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q880",
   "resp": [
-   "fever, fire",
-   "pus"
+   "Vascular Surgery",
+   "Vascular surgeon"
   ],
   "why": "typed2 right",
   "py": {
@@ -673,16 +700,16 @@
   }
  },
  {
-  "id": "q367",
+  "id": "q880",
   "resp": [
-   "fever, fire",
+   "Vascular Surgery",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20). نفس الجزء في: pyorrhea (L3·s20)، pyretic (L3·s20).",
+   "ar": "المعنى في السلايد: Vascular surgeon. تخصص Vascular Surgery — الأخصائي اسمه Vascular surgeon (L6·s4).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -690,13 +717,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20). نفس الجزء في: pyorrhea (L3·s20)، pyretic (L3·s20)."
+     "ar": "المعنى في السلايد: Vascular surgeon. تخصص Vascular Surgery — الأخصائي اسمه Vascular surgeon (L6·s4)."
     }
    ]
   }
  },
  {
-  "id": "q367",
+  "id": "q880",
   "resp": [
    "",
    ""
@@ -705,7 +732,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: fever, fire. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20).",
+   "ar": "الإجابة: Vascular Surgery. تخصص Vascular Surgery — الأخصائي اسمه Vascular surgeon (L6·s4).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -713,22 +740,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: fever, fire. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20)."
+     "ar": "الإجابة: Vascular Surgery. تخصص Vascular Surgery — الأخصائي اسمه Vascular surgeon (L6·s4)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20)."
+     "ar": "الإجابة: Vascular surgeon. تخصص Vascular Surgery — الأخصائي اسمه Vascular surgeon (L6·s4)."
     }
    ]
   }
  },
  {
-  "id": "q363",
+  "id": "q728",
   "resp": [
-   "right",
-   "left"
+   "examination",
+   "instrument for viewing or for examining"
   ],
   "why": "typed2 right",
   "py": {
@@ -741,16 +768,16 @@
   }
  },
  {
-  "id": "q363",
+  "id": "q728",
   "resp": [
-   "right",
+   "examination",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40). نفس الجزء في: dextrocardia (L3·s40)، sinistrad (L3·s40).",
+   "ar": "المعنى في السلايد: instrument for viewing or for examining. -scopy = examination (L5·s3)؛ -scope = instrument for viewing or for examining (L5·s3). نفس الجزء في: cystoscope (L5·s3)، laparoscopy (L5·s3).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -758,13 +785,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40). نفس الجزء في: dextrocardia (L3·s40)، sinistrad (L3·s40)."
+     "ar": "المعنى في السلايد: instrument for viewing or for examining. -scopy = examination (L5·s3)؛ -scope = instrument for viewing or for examining (L5·s3). نفس الجزء في: cystoscope (L5·s3)، laparoscopy (L5·s3)."
     }
    ]
   }
  },
  {
-  "id": "q363",
+  "id": "q728",
   "resp": [
    "",
    ""
@@ -773,7 +800,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: right. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40).",
+   "ar": "الإجابة: examination. -scopy = examination (L5·s3)؛ -scope = instrument for viewing or for examining (L5·s3).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -781,22 +808,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: right. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40)."
+     "ar": "الإجابة: examination. -scopy = examination (L5·s3)؛ -scope = instrument for viewing or for examining (L5·s3)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40)."
+     "ar": "الإجابة: instrument for viewing or for examining. -scopy = examination (L5·s3)؛ -scope = instrument for viewing or for examining (L5·s3)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q578",
   "resp": [
-   "-gram",
-   "a record of data"
+   "over, excess, abnormally high, high, increased",
+   "few or deficiency of"
   ],
   "why": "typed2 right",
   "py": {
@@ -809,16 +836,16 @@
   }
  },
  {
-  "id": "q732",
+  "id": "q578",
   "resp": [
-   "-gram",
+   "over, excess, abnormally high, high, increased",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3).",
+   "ar": "المعنى في السلايد: few or deficiency of. hyper- = over, excess, abnormally high, high, increased (L4·s6)؛ olig/o = few or deficiency of (L4·s6). نفس الجزء في: hypertension (L4·s6)، oligospermia (L4·s6).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -826,13 +853,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3)."
+     "ar": "المعنى في السلايد: few or deficiency of. hyper- = over, excess, abnormally high, high, increased (L4·s6)؛ olig/o = few or deficiency of (L4·s6). نفس الجزء في: hypertension (L4·s6)، oligospermia (L4·s6)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q578",
   "resp": [
    "",
    ""
@@ -841,7 +868,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small.",
+   "ar": "الإجابة: over, excess, abnormally high, high, increased. hyper- = over, excess, abnormally high, high, increased (L4·s6)؛ olig/o = few or deficiency of (L4·s6).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -849,13 +876,13 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: over, excess, abnormally high, high, increased. hyper- = over, excess, abnormally high, high, increased (L4·s6)؛ olig/o = few or deficiency of (L4·s6)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: few or deficiency of. hyper- = over, excess, abnormally high, high, increased (L4·s6)؛ olig/o = few or deficiency of (L4·s6)."
     }
    ]
   }
@@ -965,12 +992,12 @@
   }
  },
  {
-  "id": "q372",
+  "id": "q564",
   "resp": [
-   "hypo=under - below, abnormally low, decreased",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "",
+   "retino=retina",
+   "schisis=splitting",
+   "Splitting of the retina of the eye"
   ],
   "why": "analyze right",
   "py": {
@@ -984,57 +1011,57 @@
   }
  },
  {
-  "id": "q372",
+  "id": "q564",
   "resp": [
-   "hypo=pain",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "",
+   "retino=pain",
+   "schisis=splitting",
+   "Splitting of the retina of the eye"
   ],
   "why": "analyze wrong meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "Prefix: المعنى في السلايد: under - below, abnormally low, decreased. التحليل زي السلايد: Hyponatremia = hypo (under - below, abnormally low, decreased) + natr (sodium) + emia (blood condition) → Decrease of sodium in the blood (L3·s16) نفس الجزء في: hypoventilation (L4·s6).",
+   "ar": "Root: المعنى في السلايد: retina. التحليل زي السلايد: Retinoschisis = retino (retina) + schisis (splitting) → Splitting of the retina of the eye (L4·s14)",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
     {
-     "field": "Prefix",
+     "field": "Root",
      "code": "E5",
-     "ar": "Prefix: المعنى في السلايد: under - below, abnormally low, decreased. التحليل زي السلايد: Hyponatremia = hypo (under - below, abnormally low, decreased) + natr (sodium) + emia (blood condition) → Decrease of sodium in the blood (L3·s16) نفس الجزء في: hypoventilation (L4·s6)."
+     "ar": "Root: المعنى في السلايد: retina. التحليل زي السلايد: Retinoschisis = retino (retina) + schisis (splitting) → Splitting of the retina of the eye (L4·s14)"
     }
    ]
   }
  },
  {
-  "id": "q372",
+  "id": "q564",
   "resp": [
-   "xyz=under - below, abnormally low, decreased",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "",
+   "xyz=retina",
+   "schisis=splitting",
+   "Splitting of the retina of the eye"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased",
+   "ar": "Root: التقسيم زي السلايد — retino = retina",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
     {
-     "field": "Prefix",
+     "field": "Root",
      "code": "E2",
-     "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased"
+     "ar": "Root: التقسيم زي السلايد — retino = retina"
     }
    ]
   }
  },
  {
-  "id": "q372",
+  "id": "q564",
   "resp": [
    "",
    "",
@@ -1045,41 +1072,36 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased",
-   "credit": 0,
+   "ar": "Root: التقسيم زي السلايد — retino = retina",
+   "credit": 1,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
-    {
-     "field": "Prefix",
-     "code": "E6",
-     "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased"
-    },
     {
      "field": "Root",
      "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — natr = sodium"
+     "ar": "Root: التقسيم زي السلايد — retino = retina"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — emia = blood condition"
+     "ar": "Suffix: التقسيم زي السلايد — schisis = splitting"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Decrease of sodium in the blood"
+     "ar": "Medical meaning زي السلايد: Splitting of the retina of the eye"
     }
    ]
   }
  },
  {
-  "id": "q374",
+  "id": "q019",
   "resp": [
-   "dextro=right",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
+   "",
+   "carcin=cancer",
+   "gen=producing",
+   "Substance that promotes the formation of cancer"
   ],
   "why": "analyze right",
   "py": {
@@ -1093,57 +1115,57 @@
   }
  },
  {
-  "id": "q374",
+  "id": "q019",
   "resp": [
-   "dextro=pain",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
+   "",
+   "carcin=pain",
+   "gen=producing",
+   "Substance that promotes the formation of cancer"
   ],
   "why": "analyze wrong meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "Prefix: المعنى في السلايد: right. التحليل زي السلايد: Dextrocardia = dextro (right) + card (heart) + ia (condition of) → Location of the heart in the right side of the chest (L3·s40) نفس الجزء في: insomnia (L4·s11).",
+   "ar": "Root: المعنى في السلايد: cancer. التحليل زي السلايد: Carcinogen = carcin (cancer) + gen (producing) → Substance that promotes the formation of cancer (L1·s13)",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
     {
-     "field": "Prefix",
+     "field": "Root",
      "code": "E5",
-     "ar": "Prefix: المعنى في السلايد: right. التحليل زي السلايد: Dextrocardia = dextro (right) + card (heart) + ia (condition of) → Location of the heart in the right side of the chest (L3·s40) نفس الجزء في: insomnia (L4·s11)."
+     "ar": "Root: المعنى في السلايد: cancer. التحليل زي السلايد: Carcinogen = carcin (cancer) + gen (producing) → Substance that promotes the formation of cancer (L1·s13)"
     }
    ]
   }
  },
  {
-  "id": "q374",
+  "id": "q019",
   "resp": [
-   "xyz=right",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
+   "",
+   "xyz=cancer",
+   "gen=producing",
+   "Substance that promotes the formation of cancer"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Prefix: التقسيم زي السلايد — dextro = right",
+   "ar": "Root: التقسيم زي السلايد — carcin = cancer",
    "credit": 3,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
     {
-     "field": "Prefix",
+     "field": "Root",
      "code": "E2",
-     "ar": "Prefix: التقسيم زي السلايد — dextro = right"
+     "ar": "Root: التقسيم زي السلايد — carcin = cancer"
     }
    ]
   }
  },
  {
-  "id": "q374",
+  "id": "q019",
   "resp": [
    "",
    "",
@@ -1154,30 +1176,25 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Prefix: التقسيم زي السلايد — dextro = right",
-   "credit": 0,
+   "ar": "Root: التقسيم زي السلايد — carcin = cancer",
+   "credit": 1,
    "max": 4,
-   "firstWrong": "Prefix",
+   "firstWrong": "Root",
    "notes": [
-    {
-     "field": "Prefix",
-     "code": "E6",
-     "ar": "Prefix: التقسيم زي السلايد — dextro = right"
-    },
     {
      "field": "Root",
      "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — card = heart"
+     "ar": "Root: التقسيم زي السلايد — carcin = cancer"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — ia = condition of"
+     "ar": "Suffix: التقسيم زي السلايد — gen = producing"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Location of the heart in the right side of the chest"
+     "ar": "Medical meaning زي السلايد: Substance that promotes the formation of cancer"
     }
    ]
   }

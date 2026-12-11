@@ -26,6 +26,7 @@ SCHEMA = {
     "analysis": ["term", "lec", "slide", "parts", "literal", "medical"],
     "lookalikes": ["title", "rows", "tip", "tipIsExtra"],
     "spellingTraps": ["word", "trap", "say", "lec", "slide"],
+    "specialties": ["id", "lec", "slide", "specialty", "names", "scope", "specialist", "people", "quote"],
     "questions": ["id", "lec", "slide", "type", "q", "options", "answer", "explain_ar", "difficulty", "score", "skill", "evidence", "tests"],
 }
 for k, keys in SCHEMA.items():
@@ -58,8 +59,14 @@ for s in C["sections"]:
         if s["id"] != "anti":
             for fld in ("meaning",):
                 if not B.grounded(r[fld]): E(f"row {s['id']}/{r['part']} {fld} not slide text: '{r[fld]}'")
+for sp in C["specialties"]:
+    B.CORPUS = B.corpus_for(sp["lec"])
+    for cell in [sp["specialty"], sp["scope"], sp["specialist"]] + sp["names"] + sp["people"]:
+        if not B.grounded(cell): E(f"specialty {sp['id']}: not slide text: '{cell}'")
+for t, n in collections.Counter(sp["id"] for sp in C["specialties"]).items():
+    if n > 1: E(f"duplicate specialty id {t}")
 for a in C["analysis"]:
-    joined = re.sub(r"\(.*?\)", "", "".join(p["text"] for p in a["parts"]))
+    joined =re.sub(r"\(.*?\)", "", "".join(p["text"] for p in a["parts"]))
     if joined.lower() != a["term"].lower(): E(f"analysis {a['term']}: parts spell '{joined}'")
     for p in a["parts"]:
         if p["type"] not in ("prefix", "root", "vowel", "suffix"): E(f"analysis {a['term']} bad type")
@@ -72,7 +79,7 @@ SKILLS = {"recall", "reverse", "spell", "analyze", "discriminate", "apply-rule",
 FILES = {s["file"]: s for s in D.META["sources"]}
 TYPO_SLIDE = {re.sub(r"\s*\(.*\)$", "", t[1]).lower() for t in D.SLIDE_TYPOS if t[3] == "accept"}   # slide spellings of medical words
 # (lec, page) never used as evidence (CLAUDE.md exclusions); kept as data because the excluded pages are listed per lecture by hand
-EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 1)}
+EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 1), (6, 1), (6, 9), (6, 10)}
 # meanings that only come from a definition (def) or nowhere (extra): never a target or a distractor (R3)
 SLIDE_M = {p["meaning"].lower() for a in C["analysis"] for p in a["parts"] if p["meaning"] and p["from"] in ("slide", "table")}
 SLIDE_M |= {r["meaning"].lower() for s in C["sections"] for r in s["rows"]}
@@ -271,6 +278,9 @@ for s in C["sections"]:
     if s["id"] == "anti": continue
     for r in s["rows"]:
         if tcore(r["part"]) not in TESTS: E(f"row not covered by any question: {s['id']}/{r['part']}")
+TAGS = {t for q in Q for t in q["tests"]}
+for sp in C["specialties"]:
+    if "sp:" + sp["names"][0].lower() not in TAGS: E(f"specialty not covered by any question: {sp['id']}")
 for a in C["analysis"]:
     if not any(a["term"].lower() in (q["q"] + json.dumps(q["answer"]) + q.get("term", "")).lower() for q in Q):
         (warns if a["term"].lower() in B.TYPO_WORDS or a["term"] == "Diarrhea" else errors).append(f"analysis term not asked anywhere: {a['term']}")
@@ -310,6 +320,7 @@ if typed_share < 0.35: E(f"typed share {typed_share:.0%} < 35%")
 # slide-table rows (0.5×–2× the median questions-per-row); 3) every content lecture has ≥ 8 questions at each level.
 intro = sum(q["lec"] in (1, 2) for q in Q) / len(Q)
 rows_of = collections.Counter(s["lec"] for s in C["sections"] if s["id"] != "anti" for r in s["rows"])
+rows_of.update(sp["lec"] for sp in C["specialties"])   # a specialty-table row counts as one row
 qn = collections.Counter(q["lec"] for q in Q)
 ratio = {l: qn[l] / rows_of[l] for l in LECS if l >= 3 and rows_of[l]}
 med = statistics.median(ratio.values()) if ratio else 0

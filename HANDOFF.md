@@ -54,8 +54,22 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - `layout … › horizontal overflow on practice` (e.g. 444 px at 400 px, 594 px at 390 px).
 - It happens sometimes, and only when the web fonts fail to load (offline). It was seen on main's own build too (`HEAD` index.html: 463 px at 400 px), so it is not caused by this branch. Likely cause: the wider fallback font on the practice screen.
 
+## Phase 2 · L06 "Physicians' Specialty" (done, committed: "add L06 Physicians' Specialty")
+- New type `SPECIALTIES` (`slide_data.py` `SP()` → `content.json` `specialties[]`, id `l6sp:<Specialty>`, `quote` = slide row). L4's `spec` section type can't hold these rows: every section row is a word part.
+- 27 rows (pages 2–8), transcription in `content/transcripts/L06.md`. Two-name cells accept either name.
+- 6 questions per row, 162 in total (q740–q901):
+  - easy: MCQ specialty → specialist
+  - medium: MCQ scope → specialty; T/F; typed specialist
+  - hard: typed scope → specialty (P7)
+  - max: two blanks, scope → specialty + specialist (P9; P7 is never max)
+- Scope stems mask the specialty's own name (3 rows: Internal medicine, General surgery, Cardiac surgery).
+- `SP_BROAD` (Family practice, Internal medicine, General surgery) are never distractors in a scope → specialty MCQ. `SP_WIDER`: Neurology never gets Neurological surgery as a distractor.
+- Site: Study table (`specialtyBlock`), "Specialties" flashcards (both directions), bank mistakes link to the specialty card. PDF: table under Lecture 6 in part 2. New Playwright test "specialties: …".
+- L06 ids are NOT in `frozen_ids.json` yet. After approval, run `python -I StudyPack/tools/freeze_ids.py`.
+- Checks: check_content PASS; L1–L5 questions = baseline; parity 77/77 plus a full L6 sweep (945/945); PDF 34 pages; Playwright online 25/25.
+
 ## Next step
-- Wait for "go" for L06.
+- Wait for "go" for L07.
 - Before L06's final checks, re-run `npx playwright test` once on a working network. If it is not 24/24 apart from the overflow above, STOP.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 

@@ -405,3 +405,41 @@ test("saved progress (current format) loads unchanged: card ids, L1–L5 mastery
   await expect(page.locator("#flip")).toBeVisible();
   expect(errs, errs.join("\n")).toEqual([]);
 });
+
+/* ---------- L06+ specialty tables (Specialty | Scope of practice | Specialist) ---------- */
+test("specialties: every row in Study, flashcards both ways, Arabic feedback RTL at 375px", async ({ page }) => {
+  const SP = CONTENT.specialties || [];
+  expect(SP.length, "content.json must hold the L06 specialty rows").toBeGreaterThan(0);
+  await page.setViewportSize({ width: 375, height: 812 });
+  const errs = watchErrors(page);
+  await page.goto(URL + "#study");
+  for (const l of [...new Set(SP.map(s => s.lec))]) {
+    await page.click(`button[data-lec="${l}"]`);
+    await page.click('details[data-sec="specialties"] summary');
+    await expect(page.locator("tr[data-sp]")).toHaveCount(SP.filter(s => s.lec === l).length);
+    await noOverflow(page, `L${l} specialty table`);
+  }
+  await page.screenshot({ path: path.join(SHOTS, "specialties-375.png"), fullPage: false });
+  // flashcards: specialty -> scope + specialist, and scope -> specialty
+  const sp = SP[0];
+  for (const dir of ["p2m", "m2p"]) {
+    await page.goto(URL + "#cards");
+    await page.evaluate(([id, dir]) => { const { FC } = window.MT; FC.cfg = { ...FC.cfg, dir, shuffle: false }; FC.begin([id], "sp"); }, [sp.id, dir]);
+    await expect(page.locator("#flip .front")).toContainText(dir === "p2m" ? sp.specialty : sp.scope);
+    await page.click("#flip");
+    await expect(page.locator("#flip .back")).toContainText(sp.specialist);
+    await noOverflow(page, `specialty card ${dir}`);
+  }
+  // a wrong specialist typed in: Arabic feedback is RTL and the English names sit in LTR isolates
+  await page.goto(URL + "#practice");
+  const q = await page.evaluate(() => { const { BANK, PR } = window.MT; const q = BANK.Q.find(x => x.kind === "typed" && x.tests.some(t => t.startsWith("sp:")) && x.pattern === "P6");
+    PR.begin([{ ...q, bank: true }], "sp"); return q; });
+  await page.fill("#tin", Object.keys(q.errorMap)[0]);
+  await page.locator("#tform button").click();
+  const ar = page.locator(".fb .ar[dir=rtl]").first();
+  await expect(ar).toBeVisible();
+  expect(await ar.locator("bdi[dir=ltr]").count()).toBeGreaterThan(1);
+  await noOverflow(page, "specialty feedback");
+  await page.screenshot({ path: path.join(SHOTS, "specialty-feedback-375.png"), fullPage: false });
+  expect(errs, errs.join("\n")).toEqual([]);
+});

@@ -119,13 +119,21 @@ ${s.rows.map(r => `<tr><td>${partHTML(r.part, s.kind)}${r.alts.length ? `<div cl
 </tbody></table>`;
 }
 const lecConcepts = l => byLec(C.concepts, l).filter(c => !["numchart", "anti"].includes(c.id));
-const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length);   // lectures that have word-part tables
+// lectures that have word-part tables or specialty tables (L06+)
+const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length || byLec(C.specialties, l).length);
+function specialtyTable(list) {
+  if (!list.length) return "";
+  return `<h4 class="tt">Physicians' specialty ${ref(list[0].lec, `${list[0].slide}–${list[list.length - 1].slide}`)}</h4>
+<table class="t"><thead><tr><th>Specialty</th><th>Scope of practice</th><th>Specialist</th></tr></thead><tbody>
+${list.map(s => `<tr><td><b>${esc(s.specialty)}</b> ${ref(s.lec, s.slide)}</td><td>${esc(s.scope)}</td><td><b>${esc(s.specialist)}</b></td></tr>`).join("")}</tbody></table>`;
+}
 const tables = `
 <section class="part-open"><div class="pn">2</div><h2>Word-part tables <span>${TABLE_LECS.map(l => "L" + l).join(" · ")}</span></h2></section>
 ${TABLE_LECS.map(l => `
 <h3 class="lec">Lecture ${l} — ${esc(lecTitle(l).title)}</h3>
 ${lecConcepts(l).length ? `<div class="concepts">${lecConcepts(l).map(concept).join("")}</div>` : ""}
-${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}`).join("")}`;
+${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}
+${specialtyTable(byLec(C.specialties, l))}`).join("")}`;
 
 /* ---------- part 3: analysis ---------- */
 const FROM = { slide: "", table: "", def: "", extra: "*" };

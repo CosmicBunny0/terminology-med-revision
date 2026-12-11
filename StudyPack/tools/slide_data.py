@@ -17,6 +17,7 @@ META = {
         {"lec": 4, "file": "4-Medical Terminology - Clinical - Fall 26-27.pdf", "by": "Made by Assoc. Prof. Amira Ahmed · edited by Dr. Hagar Belal Ahmad", "pages": 16},
         {"lec": 5, "file": "Lecture 5-Medical Terminology - Clinical - Fall 26-27.pdf", "by": "Made by Assoc. Prof. Dr. Amira A. Alqazar · edited by Dr. Hagar Belal Ahmad", "pages": 9},
         {"lec": 0, "file": "Medical terminology Training Sheet.pdf", "by": "Dr. Hagar Belal Ahmad Abo-Zalam", "pages": 1},
+        {"lec": 6, "file": "06 - Lecture 06 - Suffixes and Medical Specialties.pdf", "by": "Dr. Hagar Belal Ahmad", "pages": 10},
     ],
     "exam": {
         "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
@@ -33,6 +34,7 @@ META = {
         {"lec": 3, "title": "Roots (physical, time, chemistry, diseases) + prefixes (numbers, size, color, direction, position)"},
         {"lec": 4, "title": "Prefixes (time/position, disease, degree, negative) + suffixes (specialties, condition, disease)"},
         {"lec": 5, "title": "Suffixes (recording/instruments, small, surgery, adjective)"},
+        {"lec": 6, "title": "Fields of medical practice: physicians' specialty"},
     ],
 }
 
@@ -343,6 +345,47 @@ SECTIONS = [
         ["-form", "similar to", "epileptiform", "Like or resembling epilepsy"],
         ["-oid", "similar to", "mucoid", "Like or resembling mucus"]]),
 ]
+
+# ---------- SPECIALTY TABLES (Specialty | Scope of Practice | Specialist; no word parts or splits on these slides) ----------
+# SP(lec, page, specialty as printed, [accepted specialty names], scope as printed, specialist as printed, [accepted specialist names])
+def SP(lec, page, specialty, names, scope, specialist, people):
+    return {"lec": lec, "page": page, "specialty": specialty, "names": names, "scope": scope, "specialist": specialist, "people": people}
+
+
+SPECIALTIES = [
+    # L06 "Physicians' Specialty 1–7" (pages 2–8); see content/transcripts/L06.md
+    SP(6, 2, "Family practice", ["Family practice"], "Comprehensive general medical care of individuals of all ages and their families, with emphasis on disease prevention and health promotion", "Family physician", ["Family physician"]),
+    SP(6, 2, "Emergency medicine", ["Emergency medicine"], "Prehospital emergency medical care of acutely ill or injured patients; most commonly rendered in an emergency department of a hospital or a free-standing urgent care facility", "Emergency physician", ["Emergency physician"]),
+    SP(6, 3, "Internal medicine", ["Internal medicine"], "Internal medicine, also known as general internal medicine, is a medical specialty for medical doctors focused on the prevention, diagnosis, and treatment of internal diseases.", "Internist", ["Internist"]),
+    SP(6, 3, "General surgery", ["General surgery"], "General Surgery is a discipline of surgery having a central core of knowledge embracing anatomy, physiology, metabolism, immunology, nutrition, pathology, wound healing, shock and resuscitation, intensive care, and neoplasia, which are common to all surgical specialties", "General surgeon", ["General surgeon"]),
+    SP(6, 3, "Anesthesiology", ["Anesthesiology"], "Anesthetic care before, during, and after surgery and long-term pain management and critical care.", "Anesthesiologist", ["Anesthesiologist"]),
+    SP(6, 4, "Cardiology", ["Cardiology"], "Diagnosis and management of conditions related to the heart and blood vessels", "Cardiologist", ["Cardiologist"]),
+    SP(6, 4, "Cardiac surgery", ["Cardiac surgery"], "Cardiac surgery is the specialty of medicine concerning the surgical treatment of pathologies related to the heart and thoracic aorta", "Cardiac surgeon", ["Cardiac surgeon"]),
+    SP(6, 4, "Angiology (also called vascular medicine)", ["Angiology", "vascular medicine"], "the medical specialty dedicated to the study, diagnosis, prevention, and treatment of diseases affecting the circulatory (veins, arteries, and capillaries) and lymphatic systems.", "Angiologist", ["Angiologist"]),
+    SP(6, 4, "Vascular Surgery", ["Vascular Surgery"], "a surgical subspecialty focused on the diagnosis and comprehensive management of diseases affecting the arterial, venous, and lymphatic systems.", "Vascular surgeon", ["Vascular surgeon"]),
+    SP(6, 5, "Gastroenterology", ["Gastroenterology"], "Diagnosis and management of conditions related to the digestive system.", "Gastroenterologist", ["Gastroenterologist"]),
+    SP(6, 5, "Colon and rectal surgery (Colorectal surgery)", ["Colon and rectal surgery", "Colorectal surgery"], "Diagnosis, medical care, and surgical treatment of conditions related to the small intestine, colon, and rectum.", "Colon and rectal surgeon", ["Colon and rectal surgeon"]),
+    SP(6, 5, "Endocrinology", ["Endocrinology"], "Diagnosis and management of diseases of the endocrine glands, e.g., diabetes, obesity, thyroid dysfunction.", "Endocrinologist", ["Endocrinologist"]),
+    SP(6, 5, "Hematology", ["Hematology"], "Diagnosis and treatment of blood disorders.", "Hematologist", ["Hematologist"]),
+    SP(6, 5, "Oncology", ["Oncology"], "Treatment of tumors and cancer.", "Oncologist", ["Oncologist"]),
+    SP(6, 6, "Neurology", ["Neurology"], "Nonsurgical treatment of diseases of the nervous system.", "Neurologist", ["Neurologist"]),
+    SP(6, 6, "Neurological surgery", ["Neurological surgery"], "Surgical and nonsurgical treatment of diseases of the nervous system and supportive structures, including blood vessels.", "Neurosurgeon", ["Neurosurgeon"]),
+    SP(6, 6, "Psychiatry", ["Psychiatry"], "Diagnosis, treatment, and prevention of mental, emotional, and behavioral disorders.", "Psychiatrist", ["Psychiatrist"]),
+    SP(6, 6, "Allergy and Immunology", ["Allergy and Immunology"], "Diagnosis, treatment, and prevention of: allergic diseases, including asthma; immunologic diseases as autoimmune disorders.", "Allergist/ Immunologist", ["Allergist/ Immunologist", "Allergist", "Immunologist"]),
+    SP(6, 7, "Rheumatology", ["Rheumatology"], "Treatment of arthritis and related disorders", "Rheumatologist", ["Rheumatologist"]),
+    SP(6, 7, "Orthopedics / Orthopedic surgery", ["Orthopedics", "Orthopedic surgery"], "Medical, surgical, and treatment of disorders of the musculoskeletal system, including the bones, joints, muscles, ligaments, tendons, and nerves", "Orthopedist / Orthopedic surgeon", ["Orthopedist", "Orthopedic surgeon"]),
+    SP(6, 7, "Pediatrics", ["Pediatrics"], "Comprehensive medical care of infants, children, and adolescents, with emphasis on disease prevention and healthful physical and mental development", "Pediatrician", ["Pediatrician"]),
+    SP(6, 7, "Ophthalmology", ["Ophthalmology"], "Medical and surgical treatment of the eye, including vision care and services", "Ophthalmologist", ["Ophthalmologist"]),
+    SP(6, 8, "Obstetrics", ["Obstetrics"], "Care and treatment of mother and fetus throughout pregnancy, childbirth, and immediate postpartum period", "Obstetrician", ["Obstetrician"]),
+    SP(6, 8, "Gynecology", ["Gynecology"], "Medical and surgical treatment of disorders of the female reproductive and urinary system", "Gynecologist", ["Gynecologist"]),
+    SP(6, 8, "Urology", ["Urology"], "Surgical and nonsurgical treatment of the male urinary and reproductive system and the female urinary system", "Urologist", ["Urologist"]),
+    SP(6, 8, "Dermatology", ["Dermatology"], "Medical and surgical treatment of disorders of the skin and its appendages, e.g., hair, nails, including cosmetic care", "Dermatologist", ["Dermatologist"]),
+    SP(6, 8, "Plastic surgery", ["Plastic surgery"], "Surgery for restoration, repair, or reconstruction of body structures, e.g., body contouring, skin grafting", "Plastic surgeon", ["Plastic surgeon"]),
+]
+# scope→specialty MCQ: these broad specialties are never distractors (their slide scope could be argued to cover another row),
+# and a narrower specialty never gets its wider sibling as a distractor (Neurology ⊂ Neurological surgery)
+SP_BROAD = {"Family practice", "Internal medicine", "General surgery"}
+SP_WIDER = {"Neurology": "Neurological surgery"}
 
 # ---------- WORD-STRUCTURE ANALYSIS ----------
 # part = [type, text, meaning, src]; type p/r/v/s; src: "slide" = split+meaning shown on the slide,

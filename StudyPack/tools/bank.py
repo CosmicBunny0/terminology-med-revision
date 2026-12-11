@@ -631,6 +631,62 @@ def build(B):
         P3(r, i)
         if len(r["ex"]) > 1 and len(r["defs"]) > 1:
             P3(r, i + 1, 1)
+    # specialty tables (L06+; no word parts on these slides): scope → specialty (typed P7), specialty → specialist (typed),
+    # scope → specialty (MCQ), "the specialist for X is Y" (T/F). Every name and scope is slide text.
+    SPS = list(getattr(B, "specialties", []))
+
+    def masked(sp):
+        """the slide scope with the specialty's own name blanked, so the stem never shows the answer (G2)."""
+        s = sp["scope"]
+        for n in sp["names"]:
+            s = re.sub(re.escape(n), "……", s, flags=re.I)
+        return s.rstrip(".")
+
+    def sp_ev(o):
+        return B.ev(o["lec"], int(o["slide"]), o["quote"])
+
+    for i, sp in enumerate(SPS):
+        evd = [sp_ev(sp)]
+        tag = ["sp:" + sp["names"][0].lower()]
+        rf = ref(sp["lec"], sp["slide"])
+        # Arabic first, scope left out: the scope is already in the stem, and its ";" would break the bidi runs
+        ar = f"تخصص {sp['specialty']} — الأخصائي اسمه {sp['specialist']} ({rf})."
+        names = list(dict.fromkeys(n.lower() for n in sp["names"] + [sp["specialty"]]))
+        people = list(dict.fromkeys(p.lower() for p in [sp["specialist"]] + sp["people"]))
+        others = [o for o in SPS if o is not sp]
+        # another row's name typed in: say whose it is (keys never equal this row's answers: names are unique per row)
+        em_sp = {n.lower(): f"{n} تخصص تاني (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialty']} ({rf})." for o in others for n in o["names"]}
+        em_pp = {p.lower(): f"{p} هو أخصائي {o['specialty']} (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialist']} ({rf})." for o in others for p in o["people"]}
+        t, tid = tpl("SP7", ["Scope of practice: \"{d}\". Write the specialty: ……", "Write the name of the specialty that suits this scope: {d}."], i)
+        add(sp["lec"], "typed", "P7", "hard", "reverse", t.format(d=masked(sp)), names[0], names, evd, tag, ar, tid, term=sp["names"][0], errorMap=em_sp)
+        t, tid = tpl("SPp", ["Write the specialist for the specialty {s}: ……", "{s} — write the name of the specialist: ……"], i)
+        add(sp["lec"], "typed", "P6", "medium", "spell", t.format(s=sp["specialty"]), people[0], people, evd, tag, ar, tid, term=sp["people"][0], errorMap=em_pp)
+        # max: scope → specialty and specialist, two blanks (P9: the two-blank max pattern; P7 is one step and never max)
+        add(sp["lec"], "typed2", "P9", "max", "reverse", f"Scope of practice: \"{masked(sp)}\". Write the specialty …… and its specialist …… .",
+            f"{sp['specialty']} / {sp['specialist']}", [], evd, tag, ar, "SP2:0", term=sp["names"][0],
+            blanks=[{"answer": sp["specialty"], "accept": names, "errorMap": em_sp}, {"answer": sp["specialist"], "accept": people, "errorMap": em_pp}])
+        if len(others) >= 3:
+            ds = [o for o in others if o["specialty"] not in D.SP_BROAD and D.SP_WIDER.get(sp["specialty"]) != o["specialty"]]
+            rng.shuffle(ds)
+            add(sp["lec"], "mcq", "P14", "medium", "reverse", f"Which specialty has this scope of practice on the slide: {masked(sp)}", sp["specialty"],
+                [sp["specialty"]], evd + [sp_ev(o) for o in ds[:3]], tag, ar, "SPmcq:0",
+                options=mcq_opts(sp["specialty"], [o["specialty"] for o in ds[:3]]))
+            # easy: specialty → specialist, distractors are other L06 specialists
+            ds = others[:]
+            rng.shuffle(ds)
+            add(sp["lec"], "mcq", "P14", "easy", "recall", f"According to the slide, the specialist for {sp['specialty']} is:", sp["specialist"],
+                [sp["specialist"]], evd + [sp_ev(o) for o in ds[:3]], tag, ar, "SPmcq:1",
+                options=mcq_opts(sp["specialist"], [o["specialist"] for o in ds[:3]]))
+        if i % 2 == 0 or not others:
+            add(sp["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, the specialist for {sp['specialty']} is the {sp['specialist']}.",
+                True, ["true"], evd, tag, "صح. " + ar, "SPtf:0")
+        else:
+            o = others[i % len(others)]
+            add(sp["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, the specialist for {sp['specialty']} is the {o['specialist']}.",
+                False, ["false"], evd + [B.ev(o["lec"], int(o["slide"]), o["quote"])], tag,
+                f"غلط. {o['specialist']} هو أخصائي {o['specialty']}. " + ar, "SPtf:1",
+                correction=f"The specialist for {sp['specialty']} is the {sp['specialist']}.")
+
     # contrasts from the slide look-alike tables
     k = 0
     for g in LOOK:
