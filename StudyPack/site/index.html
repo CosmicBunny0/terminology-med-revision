@@ -976,7 +976,10 @@ const arBlock = s => s ? `<div class="ar" dir="rtl" lang="ar" style="margin-top:
 function bankFeedback(q, res, extra = "") {
   const part = res.max > 1 ? `<span class="marks">${res.credit} / ${res.max} marks</span>` : "";
   const verdict = res.ok ? "✅ Correct" : res.credit > 0 ? "◐ Partly right" : "❌ Not quite";
-  const tag = res.code ? `<span class="ecode" lang="ar" dir="rtl">${esc(res.code)} · ${esc(CODE_AR[res.code] || "")}</span>` : "";
+  // L06+ table rows have no word parts: an E1 there is a mix-up with another row (display only; the code stays E1)
+  const rowQ = (q.tests || []).some(t => /^(sp|gl):/.test(t));
+  const label = res.code === "E1" && rowQ ? "لخبطة مع صف تاني في الجدول" : CODE_AR[res.code] || "";
+  const tag = res.code ? `<span class="ecode" lang="ar" dir="rtl">${esc(res.code)} · ${esc(label)}</span>` : "";
   const notes = (res.notes || []).length > 1 ? `<ul class="fbnotes">${res.notes.map(n => `<li>${arBlock(n.ar)}</li>`).join("")}</ul>` : arBlock(res.ok && !res.code ? q.explain_ar : res.ar);
   return `<div class="fb ${res.ok ? "ok" : res.credit > 0 ? "half" : "no"}" role="status"><div class="verdict">${verdict} ${part}</div>${tag}${extra}${notes}<div style="margin-top:6px">${ref(q.lec, q.slide)}</div></div>`;
 }

@@ -478,6 +478,7 @@ test("glossary: every L07 row in Study, flashcards both ways, other-row answer n
   await page.fill("#tin", "sign");
   await page.locator("#tform button").click();
   const ar = page.locator(".fb .ar[dir=rtl]").first();
+  await expect(page.locator(".fb .ecode")).toContainText("E1 · لخبطة مع صف تاني في الجدول");
   await expect(ar).toContainText("Sign");
   await expect(ar).toContainText("Acute");
   const runs = await ar.locator("bdi[dir=ltr]").allTextContents();
