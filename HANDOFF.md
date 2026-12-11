@@ -82,8 +82,25 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - check_content R7: an "idiom" question is allowed only with evidence from L07 pp10–21.
 - Site: Study tables per glossary table (`glossaryBlock`), flashcard kinds Disease terms / Abbreviations / Idioms, bank mistakes link to the card. PDF: three tables under Lecture 7. New Playwright test "glossary: …".
 
+- Spot-check (step H): `StudyPack/.render/L07/spotcheck.md`, seed 20261212, 10/10 PASS (4 disease, 3 abbrev,
+  3 idiom vs full-page renders). L06 spot-check: seed 20261211, 10/10 PASS.
+- L07 ids q902–q1070 frozen (1070 ids).
+- (a) approved, commit "site: label E1 on L06/L07 table rows…": on sp:/gl: questions the E1 chip reads
+  "لخبطة مع صف تاني في الجدول". Display only; code stays E1, grader untouched.
+- (b) approved, commit "L06: show the slide's capitals…": the 54 typed L06 questions q821–q874 (SP7, SPp) show the
+  slide form as key ("Internist", "Allergist/ Immunologist"). Only key/answer case changed; accept lists, grading
+  (1161/1161 L6 answers identical before/after) and ids unchanged. frozen_ids.json: only those 54 `fp` values
+  re-pointed so the ids stay. Readable diff: `StudyPack/.render/L06/frozen_ids_diff.md`.
+
+## Rules for every lecture's STOP report (user, 2026-12-11)
+- Include the path of `StudyPack/.render/L0N/spotcheck.md` (seeded, 10 items, ≥3 per table, PASS/FAIL).
+  Any FAIL: STOP and show the user before fixing.
+- Lines under 80 characters; lists, not tables.
+
 ## Next step
-- Wait for the user's review of L07. Then freeze L07 ids, then L08.
+- L08 (first new lecture with word parts): steps A–C, then STOP with one sample term entry (split + colour roles)
+  and one generated question of each kind (typed spell, reverse, mcq, analyze, typed2, tf, P11). No bulk generation
+  before the user's reply.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---
