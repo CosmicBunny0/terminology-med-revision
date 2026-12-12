@@ -18,9 +18,14 @@ Score 1–100 = band floor (easy 1 · medium 26 · hard 51 · max 76) + points, 
   · +4 two-part transfer (+2 more across lectures; a one-part transfer is capped at +6 = start of the hard band)
   · +5 error-find / odd-one-out · analysis: +3 per graded field beyond the first, +4 multi-step.  Ties broken by a seeded number.
 """
-import re, random
+import re, random, json, hashlib
 
 LEVELS = ["easy", "medium", "hard", "max"]
+
+
+def qfp(q):
+    """fingerprint of a question without its id (content/frozen_ids.json): any change to text, key, options, score… changes it."""
+    return hashlib.sha1(json.dumps({k: v for k, v in q.items() if k != "id"}, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 FLOOR = {"easy": 1, "medium": 26, "hard": 51, "max": 76}
 TYPED_KINDS = {"typed", "typed2", "analyze"}
 NO_MISTAKE = ["no mistake", "no mistakes", "none", "correct", "all correct"]
@@ -111,7 +116,7 @@ def build(B):
             answer = list(dict.fromkeys([key] + list(accept) + list(kw.get("acceptNotSlide", []))))
         else:
             answer = accept or [key]
-        if not re.search(r"L\d·s\d", ar):
+        if not re.search(r"L\d+·s\d+", ar):
             ar += f" ({evref(evidence[0])})"
         item = {"id": "", "lec": lec, "slide": str(evidence[0]["page"]), "type": legacy, "kind": kind, "pattern": pattern,
                 "difficulty": level, "skill": skill, "q": q, "options": options or [], "answer": answer, "key": key,
@@ -158,6 +163,8 @@ def build(B):
         """two rows that are safe as each other's distractor / swap partner."""
         return a is not b and not B.row_near(a, b)
 
+    TYPO_PARTS = {re.sub(r"\s*\(.*\)$", "", t[1]).lower() for t in D.SLIDE_TYPOS if t[3] == "accept"}
+
     def neighbours(r, n, need=lambda o: True):
         """look-alike group first, then same slide table, then same lecture & kind — mutually distinct."""
         g = look_of(r) or []
@@ -165,7 +172,8 @@ def build(B):
                  [o for o in ROWS if o["lec"] == r["lec"] and o["kind"] == r["kind"]]]
         out = []
         for i, pool in enumerate(pools):
-            cands = [o for o in pool if distinct(r, o) and need(o) and o not in out and o["sid"] != "numchart"]
+            # a part printed with a slide typo (L9 "Pharng/o") is never a wrong option
+            cands = [o for o in pool if distinct(r, o) and need(o) and o not in out and o["sid"] != "numchart" and o["part"].lower() not in TYPO_PARTS]
             rng.shuffle(cands)
             for o in cands:
                 if len(out) == n: break
@@ -253,12 +261,23 @@ def build(B):
         return add(r["lec"], "typed", "P6", "medium", "reverse", q, r["part"], acc, [B.rev(r)], [r["part"]], expl(r), tid,
                    errorMap=emap(r))
 
+    # meanings that an analysis anywhere takes only from a definition (R3): never a key, even when a later slide prints them inside a longer cell
+    DEF_ONLY = ({p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] not in ("slide", "table")}
+                - {p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] in ("slide", "table")}
+                - {r["meaning"].lower() for s in D.SECTIONS for r in s["rows"]})
+    # R3 exception, L8+ only (L1–L7 frozen): the key is printed as a row cell of the same lecture, "(…)" note dropped (L8 p8 "-plegia | Paralysis")
+    ROW_CELLS = {}
+    for s in D.SECTIONS:
+        for r in s["rows"]:
+            ROW_CELLS.setdefault(s["lec"], set()).update({r["meaning"].lower(), re.sub(r"\s*\(.*\)$", "", r["meaning"]).lower()})
+
     def P4(r, i):  # medium: "<Term> means …… <rest of slide definition>"
         w, d = r["one"], r["def1"]
         if not w or not d: return None
         dl = d.lower()
         for m in sorted(r["comps"], key=len, reverse=True):
             ml = m.lower()
+            if ml in DEF_ONLY and not (r["lec"] >= 8 and ml in ROW_CELLS.get(r["lec"], ())): continue
             if dl.startswith(ml + " ") and len(dl) > len(ml) + 3:
                 rest = d[len(m):].strip()
                 if any(re.search(r"(?<![a-z])" + re.escape(c.lower()) + r"(?![a-z])", rest.lower()) for c in r["comps"]): return None
@@ -435,7 +454,8 @@ def build(B):
                     out.append(seg)
         if base.startswith("rh"): out += ["r" + base, "-r" + base]
         if base in LABEL: out.append(LABEL[base])
-        return list(dict.fromkeys(x for x in out if x and len(x.strip("-")) >= 2))
+        # a one-letter slide part (a- in Aphasia, -y in Anencephaly) is accepted as itself; other one-letter forms are not
+        return list(dict.fromkeys(x for x in out if x and (len(x.strip("-")) >= 2 or x.strip("-") == base)))
 
     def an_ok(a):
         real = tested_parts(a)
@@ -626,6 +646,137 @@ def build(B):
         P3(r, i)
         if len(r["ex"]) > 1 and len(r["defs"]) > 1:
             P3(r, i + 1, 1)
+    # specialty tables (L06+; no word parts on these slides): scope → specialty (typed P7), specialty → specialist (typed),
+    # scope → specialty (MCQ), "the specialist for X is Y" (T/F). Every name and scope is slide text.
+    SPS = list(getattr(B, "specialties", []))
+
+    def masked(sp):
+        """the slide scope with the specialty's own name blanked, so the stem never shows the answer (G2)."""
+        s = sp["scope"]
+        for n in sp["names"]:
+            s = re.sub(re.escape(n), "[specialty]", s, flags=re.I)   # not "……": that marks the answer blanks
+        return s.rstrip(".")
+
+    def sp_ev(o):
+        return B.ev(o["lec"], int(o["slide"]), o["quote"])
+
+    for i, sp in enumerate(SPS):
+        evd = [sp_ev(sp)]
+        tag = ["sp:" + sp["names"][0].lower()]
+        rf = ref(sp["lec"], sp["slide"])
+        # Arabic first, scope left out: the scope is already in the stem, and its ";" would break the bidi runs
+        ar = f"تخصص {sp['specialty']} — الأخصائي اسمه {sp['specialist']} ({rf})."
+        names = list(dict.fromkeys(n.lower() for n in sp["names"] + [sp["specialty"]]))
+        people = list(dict.fromkeys(p.lower() for p in [sp["specialist"]] + sp["people"]))
+        others = [o for o in SPS if o is not sp]
+        # another row's name typed in: say whose it is (keys never equal this row's answers: names are unique per row)
+        em_sp = {n.lower(): f"{n} تخصص تاني (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialty']} ({rf})." for o in others for n in o["names"]}
+        em_pp = {p.lower(): f"{p} هو أخصائي {o['specialty']} (L{o['lec']}·s{o['slide']}). الإجابة هنا: {sp['specialist']} ({rf})." for o in others for p in o["people"]}
+        # shown answers keep the slide's capitals (grading ignores case: accept lists stay lower-case)
+        t, tid = tpl("SP7", ["Scope of practice: \"{d}\". Write the specialty: ……", "Write the name of the specialty that suits this scope: {d}."], i)
+        add(sp["lec"], "typed", "P7", "hard", "reverse", t.format(d=masked(sp)), sp["names"][0], names, evd, tag, ar, tid, term=sp["names"][0], errorMap=em_sp)
+        t, tid = tpl("SPp", ["Write the specialist for the specialty {s}: ……", "{s} — write the name of the specialist: ……"], i)
+        add(sp["lec"], "typed", "P6", "medium", "spell", t.format(s=sp["specialty"]), sp["specialist"], people, evd, tag, ar, tid, term=sp["people"][0], errorMap=em_pp)
+        # max: scope → specialty and specialist, two blanks (P9: the two-blank max pattern; P7 is one step and never max)
+        add(sp["lec"], "typed2", "P9", "max", "reverse", f"Scope of practice: \"{masked(sp)}\". Write the specialty …… and its specialist …… .",
+            f"{sp['specialty']} / {sp['specialist']}", [], evd, tag, ar, "SP2:0", term=sp["names"][0],
+            blanks=[{"answer": sp["specialty"], "accept": names, "errorMap": em_sp}, {"answer": sp["specialist"], "accept": people, "errorMap": em_pp}])
+        if len(others) >= 3:
+            ds = [o for o in others if o["specialty"] not in D.SP_BROAD and D.SP_WIDER.get(sp["specialty"]) != o["specialty"]]
+            rng.shuffle(ds)
+            add(sp["lec"], "mcq", "P14", "medium", "reverse", f"Which specialty has this scope of practice on the slide: {masked(sp)}", sp["specialty"],
+                [sp["specialty"]], evd + [sp_ev(o) for o in ds[:3]], tag, ar, "SPmcq:0",
+                options=mcq_opts(sp["specialty"], [o["specialty"] for o in ds[:3]]))
+            # easy: specialty → specialist, distractors are other L06 specialists
+            ds = others[:]
+            rng.shuffle(ds)
+            add(sp["lec"], "mcq", "P14", "easy", "recall", f"According to the slide, the specialist for {sp['specialty']} is:", sp["specialist"],
+                [sp["specialist"]], evd + [sp_ev(o) for o in ds[:3]], tag, ar, "SPmcq:1",
+                options=mcq_opts(sp["specialist"], [o["specialist"] for o in ds[:3]]))
+        if i % 2 == 0 or not others:
+            add(sp["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, the specialist for {sp['specialty']} is the {sp['specialist']}.",
+                True, ["true"], evd, tag, "صح. " + ar, "SPtf:0")
+        else:
+            o = others[i % len(others)]
+            add(sp["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, the specialist for {sp['specialty']} is the {o['specialist']}.",
+                False, ["false"], evd + [B.ev(o["lec"], int(o["slide"]), o["quote"])], tag,
+                f"غلط. {o['specialist']} هو أخصائي {o['specialty']}. " + ar, "SPtf:1",
+                correction=f"The specialist for {sp['specialty']} is the {sp['specialist']}.")
+
+    # glossary tables (L07+; no word parts): disease terms, pharmacy abbreviations, medical idioms. Every cell is slide text.
+    GLS = list(getattr(B, "glossary", []))
+
+    def gl_ev(g):
+        return B.ev(g["lec"], int(g["slide"]), g["quote"])
+
+    def M(x):   # a meaning inside a stem or note: no trailing period ("…not in good health.?")
+        return x.rstrip(".") if x else x
+
+    def MK(g):   # meaning in a stem that asks for the term: the term itself is masked (L11 "embolus = a stopper")
+        return re.sub(re.escape(g["term"]), "[term]", M(g["meaning"]), flags=re.I)
+
+    def close(g, o):   # near-synonym rows (D.GL_CLOSE): never each other's distractor or false T/F swap
+        return any({g["term"], o["term"]} <= c for c in D.GL_CLOSE)
+
+    def gl_mcq(g, level, q, key, field, others, tplid, ar):
+        ds = [o for o in others if o[field] and M(o[field]).lower() != M(key).lower() and not close(g, o)]
+        if len(ds) < 3: return
+        rng.shuffle(ds)
+        f = (lambda x: M(x)) if field != "term" else (lambda x: x)
+        add(g["lec"], "mcq", "P14", level, "recall" if level == "easy" else "reverse", q, f(key), [f(key)], [gl_ev(g)] + [gl_ev(o) for o in ds[:3]],
+            ["gl:" + g["term"].lower()], ar, tplid, options=mcq_opts(f(key), [f(o[field]) for o in ds[:3]]))
+
+    def gl_emap(g):
+        """a typed answer that is another row's term: name that row (as L06 does)."""
+        rf = ref(g["lec"], g["slide"])
+        return {a.lower(): f"{o['term']} معناه على السلايد: {M(o['meaning'])} ({ref(o['lec'], o['slide'])}). الإجابة هنا: {g['term']} ({rf})."
+                for o in GLS if o is not g and o["table"] == g["table"] for a in o["accept"]}
+
+    for i, g in enumerate(GLS):
+        evd, tag, rf = [gl_ev(g)], ["gl:" + g["term"].lower()], ref(g["lec"], g["slide"])
+        same = [o for o in GLS if o is not g and o["table"] == g["table"]]
+        acc = [a.lower() for a in g["accept"]]
+        if g["table"] not in ("abbrev", "idiom"):   # disease and every later Term | Meaning table
+            ar = f"معنى {g['term']} على السلايد: {M(g['meaning'])} ({rf})."
+            add(g["lec"], "typed", "P13", "hard", "reverse", f"Write the term: …… means \"{MK(g)}\".", g["term"], acc, evd, tag, ar, "GLd:0",
+                term=g["term"], errorMap=gl_emap(g))
+            gl_mcq(g, "easy", f"According to the slide, {g['term']} means:", g["meaning"], "meaning", same, "GLd:1", ar)
+            swaps = [o for o in same if not close(g, o)]
+            o = swaps[i % len(swaps)] if swaps and i % 2 else None
+            if o is None:
+                add(g["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, {g['term']} means \"{M(g['meaning'])}\".", True, ["true"], evd, tag, "صح. " + ar, "GLd:2")
+            else:
+                add(g["lec"], "tf", "P14", "medium", "discriminate", f"According to the slide, {g['term']} means \"{M(o['meaning'])}\".", False, ["false"], evd + [gl_ev(o)], tag,
+                    f"غلط. \"{M(o['meaning'])}\" معنى {o['term']}. " + ar, "GLd:3", correction=f"{g['term']} means \"{M(g['meaning'])}\".")
+        elif g["table"] == "abbrev":
+            ex = g["example"] if g["example"].endswith(g["term"]) and g["term"].endswith(".") else M(g["example"])   # keep an abbreviation's own dot
+            ar = f"الاختصار {g['term']} معناه {g['meaning']} — مثال السلايد: {ex} ({rf})."
+            gl_mcq(g, "easy", f"On the slide, the abbreviation {g['term']} means:", g["meaning"], "meaning", same, "GLa:0", ar)
+            add(g["lec"], "typed", "P6", "medium", "spell", f"Write the abbreviation for \"{M(g['meaning'])}\": ……", g["term"], acc, evd, tag, ar, "GLa:1",
+                term=g["term"], errorMap=gl_emap(g))
+            blank = re.sub(re.escape(g["term"]), "……", g["example"], flags=re.I).rstrip(".")
+            gl_mcq(g, "medium", f"Complete the slide example so it means \"{M(g['meaning'])}\": {blank}", g["term"], "term", same, "GLa:2", ar)
+        else:
+            ar = f"التعبير {g['term']} معناه: {M(g['meaning'])}" + (f" — والمصطلح الطبي على السلايد: {g['medical']}" if g["medical"] else "") + f" ({rf})."
+            gl_mcq(g, "easy", f"Which idiom on the slides means \"{M(g['meaning'])}\"?", g["term"], "term", same, "GLi:0", ar)
+            if g["medical"]:   # "Go viral" has no medical term: meaning → idiom only
+                gl_mcq(g, "medium", f"The idiom \"{g['term']}\" matches which medical term on the slide?", g["medical"], "medical", same, "GLi:1", ar)
+                gl_mcq(g, "medium", f"Which idiom matches the medical term \"{g['medical']}\" on the slide?", g["term"], "term", [o for o in same if o["medical"]], "GLi:2", ar)
+
+    # max: two neighbouring rows of one slide table, two blanks; each blank is graded like the one-blank typed question
+    BY_TERM = {g["term"]: g for g in GLS}
+    for ta, tb in D.GL_PAIRS:
+        if ta not in BY_TERM or tb not in BY_TERM: continue
+        a, b = BY_TERM[ta], BY_TERM[tb]
+        assert a["slide"] == b["slide"] and GLS.index(b) == GLS.index(a) + 1, f"GL_PAIRS {ta}/{tb}: not neighbouring rows on one slide page"
+        what = "abbreviation" if a["table"] == "abbrev" else "term"
+        q = f"Two neighbouring rows of the slide table: write each {what}. 1) …… means \"{MK(a)}\". 2) …… means \"{MK(b)}\"."
+        ar = f"الصفين جنب بعض في جدول السلايد: {a['term']} معناه {M(a['meaning'])} · {b['term']} معناه {M(b['meaning'])} ({ref(a['lec'], a['slide'])})."
+        add(a["lec"], "typed2", "P9", "max", "reverse", q, f"{a['term']} / {b['term']}", [], [gl_ev(a), gl_ev(b)],
+            ["gl:" + a["term"].lower(), "gl:" + b["term"].lower()], ar, "GL2:" + a["table"], term=a["term"],
+            blanks=[{"answer": a["term"], "accept": [x.lower() for x in a["accept"]], "errorMap": gl_emap(a)},
+                    {"answer": b["term"], "accept": [x.lower() for x in b["accept"]], "errorMap": gl_emap(b)}])
+
     # contrasts from the slide look-alike tables
     k = 0
     for g in LOOK:

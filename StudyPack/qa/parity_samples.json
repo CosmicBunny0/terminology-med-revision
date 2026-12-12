@@ -1,7 +1,7 @@
 [
  {
-  "id": "q292",
-  "resp": "ORTHOSIS",
+  "id": "q542",
+  "resp": "PSYCHIATRY",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -12,46 +12,34 @@
   }
  },
  {
-  "id": "q292",
-  "resp": "orthsis",
-  "why": "o dropped",
-  "py": {
-   "ok": false,
-   "code": "E3",
-   "ar": "قريبة جدًا! الـ o هنا جزء من الـ prefix ortho (straight, upright, L3·s34) — اكتبه كامل. الصح: orthosis (L3·s34).",
-   "index": 4,
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q292",
-  "resp": "ortohosis",
+  "id": "q542",
+  "resp": "psyochiatry",
   "why": "o added",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"ort\" زيادة — مش موجودة في كلمة السلايد. الصح: orthosis (L3·s34).",
+   "ar": "قريبة جدًا! الـ o بعد \"psy\" زيادة — مش موجودة في كلمة السلايد. الصح: psychiatry (L4·s10).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q292",
-  "resp": "orthossi",
+  "id": "q542",
+  "resp": "psychiatyr",
   "why": "letters swapped",
   "py": {
    "ok": false,
-   "code": "E5",
-   "ar": "المعنى في السلايد: orthosis. الكلمة زي السلايد: Orthosis — ortho = straight, upright (L3·s34).",
+   "code": "E3",
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 9 (\"psychiat‹y›…\"). راجع الإملاء زي السلايد. الصح: psychiatry (L4·s10).",
+   "index": 8,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q533",
-  "resp": "DISINFECTANT",
+  "id": "q656",
+  "resp": "MEASUREMENT",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -62,34 +50,34 @@
   }
  },
  {
-  "id": "q533",
-  "resp": "disoinfectant",
+  "id": "q656",
+  "resp": "meaosurement",
   "why": "o added",
   "py": {
    "ok": false,
-   "code": "E4",
-   "ar": "قريبة جدًا! الـ o بعد \"dis\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: disinfectant (L4·s7).",
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o بعد \"mea\" زيادة — مش موجودة في كلمة السلايد. الصح: measurement (L5·s3).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q533",
-  "resp": "disinfectatn",
+  "id": "q656",
+  "resp": "measuremetn",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"disinfecta‹t›…\"). راجع الإملاء زي السلايد. الصح: disinfectant (L4·s7).",
-   "index": 10,
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 10 (\"measureme‹t›…\"). راجع الإملاء زي السلايد. الصح: measurement (L5·s3).",
+   "index": 9,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q524",
-  "resp": "MALNUTRITION",
+  "id": "q871",
+  "resp": "GASTROENTEROLOGY",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -100,47 +88,47 @@
   }
  },
  {
-  "id": "q524",
-  "resp": "malnutritin",
+  "id": "q871",
+  "resp": "Gastrenterology",
   "why": "o dropped",
   "py": {
    "ok": false,
    "code": "E4",
-   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"malnutriti\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: malnutrition (L4·s5).",
-   "index": 10,
+   "ar": "قريبة جدًا! ناقص الـ combining vowel o بعد \"gastr\" — بنحط o بين root و root أو قبل suffix بيبدأ بـ consonant (L2·s10). الصح: Gastroenterology (L6·s5).",
+   "index": 5,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q524",
-  "resp": "malonutrition",
+  "id": "q871",
+  "resp": "Gasotroenterology",
   "why": "o added",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! الـ o بعد \"mal\" زيادة — مش موجودة في كلمة السلايد. الصح: malnutrition (L4·s5).",
+   "ar": "قريبة جدًا! الـ o بعد \"gas\" زيادة — مش موجودة في كلمة السلايد. الصح: Gastroenterology (L6·s5).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q524",
-  "resp": "malnutritino",
+  "id": "q871",
+  "resp": "Gastroenteroloyg",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 11 (\"malnutriti‹n›…\"). راجع الإملاء زي السلايد. الصح: malnutrition (L4·s5).",
-   "index": 10,
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 15 (\"gastroenterolo‹y›…\"). راجع الإملاء زي السلايد. الصح: Gastroenterology (L6·s5).",
+   "index": 14,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q278",
-  "resp": "BICUSPID",
+  "id": "q051",
+  "resp": "CARDITIS",
   "why": "correct, case",
   "py": {
    "ok": true,
@@ -151,273 +139,297 @@
   }
  },
  {
-  "id": "q278",
-  "resp": "bicouspid",
+  "id": "q051",
+  "resp": "caroditis",
   "why": "o added",
   "py": {
    "ok": false,
-   "code": "E4",
-   "ar": "قريبة جدًا! الـ o بعد \"bic\" زيادة — مفيش combining vowel قبل suffix بيبدأ بـ vowel (L2·s13). الصح: bicuspid (L3·s26).",
+   "code": "E3",
+   "ar": "قريبة جدًا! الـ o بعد \"car\" زيادة — مش موجودة في كلمة السلايد. الصح: carditis (L2·s14).",
    "index": 3,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q278",
-  "resp": "bicuspdi",
+  "id": "q051",
+  "resp": "carditsi",
   "why": "letters swapped",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: bicuspid. الكلمة زي السلايد: Bicuspid — bi = two, twice (L3·s26).",
+   "ar": "المعنى في السلايد: carditis. carditis — القاعدة 3: If the root ends in a vowel and the suffix begins with the same vowel, drop the final vowel from the root and do not use a combining vowel. (L2·s14) نفس الجزء في: colitis (L4·s13).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q304",
-  "resp": "pyorhea",
+  "id": "q738",
+  "resp": "rhaphy = surgical repair, suture",
   "why": "rrh slip",
   "py": {
    "ok": false,
    "code": "E3",
-   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 5 (\"pyor‹h›…\"). الـ rrh لازم r مرتين + h. الصح: pyorrhea (L3·s20).",
-   "index": 4,
+   "ar": "قريبة جدًا! أول حرف غلط عند الحرف رقم 2 (\"r‹h›…\"). الـ rrh لازم r مرتين + h. الصح: rrhaphy = surgical repair, suture (L5·s5).",
+   "index": 1,
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q384",
-  "resp": "hernia",
+  "id": "q1866",
+  "resp": "lesion",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "hernia دا معنى -cele (L4·s13). الإجابة هنا: -dynia = pain (L4·s13).",
+   "ar": "Lesion معناه على السلايد: An area of pathologically altered tissue. (Two types: primary and secondary) (L12·s12). الإجابة هنا: Primary lesions (L12·s12).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q682",
-  "resp": "lapartomy",
+  "id": "q276",
+  "resp": "away from",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "lapartomy — راجع القاعدة 1: A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
+   "ar": "away from دا معنى ab (L3·s38). الإجابة هنا: endo = in, within (L3·s41).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q180",
-  "resp": "true,good,easy,normal",
+  "id": "q511",
+  "resp": "bursting,profuse flow",
   "why": "errorMap key",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "true, good, easy, normal دا معنى eu (L3·s32). الإجابة هنا: re = again, back (L3·s35).",
+   "ar": "bursting, profuse flow دا معنى -rhage (L4·s14). الإجابة هنا: -rhexis = rupture (L4·s14).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q166",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "الإجابة: new. neo معناها new — مثال السلايد: Neonate = Newborn infant; Infant in the first 28 days after birth (L3·s34).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q166",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "الإجابة: new. neo معناها new — مثال السلايد: Neonate = Newborn infant; Infant in the first 28 days after birth (L3·s34).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q166",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "المعنى في السلايد: new. neo معناها new — مثال السلايد: Neonate = Newborn infant; Infant in the first 28 days after birth (L3·s34).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q542",
+  "id": "q166",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: psychiatry. الكلمة زي السلايد: Psychiatry — -iatry = field of medicine (L4·s10).",
+   "ar": "المعنى في السلايد: new. neo معناها new — مثال السلايد: Neonate = Newborn infant; Infant in the first 28 days after birth (L3·s34).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q512",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13).",
+   "ar": "الإجابة: insomnia. الكلمة زي السلايد: Insomnia — -ia = condition of (L4·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q512",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13).",
+   "ar": "الإجابة: insomnia. الكلمة زي السلايد: Insomnia — -ia = condition of (L4·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q512",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: -dynia. -dynia معناها pain — مثال السلايد: Cephalodynia = Pain in the head (headache) (L4·s13). نفس الجزء في: cephalodynia (L4·s13).",
+   "ar": "المعنى في السلايد: insomnia. الكلمة زي السلايد: Insomnia — -ia = condition of (L4·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q495",
+  "id": "q512",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "\"pain\" كلمة من تعريف cephalodynia (Pain in the head (headache))، مش معنى -dynia. معنى -dynia على السلايد: pain (L4·s13).",
+   "ar": "المعنى في السلايد: insomnia. الكلمة زي السلايد: Insomnia — -ia = condition of (L4·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q334",
   "resp": "",
   "why": "blank",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "الإجابة: nyctophobia. الكلمة زي السلايد: Nyctophobia — nyct/o = night, darkness (L3·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q334",
   "resp": "idk",
   "why": "idk",
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "الإجابة: nyctophobia. الكلمة زي السلايد: Nyctophobia — nyct/o = night, darkness (L3·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q334",
   "resp": "gastr/o",
   "why": "other slide part",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "المعنى في السلايد: nyctophobia. الكلمة زي السلايد: Nyctophobia — nyct/o = night, darkness (L3·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q294",
+  "id": "q334",
   "resp": "pain",
   "why": "other meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: semilunar. الكلمة زي السلايد: Semilunar — semi = half, partial (L3·s29).",
+   "ar": "المعنى في السلايد: nyctophobia. الكلمة زي السلايد: Nyctophobia — nyct/o = night, darkness (L3·s11).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q548",
-  "resp": "cytoclasia",
+  "id": "q538",
+  "resp": "gastrodynia",
   "why": "accept-not-slide",
   "py": {
    "ok": true,
    "code": "OK-NS",
-   "ar": "صح كتركيب، بس الكلمة اللي في السلايد cytoclasis — اكتبها هي في الامتحان.",
+   "ar": "صح كتركيب، بس الكلمة اللي في السلايد gastralgia — اكتبها هي في الامتحان.",
    "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q651",
-  "resp": "pimple",
+  "id": "q665",
+  "resp": "heart",
   "why": "meaning of a part of the term",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "دا معنى الـ root pust، مش الجزء المطلوب. التقسيم: pust | ule (L5·s4). الإجابة: small (L5·s4).",
+   "ar": "دا معنى الـ root cardi، مش الجزء المطلوب. التقسيم: cardi | o | graph (L5·s3). الإجابة: instrument for recording data (L5·s3).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q735",
-  "resp": "vision",
+  "id": "q568",
+  "resp": "fat",
   "why": "meaning of a part of the term",
   "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "\"vision\" كلمة من تعريف optometry (Measurement of vision (opt/o) for glasses)، مش معنى -metry. معنى -metry على السلايد: measurement (L5·s3).",
-   "credit": 0,
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
    "max": 1
   }
  },
  {
-  "id": "q695",
-  "resp": "stone",
+  "id": "q1204",
+  "resp": "tissue",
   "why": "meaning of a part of the term",
   "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q738",
+  "resp": "no mistake",
+  "why": "P11 no mistake",
+  "py": {
    "ok": false,
-   "code": "E2",
-   "ar": "دا معنى الـ root lith، مش الجزء المطلوب. التقسيم: lith | o | tripsy (L5·s6). الإجابة: lithotripsy (L5·s6).",
+   "code": "E1",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -rhexis (rupture, L4·s14) لـ rrhaphy. الصح: rrhaphy = surgical repair, suture. الباقي صح. → Surgical repair of the hernia",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q722",
+  "id": "q738",
+  "resp": "rrhaphy = surgical repair, suture",
+  "why": "P11 correct",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q353",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
@@ -429,7 +441,7 @@
   }
  },
  {
-  "id": "q722",
+  "id": "q353",
   "resp": "No mistake",
   "why": "P11 correct",
   "py": {
@@ -441,20 +453,20 @@
   }
  },
  {
-  "id": "q576",
+  "id": "q1201",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى pachy- (thick, L4·s5) لـ brady. الصح: brady = slow. الباقي صح. → Slow heart rate",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -phobia (persistent irrational fear or pathological fear, L8·s8) لـ phasia. الصح: phasia = speech. الباقي صح. → Loss or defect in speech or communication",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q576",
-  "resp": "brady = slow",
+  "id": "q1201",
+  "resp": "phasia = speech",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -465,20 +477,20 @@
   }
  },
  {
-  "id": "q575",
+  "id": "q063",
   "resp": "no mistake",
   "why": "P11 no mistake",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى olig/o (few or deficiency of, L4·s6) لـ pan. الصح: pan = all. الباقي صح. → Total paralysis",
+   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى pan- (all, L4·s6) لـ hypo. الصح: hypo = under - below, abnormally low, decreased. الباقي صح. → Low body temperature",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q575",
-  "resp": "pan = all",
+  "id": "q063",
+  "resp": "hypo = under - below, abnormally low, decreased",
   "why": "P11 correct",
   "py": {
    "ok": true,
@@ -489,32 +501,8 @@
   }
  },
  {
-  "id": "q585",
-  "resp": "no mistake",
-  "why": "P11 no mistake",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "فيه غلطة واحدة: الغلطة: الطالب حط معنى -megaly (enlargement, L4·s13) لـ pathy. الصح: pathy = disease. الباقي صح. → Any disease of the nervous system",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q585",
-  "resp": "pathy = disease",
-  "why": "P11 correct",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q392",
-  "resp": "field of medicine",
+  "id": "q632",
+  "resp": "A combining vowel is not used before a suffix that begins with a vowel.",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -525,20 +513,20 @@
   }
  },
  {
-  "id": "q392",
-  "resp": "breaking",
+  "id": "q632",
+  "resp": "Most often a combining vowel is inserted between two roots even when the second root begins with a vowel.",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت breaking، بس المطلوب field of medicine. -iatry معناها field of medicine — مثال السلايد: Psychiatry = Study of treatment of mental illness (L4·s10).",
+   "ar": "اخترت Most often a combining vowel is inserted between two roots even when the second root begins with a vowel.، بس المطلوب A combining vowel is not used before a suffix that begins with a vowel.. Mucoid: القاعدة 2 — A combining vowel is not used before a suffix that begins with a vowel. (L2·s13)",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q625",
-  "resp": "A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.",
+  "id": "q740",
+  "resp": "Internist",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -549,20 +537,20 @@
   }
  },
  {
-  "id": "q625",
-  "resp": "When a prefix ends in a vowel and the root begins with a vowel, the final vowel is dropped from the prefix.",
+  "id": "q740",
+  "resp": "Obstetrician",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت When a prefix ends in a vowel and the root begins with a vowel, the final vowel is dropped from the prefix.، بس المطلوب A combining vowel is used to join root to root as well as to any suffix beginning with a consonant.. Sonogram: القاعدة 1 — A combining vowel is used to join root to root as well as to any suffix beginning with a consonant. (L2·s10)",
+   "ar": "اخترت Obstetrician، بس المطلوب Internist. تخصص Internal medicine — الأخصائي اسمه Internist (L6·s3).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q013",
-  "resp": "False — the prefix is “a word part attached to the beginning of a word root to modify its meaning”",
+  "id": "q953",
+  "resp": "Significant",
   "why": "mcq right",
   "py": {
    "ok": true,
@@ -573,55 +561,31 @@
   }
  },
  {
-  "id": "q013",
-  "resp": "True",
+  "id": "q953",
+  "resp": "Sick; a state of disease",
   "why": "mcq wrong",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "اخترت True، بس المطلوب False — the prefix is “a word part attached to the beginning of a word root to modify its meaning”. الـ prefix في الأول (beginning)، والـ suffix في الآخر (end). (L1·s11)",
+   "ar": "اخترت Sick; a state of disease، بس المطلوب Significant. معنى Marked على السلايد: Significant (L7·s3).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q033",
-  "resp": true,
-  "why": "tf true",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 1,
-   "max": 1
-  }
- },
- {
-  "id": "q033",
-  "resp": false,
-  "why": "tf false",
-  "py": {
-   "ok": false,
-   "code": "E1",
-   "ar": "صح (L2 p17). (L2·s17) صح (L2 p17). (L2·s17)",
-   "credit": 0,
-   "max": 1
-  }
- },
- {
-  "id": "q158",
+  "id": "q774",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "endo = in, within; \"out, outside\" is ecto. غلط: endo = in, within، و \"out, outside\" دي ecto (L3·s40). endo معناها in, within — مثال السلايد: Endoscope = Device for viewing the inside of a cavity or organ (L3·s41).",
+   "ar": "The specialist for Emergency medicine is the Emergency physician. غلط. Internist هو أخصائي Internal medicine. تخصص Emergency medicine — الأخصائي اسمه Emergency physician (L6·s2).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q158",
+  "id": "q774",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -633,19 +597,19 @@
   }
  },
  {
-  "id": "q376",
+  "id": "q1809",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "Suffixes are the ENDING part of medical terms. غلط — الـ suffix هو الـ ending part. (L4·s9)",
+   "ar": "Nevus means \"A congenital malformation of the skin that can be epidermal or vascular\". غلط. \"Skin tumors arising from the epidermis\" معنى Epidermal tumors. معنى Nevus على السلايد: A congenital malformation of the skin that can be epidermal or vascular (L12·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q376",
+  "id": "q1809",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -657,10 +621,34 @@
   }
  },
  {
-  "id": "q367",
+  "id": "q1811",
+  "resp": true,
+  "why": "tf true",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 1,
+   "max": 1
+  }
+ },
+ {
+  "id": "q1811",
+  "resp": false,
+  "why": "tf false",
+  "py": {
+   "ok": false,
+   "code": "E1",
+   "ar": "صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12). صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12).",
+   "credit": 0,
+   "max": 1
+  }
+ },
+ {
+  "id": "q901",
   "resp": [
-   "fever, fire",
-   "pus"
+   "Orthopedics / Orthopedic surgery",
+   "Orthopedist / Orthopedic surgeon"
   ],
   "why": "typed2 right",
   "py": {
@@ -673,16 +661,16 @@
   }
  },
  {
-  "id": "q367",
+  "id": "q901",
   "resp": [
-   "fever, fire",
+   "Orthopedics / Orthopedic surgery",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20). نفس الجزء في: pyorrhea (L3·s20)، pyretic (L3·s20).",
+   "ar": "المعنى في السلايد: Orthopedist / Orthopedic surgeon. تخصص Orthopedics / Orthopedic surgery — الأخصائي اسمه Orthopedist / Orthopedic surgeon (L6·s7).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -690,13 +678,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20). نفس الجزء في: pyorrhea (L3·s20)، pyretic (L3·s20)."
+     "ar": "المعنى في السلايد: Orthopedist / Orthopedic surgeon. تخصص Orthopedics / Orthopedic surgery — الأخصائي اسمه Orthopedist / Orthopedic surgeon (L6·s7)."
     }
    ]
   }
  },
  {
-  "id": "q367",
+  "id": "q901",
   "resp": [
    "",
    ""
@@ -705,7 +693,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: fever, fire. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20).",
+   "ar": "الإجابة: Orthopedics / Orthopedic surgery. تخصص Orthopedics / Orthopedic surgery — الأخصائي اسمه Orthopedist / Orthopedic surgeon (L6·s7).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -713,22 +701,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: fever, fire. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20)."
+     "ar": "الإجابة: Orthopedics / Orthopedic surgery. تخصص Orthopedics / Orthopedic surgery — الأخصائي اسمه Orthopedist / Orthopedic surgeon (L6·s7)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: pus. pyr/o = fever, fire (L3·s20)؛ py/o = pus (L3·s20)."
+     "ar": "الإجابة: Orthopedist / Orthopedic surgeon. تخصص Orthopedics / Orthopedic surgery — الأخصائي اسمه Orthopedist / Orthopedic surgeon (L6·s7)."
     }
    ]
   }
  },
  {
-  "id": "q363",
+  "id": "q362",
   "resp": [
-   "right",
-   "left"
+   "large, abnormally large",
+   "small"
   ],
   "why": "typed2 right",
   "py": {
@@ -741,16 +729,16 @@
   }
  },
  {
-  "id": "q363",
+  "id": "q362",
   "resp": [
-   "right",
+   "large, abnormally large",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40). نفس الجزء في: dextrocardia (L3·s40)، sinistrad (L3·s40).",
+   "ar": "المعنى في السلايد: small. mega = large, abnormally large (L3·s33)؛ micro = small (L3·s33). نفس الجزء في: megabladder (L3·s33)، microsurgery (L3·s33).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -758,13 +746,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40). نفس الجزء في: dextrocardia (L3·s40)، sinistrad (L3·s40)."
+     "ar": "المعنى في السلايد: small. mega = large, abnormally large (L3·s33)؛ micro = small (L3·s33). نفس الجزء في: megabladder (L3·s33)، microsurgery (L3·s33)."
     }
    ]
   }
  },
  {
-  "id": "q363",
+  "id": "q362",
   "resp": [
    "",
    ""
@@ -773,7 +761,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: right. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40).",
+   "ar": "الإجابة: large, abnormally large. mega = large, abnormally large (L3·s33)؛ micro = small (L3·s33).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -781,22 +769,22 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: right. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40)."
+     "ar": "الإجابة: large, abnormally large. mega = large, abnormally large (L3·s33)؛ micro = small (L3·s33)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: left. dextro = right (L3·s40)؛ sinistro/o = left (L3·s40)."
+     "ar": "الإجابة: small. mega = large, abnormally large (L3·s33)؛ micro = small (L3·s33)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q726",
   "resp": [
-   "-gram",
-   "a record of data"
+   "measurement",
+   "instrument for measuring"
   ],
   "why": "typed2 right",
   "py": {
@@ -809,16 +797,16 @@
   }
  },
  {
-  "id": "q732",
+  "id": "q726",
   "resp": [
-   "-gram",
+   "measurement",
    "pain"
   ],
   "why": "typed2 half",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3).",
+   "ar": "المعنى في السلايد: instrument for measuring. -metry = measurement (L5·s3)؛ -meter = instrument for measuring (L5·s3). نفس الجزء في: spirometer (L5·s3)، optometry (L5·s3).",
    "credit": 1,
    "max": 2,
    "notes": [
@@ -826,13 +814,13 @@
      "blank": 2,
      "ok": false,
      "code": "E5",
-     "ar": "المعنى في السلايد: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small. نفس الجزء في: ventricle (L5·s4)، sonogram (L5·s3)."
+     "ar": "المعنى في السلايد: instrument for measuring. -metry = measurement (L5·s3)؛ -meter = instrument for measuring (L5·s3). نفس الجزء في: spirometer (L5·s3)، optometry (L5·s3)."
     }
    ]
   }
  },
  {
-  "id": "q732",
+  "id": "q726",
   "resp": [
    "",
    ""
@@ -841,7 +829,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small.",
+   "ar": "الإجابة: measurement. -metry = measurement (L5·s3)؛ -meter = instrument for measuring (L5·s3).",
    "credit": 0,
    "max": 2,
    "notes": [
@@ -849,24 +837,137 @@
      "blank": 1,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: -gram. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: measurement. -metry = measurement (L5·s3)؛ -meter = instrument for measuring (L5·s3)."
     },
     {
      "blank": 2,
      "ok": false,
      "code": "E6",
-     "ar": "الإجابة: a record of data. -gram = a record of data (L5·s3)؛ الباقي (-cle, -ule, -ula) = small."
+     "ar": "الإجابة: instrument for measuring. -metry = measurement (L5·s3)؛ -meter = instrument for measuring (L5·s3)."
     }
    ]
   }
  },
  {
-  "id": "q559",
+  "id": "q1215",
   "resp": [
    "",
-   "lip=fat",
-   "oma=tumor",
-   "Fatty tumor"
+   "cerebr=cerebrum",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the brain and spinal cord"
+  ],
+  "why": "analyze right",
+  "py": {
+   "ok": true,
+   "code": null,
+   "ar": "صح",
+   "credit": 5,
+   "max": 5,
+   "firstWrong": null,
+   "notes": []
+  }
+ },
+ {
+  "id": "q1215",
+  "resp": [
+   "",
+   "cerebr=pain",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the brain and spinal cord"
+  ],
+  "why": "analyze wrong meaning",
+  "py": {
+   "ok": false,
+   "code": "E5",
+   "ar": "Root: المعنى في السلايد: cerebrum. التحليل زي السلايد: Cerebrospinal = cerebr (cerebrum) + spin + al (pertaining to) → Pertaining to the brain and spinal cord (L8·s7) نفس الجزء في: skeletal (L5·s8).",
+   "credit": 4,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E5",
+     "ar": "Root: المعنى في السلايد: cerebrum. التحليل زي السلايد: Cerebrospinal = cerebr (cerebrum) + spin + al (pertaining to) → Pertaining to the brain and spinal cord (L8·s7) نفس الجزء في: skeletal (L5·s8)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "q1215",
+  "resp": [
+   "",
+   "xyz=cerebrum",
+   "spin=",
+   "al=pertaining to",
+   "Pertaining to the brain and spinal cord"
+  ],
+  "why": "analyze wrong part",
+  "py": {
+   "ok": false,
+   "code": "E2",
+   "ar": "Root: التقسيم زي السلايد — cerebr = cerebrum",
+   "credit": 4,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E2",
+     "ar": "Root: التقسيم زي السلايد — cerebr = cerebrum"
+    }
+   ]
+  }
+ },
+ {
+  "id": "q1215",
+  "resp": [
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "why": "analyze empty",
+  "py": {
+   "ok": false,
+   "code": "E6",
+   "ar": "Root: التقسيم زي السلايد — cerebr = cerebrum",
+   "credit": 1,
+   "max": 5,
+   "firstWrong": "Root",
+   "notes": [
+    {
+     "field": "Root",
+     "code": "E6",
+     "ar": "Root: التقسيم زي السلايد — cerebr = cerebrum"
+    },
+    {
+     "field": "Root",
+     "code": "E6",
+     "ar": "Root: التقسيم زي السلايد — spin (meaning not on the slides — part only)"
+    },
+    {
+     "field": "Suffix",
+     "code": "E6",
+     "ar": "Suffix: التقسيم زي السلايد — al = pertaining to"
+    },
+    {
+     "field": "Medical meaning",
+     "code": "E6",
+     "ar": "Medical meaning زي السلايد: Pertaining to the brain and spinal cord"
+    }
+   ]
+  }
+ },
+ {
+  "id": "q716",
+  "resp": [
+   "",
+   "lapar=abdomen",
+   "scopy=examination",
+   "Examination of the abdomen through the abdominal wall"
   ],
   "why": "analyze right",
   "py": {
@@ -880,18 +981,18 @@
   }
  },
  {
-  "id": "q559",
+  "id": "q716",
   "resp": [
    "",
-   "lip=pain",
-   "oma=tumor",
-   "Fatty tumor"
+   "lapar=pain",
+   "scopy=examination",
+   "Examination of the abdomen through the abdominal wall"
   ],
   "why": "analyze wrong meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "Root: المعنى في السلايد: fat. التحليل زي السلايد: Lipoma = lip (fat) + oma (tumor) → Fatty tumor (L4·s14)",
+   "ar": "Root: المعنى في السلايد: abdomen. التحليل زي السلايد: Laparoscopy = lapar (abdomen) + scopy (examination) → Examination of the abdomen through the abdominal wall (L5·s3)",
    "credit": 3,
    "max": 4,
    "firstWrong": "Root",
@@ -899,24 +1000,24 @@
     {
      "field": "Root",
      "code": "E5",
-     "ar": "Root: المعنى في السلايد: fat. التحليل زي السلايد: Lipoma = lip (fat) + oma (tumor) → Fatty tumor (L4·s14)"
+     "ar": "Root: المعنى في السلايد: abdomen. التحليل زي السلايد: Laparoscopy = lapar (abdomen) + scopy (examination) → Examination of the abdomen through the abdominal wall (L5·s3)"
     }
    ]
   }
  },
  {
-  "id": "q559",
+  "id": "q716",
   "resp": [
    "",
-   "xyz=fat",
-   "oma=tumor",
-   "Fatty tumor"
+   "xyz=abdomen",
+   "scopy=examination",
+   "Examination of the abdomen through the abdominal wall"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Root: التقسيم زي السلايد — lip = fat",
+   "ar": "Root: التقسيم زي السلايد — lapar = abdomen",
    "credit": 3,
    "max": 4,
    "firstWrong": "Root",
@@ -924,13 +1025,13 @@
     {
      "field": "Root",
      "code": "E2",
-     "ar": "Root: التقسيم زي السلايد — lip = fat"
+     "ar": "Root: التقسيم زي السلايد — lapar = abdomen"
     }
    ]
   }
  },
  {
-  "id": "q559",
+  "id": "q716",
   "resp": [
    "",
    "",
@@ -941,7 +1042,7 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Root: التقسيم زي السلايد — lip = fat",
+   "ar": "Root: التقسيم زي السلايد — lapar = abdomen",
    "credit": 1,
    "max": 4,
    "firstWrong": "Root",
@@ -949,94 +1050,90 @@
     {
      "field": "Root",
      "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — lip = fat"
+     "ar": "Root: التقسيم زي السلايد — lapar = abdomen"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — oma = tumor"
+     "ar": "Suffix: التقسيم زي السلايد — scopy = examination"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Fatty tumor"
+     "ar": "Medical meaning زي السلايد: Examination of the abdomen through the abdominal wall"
     }
    ]
   }
  },
  {
-  "id": "q372",
+  "id": "q349",
   "resp": [
-   "hypo=under - below, abnormally low, decreased",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "cyan=blue",
+   "osis=condition of",
+   "Bluish discoloration of the skin due to lack of oxygen"
   ],
   "why": "analyze right",
   "py": {
    "ok": true,
    "code": null,
    "ar": "صح",
-   "credit": 4,
-   "max": 4,
+   "credit": 3,
+   "max": 3,
    "firstWrong": null,
    "notes": []
   }
  },
  {
-  "id": "q372",
+  "id": "q349",
   "resp": [
-   "hypo=pain",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "cyan=pain",
+   "osis=condition of",
+   "Bluish discoloration of the skin due to lack of oxygen"
   ],
   "why": "analyze wrong meaning",
   "py": {
    "ok": false,
    "code": "E5",
-   "ar": "Prefix: المعنى في السلايد: under - below, abnormally low, decreased. التحليل زي السلايد: Hyponatremia = hypo (under - below, abnormally low, decreased) + natr (sodium) + emia (blood condition) → Decrease of sodium in the blood (L3·s16) نفس الجزء في: hypoventilation (L4·s6).",
-   "credit": 3,
-   "max": 4,
+   "ar": "Prefix: المعنى في السلايد: blue. التحليل زي السلايد: Cyanosis = cyan (blue) + osis (condition of) → Bluish discoloration of the skin due to lack of oxygen (L3·s36) نفس الجزء في: neurosis (L4·s11).",
+   "credit": 2,
+   "max": 3,
    "firstWrong": "Prefix",
    "notes": [
     {
      "field": "Prefix",
      "code": "E5",
-     "ar": "Prefix: المعنى في السلايد: under - below, abnormally low, decreased. التحليل زي السلايد: Hyponatremia = hypo (under - below, abnormally low, decreased) + natr (sodium) + emia (blood condition) → Decrease of sodium in the blood (L3·s16) نفس الجزء في: hypoventilation (L4·s6)."
+     "ar": "Prefix: المعنى في السلايد: blue. التحليل زي السلايد: Cyanosis = cyan (blue) + osis (condition of) → Bluish discoloration of the skin due to lack of oxygen (L3·s36) نفس الجزء في: neurosis (L4·s11)."
     }
    ]
   }
  },
  {
-  "id": "q372",
+  "id": "q349",
   "resp": [
-   "xyz=under - below, abnormally low, decreased",
-   "natr=sodium",
-   "emia=blood condition",
-   "Decrease of sodium in the blood"
+   "xyz=blue",
+   "osis=condition of",
+   "Bluish discoloration of the skin due to lack of oxygen"
   ],
   "why": "analyze wrong part",
   "py": {
    "ok": false,
    "code": "E2",
-   "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased",
-   "credit": 3,
-   "max": 4,
+   "ar": "Prefix: التقسيم زي السلايد — cyan = blue",
+   "credit": 2,
+   "max": 3,
    "firstWrong": "Prefix",
    "notes": [
     {
      "field": "Prefix",
      "code": "E2",
-     "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased"
+     "ar": "Prefix: التقسيم زي السلايد — cyan = blue"
     }
    ]
   }
  },
  {
-  "id": "q372",
+  "id": "q349",
   "resp": [
-   "",
    "",
    "",
    ""
@@ -1045,139 +1142,25 @@
   "py": {
    "ok": false,
    "code": "E6",
-   "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased",
+   "ar": "Prefix: التقسيم زي السلايد — cyan = blue",
    "credit": 0,
-   "max": 4,
+   "max": 3,
    "firstWrong": "Prefix",
    "notes": [
     {
      "field": "Prefix",
      "code": "E6",
-     "ar": "Prefix: التقسيم زي السلايد — hypo = under - below, abnormally low, decreased"
-    },
-    {
-     "field": "Root",
-     "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — natr = sodium"
+     "ar": "Prefix: التقسيم زي السلايد — cyan = blue"
     },
     {
      "field": "Suffix",
      "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — emia = blood condition"
+     "ar": "Suffix: التقسيم زي السلايد — osis = condition of"
     },
     {
      "field": "Medical meaning",
      "code": "E6",
-     "ar": "Medical meaning زي السلايد: Decrease of sodium in the blood"
-    }
-   ]
-  }
- },
- {
-  "id": "q374",
-  "resp": [
-   "dextro=right",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
-  ],
-  "why": "analyze right",
-  "py": {
-   "ok": true,
-   "code": null,
-   "ar": "صح",
-   "credit": 4,
-   "max": 4,
-   "firstWrong": null,
-   "notes": []
-  }
- },
- {
-  "id": "q374",
-  "resp": [
-   "dextro=pain",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
-  ],
-  "why": "analyze wrong meaning",
-  "py": {
-   "ok": false,
-   "code": "E5",
-   "ar": "Prefix: المعنى في السلايد: right. التحليل زي السلايد: Dextrocardia = dextro (right) + card (heart) + ia (condition of) → Location of the heart in the right side of the chest (L3·s40) نفس الجزء في: insomnia (L4·s11).",
-   "credit": 3,
-   "max": 4,
-   "firstWrong": "Prefix",
-   "notes": [
-    {
-     "field": "Prefix",
-     "code": "E5",
-     "ar": "Prefix: المعنى في السلايد: right. التحليل زي السلايد: Dextrocardia = dextro (right) + card (heart) + ia (condition of) → Location of the heart in the right side of the chest (L3·s40) نفس الجزء في: insomnia (L4·s11)."
-    }
-   ]
-  }
- },
- {
-  "id": "q374",
-  "resp": [
-   "xyz=right",
-   "card=heart",
-   "ia=condition of",
-   "Location of the heart in the right side of the chest"
-  ],
-  "why": "analyze wrong part",
-  "py": {
-   "ok": false,
-   "code": "E2",
-   "ar": "Prefix: التقسيم زي السلايد — dextro = right",
-   "credit": 3,
-   "max": 4,
-   "firstWrong": "Prefix",
-   "notes": [
-    {
-     "field": "Prefix",
-     "code": "E2",
-     "ar": "Prefix: التقسيم زي السلايد — dextro = right"
-    }
-   ]
-  }
- },
- {
-  "id": "q374",
-  "resp": [
-   "",
-   "",
-   "",
-   ""
-  ],
-  "why": "analyze empty",
-  "py": {
-   "ok": false,
-   "code": "E6",
-   "ar": "Prefix: التقسيم زي السلايد — dextro = right",
-   "credit": 0,
-   "max": 4,
-   "firstWrong": "Prefix",
-   "notes": [
-    {
-     "field": "Prefix",
-     "code": "E6",
-     "ar": "Prefix: التقسيم زي السلايد — dextro = right"
-    },
-    {
-     "field": "Root",
-     "code": "E6",
-     "ar": "Root: التقسيم زي السلايد — card = heart"
-    },
-    {
-     "field": "Suffix",
-     "code": "E6",
-     "ar": "Suffix: التقسيم زي السلايد — ia = condition of"
-    },
-    {
-     "field": "Medical meaning",
-     "code": "E6",
-     "ar": "Medical meaning زي السلايد: Location of the heart in the right side of the chest"
+     "ar": "Medical meaning زي السلايد: Bluish discoloration of the skin due to lack of oxygen"
     }
    ]
   }

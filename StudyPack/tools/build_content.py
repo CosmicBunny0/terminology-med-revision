@@ -6,7 +6,7 @@ Run:  python -I StudyPack/tools/build_content.py   then   python -I StudyPack/to
 Question bank (Stage 3b): every question is slide-grounded (rules R0–R8 in CLAUDE.md / HANDOFF.md) and carries
 difficulty (easy|medium|hard|max), skill, score (1–100, computed below) and evidence [{file, page, quote}].
 """
-import json, os, re, random, sys, datetime, unicodedata
+import json, os, re, random, sys, datetime, unicodedata, types, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,11 +22,11 @@ NPAGES = {s["lec"]: s["pages"] for s in D.META["sources"]}
 
 def pages(src):
     """'L3 p4, p7–9' -> '4, 7–9'"""
-    return re.sub(r"L\d p|p", "", src).strip()
+    return re.sub(r"L\d+ p|p", "", src).strip()
 
 
 def lec_of(src):
-    return int(re.match(r"L(\d)", src).group(1))
+    return int(re.match(r"L(\d+)", src).group(1))
 
 
 # =====================================================================================
@@ -48,10 +48,10 @@ def gnorm(s):
     return s.strip().rstrip(".")
 
 
-def _corpus():
+def _corpus(extra=""):
     txt = open(os.path.join(CONTENT_DIR, "slide-transcription.md"), encoding="utf-8").read()
     layer = json.load(open(os.path.join(CONTENT_DIR, "slide-text-layer.json"), encoding="utf-8"))
-    c = gnorm(txt + "\n" + "\n".join(layer.values()))
+    c = gnorm(txt + "\n" + "\n".join(layer.values()) + extra)
     fixed = c
     for a, b in SILENT:
         fixed = fixed.replace(a, b)
@@ -60,6 +60,23 @@ def _corpus():
 
 
 CORPUS = _corpus()
+# the lectures whose questions are frozen byte-identical (content/frozen_ids.json "locked")
+FROZEN = json.load(open(os.path.join(CONTENT_DIR, "frozen_ids.json"), encoding="utf-8"))
+LOCKED = set(FROZEN["locked"])
+NEW_LECS = sorted(l["lec"] for l in D.META["lectures"] if l["lec"] not in LOCKED)
+_CORPUS_OF = {}
+
+
+def corpus_for(lec):
+    """slide text a lecture's items may be grounded in: locked lectures see only the L1–L5 corpus (so they never change);
+    a new lecture sees it plus content/transcripts/L06.md … up to its own lecture (so a later lecture never changes it)."""
+    if lec in LOCKED:
+        return CORPUS
+    if lec not in _CORPUS_OF:
+        extra = "".join("\n" + open(os.path.join(CONTENT_DIR, "transcripts", f"L{l:02d}.md"), encoding="utf-8").read()
+                        for l in NEW_LECS if l <= lec)
+        _CORPUS_OF[lec] = _corpus(extra)
+    return _CORPUS_OF[lec]
 
 
 def grounded(s):
@@ -89,12 +106,14 @@ def grounded_pieces(s):
 # meta / concepts / rules / pronunciation / plurals / sections / analysis
 # =====================================================================================
 M = D.META
+LEC_NS = [s["lec"] for s in M["sources"] if s["lec"]]
+LEC_RANGE = f"L{min(LEC_NS)}–L{max(LEC_NS)}"   # "L1–L12"; grows with meta.lectures
 meta = {
     "course": M["course"], "exam": M["exam"],
     "lectures": [{"n": s["lec"], "title": next(l["title"] for l in M["lectures"] if l["lec"] == s["lec"]),
                   "doctor": s["by"], "file": s["file"], "pages": s["pages"]} for s in M["sources"] if s["lec"]],
     "generated": datetime.date.today().isoformat(),
-    "title": M["title"], "credit": M["credit"], "disclaimer": M["disclaimer"], "colors": M["colors"],
+    "title": f"Medical Terminology {LEC_RANGE} Study Pack", "credit": M["credit"], "disclaimer": M["disclaimer"], "colors": M["colors"],
     "trainingSheet": next(s for s in M["sources"] if s["lec"] == 0),
     "slideTypos": [{"where": t[0], "slide": t[1], "correct": t[2], "how": t[3]} for t in D.SLIDE_TYPOS],
     "excluded": D.EXCLUDED,
@@ -167,7 +186,11 @@ ROW_PAGES = {
     "dis": [19, 19, 19, 19, 20, 20, 20, 20], "num": [25, 25, 25, 26, 26, 26, 29, 29, 29, 30, 30, 30, 30], "numchart": [23] * 10,
     "size": [32, 32, 32, 32, 33, 33, 33, 34, 34, 34, 35, 35], "color": [36, 36, 36, 36, 37, 37, 37, 37], "dir": [38, 38, 38, 39, 39, 41, 41],
     "pos": [40] * 4, "tpos": [4] * 4, "pdis": [5] * 6, "deg": [6] * 5, "neg": [7] * 4, "anti": [8], "spec": [10] * 6, "cond": [11] * 5,
-    "sdis": [13] * 6 + [14] * 6, "diag": [3] * 7, "small": [4] * 4, "surg": [5] * 6 + [6] * 4, "adj": [8] * 11}
+    "sdis": [13] * 6 + [14] * 6, "diag": [3] * 7, "small": [4] * 4, "surg": [5] * 6 + [6] * 4, "adj": [8] * 11,
+    "l8cell": [3] * 9, "l8nerv": [5] * 6 + [6] * 4 + [7] * 5, "l8nsuf": [8] * 7, "l8endo": [10] * 9,
+    "l9eye": [3] * 3, "l9esuf": [3] * 2, "l9tear": [4] * 3, "l9struct": [5] * 6 + [6] * 6, "l9lung": [10] * 4, "l9resp": [11] * 7, "l9pnea": [12],
+    "l10lymph": [5] * 6, "l10blood": [8] * 4 + [9] * 3, "l10bsuf": [10] * 4,
+    "l11heart": [3] * 4 + [4] * 5, "l12skin": [7] * 4 + [9] * 4 + [11] * 3}
 # exact slide text where the row data differs from the slide (slide spellings / silent English fixes)
 QUOTE_OVERRIDE = {
     "hydr/o": "hydr/o | water, fluid | dehydrate | to loss water",
@@ -183,6 +206,10 @@ QUOTE_OVERRIDE = {
     "-oma": "-Oma | Tumor | Lipoma (lip = fat, oma = tumor) | Fatty tumor",
     "-pathy": "-Pathy | Any disease of | Neuropathy (neuro = nerve, pathy = disease) | Any disease of the nervous system",
     "-ive": "suffixes that mean “pertaining to”: -ive | Effective | Pertaining to having and intended effect",
+    "myx": "Myx or Muco | Mucus or mucus membrane | Myxoma | Tumor of mucus tissue",
+    "parathyr/o": "Parathyr/o, Parathyroid /o | Parathyroid Gland | Parathyrotropic | Acting on the parathyroid gland",
+    "arter": "Arter/arteri/o | Artery | Arteriorrhexis | Rupture of an artery",
+    "caus/o": "Caus/o | Burn, burning | Causalgia | Buring sensation in skin and muscles due to nerve damage",
 }
 TITLE_QUOTE = {"cond": "Suffix that mean “condition of”", "small": "suffixes that mean “small”"}
 
@@ -221,6 +248,18 @@ for s in D.SECTIONS:
     if s.get("note"): sec["note"] = s["note"]
     sections.append(sec)
 
+# specialty tables (L06 onward): one row = specialty | scope of practice | specialist, exactly as printed
+specialties = [{"id": f"l{s['lec']}sp:{s['specialty']}", "lec": s["lec"], "slide": str(s["page"]), "specialty": s["specialty"],
+                "names": s["names"], "scope": s["scope"], "specialist": s["specialist"], "people": s["people"],
+                "quote": f"{s['specialty']} | {s['scope']} | {s['specialist']}"} for s in D.SPECIALTIES]
+
+# glossary tables (L07 onward): term | meaning (+ example / medical term), exactly as printed. A dotted abbreviation is also
+# accepted without its dots (b.i.d. = bid); the slide form stays the shown answer.
+glossary = [{"id": f"l{g['lec']}gl:{g['table']}:{g['term']}", "lec": g["lec"], "slide": str(g["page"]), "table": g["table"], "term": g["term"],
+             "accept": list(dict.fromkeys([g["term"]] + g["accept"] + ([g["term"].replace(".", "")] if "." in g["term"] else []))),
+             "meaning": g["meaning"], "example": g["example"], "medical": g["medical"],
+             "quote": " | ".join(x for x in (g["term"], g["meaning"], g["example"], g["medical"]) if x)} for g in D.GLOSSARY]
+
 A = D.A
 EXTRA_ANALYSIS = [
     A("Antenatal", 4, "L4 p4", [["p", "ante", "before", "table"], ["r", "nat", "birth", "def"], ["s", "al", "pertaining to", "table"]], "Before birth"),
@@ -251,12 +290,22 @@ ANALYSIS_QUOTE = {
 # colour splits shown on the slides (slide-transcription.md, "Colour splits"): term -> (lec, page, split)
 COLOUR = {}
 for line in open(os.path.join(CONTENT_DIR, "slide-transcription.md"), encoding="utf-8").read().split("## Colour splits", 1)[1].splitlines()[1:]:
-    m = re.match(r"L(\d) p(\d+): (.*)", line.strip())
+    m = re.match(r"L(\d+) p(\d+): (.*)", line.strip())
     if not m: continue
     for item in m[3].split(" · "):
         sp = re.sub(r"\s*\(.*\)$", "", item).strip()
         COLOUR[sp.replace("|", "").lower()] = (int(m[1]), int(m[2]), sp)
 COLOUR["diarrhea"] = (4, 14, "Diarr|rhea")  # slide word is printed "Diarrrhea"
+# L8+: the same "## Colour splits" section in each lecture transcript (only new terms are added; L1–L5 entries stay as above)
+for f in sorted(glob.glob(os.path.join(CONTENT_DIR, "transcripts", "L*.md"))):
+    t = open(f, encoding="utf-8").read()
+    if "## Colour splits" not in t: continue
+    for line in t.split("## Colour splits", 1)[1].split("\n## ", 1)[0].splitlines()[1:]:
+        m = re.match(r"L(\d+) p(\d+): (.*)", line.strip())
+        if not m: continue
+        for item in m[3].split(" · "):
+            sp = re.sub(r"\s*\(.*\)$", "", item).strip()
+            COLOUR.setdefault(sp.replace("|", "").lower(), (int(m[1]), int(m[2]), sp))
 
 analysis = []
 for a in D.ANALYSIS + EXTRA_ANALYSIS:
@@ -880,6 +929,7 @@ def M9(p):
 
 
 # ---------------- max: synonym pairs and odd-one-out ----------------
+# keyed by lecture 3/4/5 on purpose: X5/X6/X3 belong to the pre-bank.py generator and nothing calls them now
 SYN_PAIRS = {3: [("mon/o", "uni"), ("di", "bi"), ("levo", "sinistro/o"), ("dia", "per"), ("per", "trans"), ("macro", "mega"), ("xanth/o", "icter/")],
              4: [("-algia", "-dynia"), ("un-", "a-"), ("in-", "un-"), ("pre-", "pro-"), ("-iatrics", "-iatry"), ("-ist", "-iatrist")],
              5: [("-cle", "-ole"), ("-ula", "-ule"), ("-ac", "-ic"), ("-al", "-ous"), ("-form", "-oid")]}
@@ -954,11 +1004,47 @@ def CQ(c):
 # generate: Stage 3b exam-grade bank (tools/bank.py — pattern library P1–P14, documented score weights)
 # =====================================================================================
 import bank
-Q = bank.build(sys.modules[__name__])
+_G = globals()
+VIEW = ("ROWS", "analysis", "LOOK", "DEF_WORDS", "plurals", "RULE_EX", "CORPUS", "D", "SEED", "specialties", "glossary")
+
+
+def bank_for(lecs, seed, corpus):
+    """bank.build on a view of the data that holds only these lectures (bank.build and the helpers here read these
+    module globals at call time). The locked lectures are built exactly as before; each new lecture gets its own seed,
+    so adding a lecture never changes the questions of another one."""
+    saved = {k: _G[k] for k in VIEW}
+    rows = [r for r in ROWS if r["lec"] in lecs]
+    dw = {}
+    for r in rows:
+        if r["word"] and r["def1"]:
+            dw.setdefault(gnorm(r["def1"]), set()).add(r["word"])
+    _G.update(specialties=[s for s in specialties if s["lec"] in lecs], glossary=[g for g in glossary if g["lec"] in lecs], ROWS=rows, analysis=[a for a in analysis if a["lec"] in lecs], LOOK=[g for g in LOOK if all(r["lec"] in lecs for r in g)],
+              DEF_WORDS=dw, plurals=[p for p in plurals if p["lec"] in lecs], RULE_EX=[x for x in RULE_EX if term_lec(x[0]) in lecs],
+              CORPUS=corpus, D=types.SimpleNamespace(**{**vars(D), "CONCEPT_Q": [c for c in D.CONCEPT_Q if c["lec"] in lecs]}), SEED=seed)
+    try:
+        return bank.build(sys.modules[__name__])
+    finally:
+        _G.update(saved)
+
+
+# pass 1: the locked lectures (L1–L5), unchanged.  pass 2: each new lecture on its own, appended after them; a question
+# keeps its frozen id when its fingerprint matches, otherwise it gets the next never-used number.
+Q = bank_for(LOCKED, SEED, CORPUS)
+seen = {(q["kind"], gnorm(q["q"])) for q in Q}
+fp_id = {v["fp"]: k for k, v in FROZEN["ids"].items()}
+next_id = max(int(k[1:]) for k in FROZEN["ids"]) + 1
+for lec in NEW_LECS:
+    for q in bank_for({lec}, SEED + lec, corpus_for(lec)):   # comes sorted by (difficulty, score, tie)
+        if (q["kind"], gnorm(q["q"])) in seen:   # same question as an earlier lecture's: keep the earlier one
+            continue
+        seen.add((q["kind"], gnorm(q["q"])))
+        q["id"] = fp_id.get(bank.qfp(q)) or f"q{next_id:03d}"
+        next_id += q["id"] == f"q{next_id:03d}"
+        Q.append(q)
 
 content = {"meta": meta, "concepts": concepts, "rules_intro": rules_intro, "rules": rules, "pronunciation": pronunciation,
            "plurals": plurals, "sections": sections, "analysis": analysis, "lookalikes": lookalikes,
-           "spellingTraps": spellingTraps, "questions": Q,
+           "spellingTraps": spellingTraps, "specialties": specialties, "glossary": glossary, "glossaryTables": D.GL_TABLES, "questions": Q,
            "bank": {"levels": bank.LEVELS, "band": bank.FLOOR, "seed": SEED, "scoreDoc": bank.__doc__.split("Score 1–100", 1)[1].strip(),
                     "mix": {"easy": 20, "medium": 35, "hard": 30, "max": 15},
                     "lectureWeights": {"1": 8, "2": 12, "3": 40, "4": 22, "5": 18}}}

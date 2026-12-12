@@ -1,5 +1,5 @@
 // Builds the A4 study-pack PDF from StudyPack/content/content.json.
-// Run: node StudyPack/pdf/build_pdf.js   → pdf/print.html + pdf/MedTerm-L1-L5-Study-Pack.pdf
+// Run: node StudyPack/pdf/build_pdf.js   → pdf/print.html + pdf/MedTerm-Study-Pack.pdf
 // Uses the Playwright Chromium already installed in StudyPack/qa (no extra dependency).
 const fs = require("fs");
 const path = require("path");
@@ -10,12 +10,15 @@ const C = JSON.parse(fs.readFileSync(path.join(here, "..", "content", "content.j
 const M = C.meta;
 const OUT_HTML = path.join(here, "print.html");
 const SITE_URL = process.env.SITE_URL || "https://terminology-med-revision.vercel.app";
-const OUT_PDF = path.join(here, "MedTerm-L1-L5-Study-Pack.pdf");
+const OUT_PDF = path.join(here, "MedTerm-Study-Pack.pdf");   // stable name: no lecture range
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ar = s => s ? `<p class="ar" lang="ar" dir="rtl">${esc(s)}</p>` : "";
 const EXTRA_AR = `<span class="xtra">(زيادة للفهم)</span>`;
 const ref = (lec, slide) => `<span class="ref">${lec ? `L${lec} ` : ""}p${esc(slide)}</span>`;
+/* answer-key alternatives; L6+ drop case-only repeats of an earlier answer (L1–L5 pages stay as printed) */
+const alsoAccepted = q => q.lec < 6 ? q.answer.slice(1)
+  : q.answer.filter((a, i) => i > 0 && !q.answer.slice(0, i).some(b => b.toLowerCase() === a.toLowerCase()));
 
 // word part with the slide colour code; "/o" combining vowel in amber (same rule as the site)
 function partHTML(p, kind) {
@@ -37,12 +40,14 @@ const lecTitle = l => M.lectures.find(x => x.n === l);
 /* ---------- cover ---------- */
 const sample = C.analysis.find(a => ["prefix", "root", "vowel", "suffix"].every(t => a.parts.some(p => p.type === t))) || C.analysis[0];
 const ex = M.exam, g = ex.grading;
+// lecture range from meta.lectures ("1", "12"): cover, contents and footer grow with a new lecture
+const LEC_NS = M.lectures.map(l => l.n), LEC_LO = Math.min(...LEC_NS), LEC_HI = Math.max(...LEC_NS);
 const cover = `
 <section class="cover">
   <div class="kicker">${esc(M.course)}</div>
-  <h1>Medical Terminology<br><span>Lectures 1–5 study pack</span></h1>
+  <h1>Medical Terminology<br><span>Lectures ${LEC_LO}–${LEC_HI} study pack</span></h1>
   <div class="exam">
-    <div><b>${esc(ex.name)}</b> · ${esc(ex.day)} 25 October 2026 · written · covers ${esc(ex.covers)}</div>
+    <div><b>${esc(ex.name)}</b> · written</div>
     <div class="muted">Grading (L1 p8): class activity / periodicals ${g.class_activity_periodicals} (mid-term / quiz ${g.midterm_quiz} + research ${g.research}) · final written ${g.final_written}</div>
     <div class="muted">Written exam → spelling, word-structure analysis and meanings matter most.</div>
   </div>
@@ -56,7 +61,7 @@ const cover = `
   </div>
   <ol class="toc">
     <li><b>Foundations</b> — L1 & L2: definitions, word parts, rules, pronunciation, plurals</li>
-    <li><b>Word-part tables</b> — L3 roots & prefixes · L4 prefixes & suffixes · L5 suffixes</li>
+    <li><b>Word-part tables</b> — L3 roots & prefixes · L4 prefixes & suffixes · L5 suffixes${LEC_HI > 5 ? ` · L6–L${LEC_HI} word parts & term tables` : ""}</li>
     <li><b>Term analysis</b> — ${C.analysis.length} terms split into parts</li>
     <li><b>Look-alikes</b> — ${C.lookalikes.length} groups that are easy to mix up</li>
     <li><b>Spelling traps</b> — ${C.spellingTraps.length} words to write correctly</li>
@@ -119,12 +124,34 @@ ${s.rows.map(r => `<tr><td>${partHTML(r.part, s.kind)}${r.alts.length ? `<div cl
 </tbody></table>`;
 }
 const lecConcepts = l => byLec(C.concepts, l).filter(c => !["numchart", "anti"].includes(c.id));
+// lectures that have word-part tables, specialty tables (L06+) or glossary tables (L07+)
+const GLOSS = C.glossary || [];
+const TABLE_LECS = M.lectures.map(l => l.n).filter(l => byLec(C.sections, l).length || byLec(C.specialties, l).length || byLec(GLOSS, l).length);
+const GL_COLS = { disease: ["Term", "Meaning"], abbrev: ["Abbreviation", "Meaning", "Example"], idiom: ["Idiom", "Meaning", "Medical term", "Example"] };
+function glossaryTables(list) {
+  return Object.keys(C.glossaryTables).map(t => {
+    const rows = list.filter(g => g.table === t), base = GL_COLS[t] ? t : "disease";   // later Term | Meaning tables look like "disease"
+    if (!rows.length) return "";
+    const a = rows[0].slide, b = rows[rows.length - 1].slide;
+    return `<h4 class="tt">${esc(C.glossaryTables[t])} ${ref(rows[0].lec, a === b ? a : `${a}–${b}`)}</h4>
+<table class="t"><thead><tr>${GL_COLS[base].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>
+${rows.map(g => `<tr><td><b>${esc(g.term)}</b>${t !== "abbrev" ? " " + ref(g.lec, g.slide) : ""}</td><td>${esc(g.meaning)}</td>${t === "idiom" ? `<td><b>${esc(g.medical || "—")}</b></td>` : ""}${base !== "disease" ? `<td class="exm">${esc(g.example)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  }).join("");
+}
+function specialtyTable(list) {
+  if (!list.length) return "";
+  return `<h4 class="tt">Physicians' specialty ${ref(list[0].lec, `${list[0].slide}–${list[list.length - 1].slide}`)}</h4>
+<table class="t"><thead><tr><th>Specialty</th><th>Scope of practice</th><th>Specialist</th></tr></thead><tbody>
+${list.map(s => `<tr><td><b>${esc(s.specialty)}</b> ${ref(s.lec, s.slide)}</td><td>${esc(s.scope)}</td><td><b>${esc(s.specialist)}</b></td></tr>`).join("")}</tbody></table>`;
+}
 const tables = `
-<section class="part-open"><div class="pn">2</div><h2>Word-part tables <span>L3 · L4 · L5</span></h2></section>
-${[3, 4, 5].map(l => `
+<section class="part-open"><div class="pn">2</div><h2>Word-part tables <span>${TABLE_LECS.map(l => "L" + l).join(" · ")}</span></h2></section>
+${TABLE_LECS.map(l => `
 <h3 class="lec">Lecture ${l} — ${esc(lecTitle(l).title)}</h3>
 ${lecConcepts(l).length ? `<div class="concepts">${lecConcepts(l).map(concept).join("")}</div>` : ""}
-${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}`).join("")}`;
+${byLec(C.sections, l).map(s => s.id === "anti" ? `${sectionTable(s)}${concept(C.concepts.find(c => c.id === "anti"))}` : sectionTable(s)).join("")}
+${specialtyTable(byLec(C.specialties, l))}
+${glossaryTables(byLec(GLOSS, l))}`).join("")}`;
 
 /* ---------- part 3: analysis ---------- */
 const FROM = { slide: "", table: "", def: "", extra: "*" };
@@ -176,7 +203,7 @@ const test = `
 <div class="answers"><h4 class="tt">Answer key</h4><ol class="ak">
 ${QM.map(q => `<li value="${qnum.get(q.id)}"><b>${L[q.options.indexOf(q.answer)]}</b> ${esc(q.answer)}</li>`).join("")}
 ${QT.map(q => `<li value="${qnum.get(q.id)}"><b>${q.answer ? "True" : "False"}</b>${q.correction ? " — " + esc(q.correction) : ""}</li>`).join("")}
-${QS.map(q => `<li value="${qnum.get(q.id)}"><b>${esc(q.answer[0])}</b>${q.answer.length > 1 ? ` <span class="muted">(also accepted: ${q.answer.slice(1).map(esc).join(", ")})</span>` : ""}</li>`).join("")}
+${QS.map(q => { const alts = alsoAccepted(q); return `<li value="${qnum.get(q.id)}"><b>${esc(q.answer[0])}</b>${alts.length ? ` <span class="muted">(also accepted: ${alts.map(esc).join(", ")})</span>` : ""}</li>`; }).join("")}
 </ol></div>`;
 
 /* ---------- training sheet + appendix ---------- */
@@ -277,7 +304,7 @@ fs.writeFileSync(OUT_HTML, html);
   const missing = fonts.filter(f => !f[1]).map(f => f[0]);
   if (missing.length) { console.error("FONTS NOT LOADED (no network?):", missing.join(", ")); process.exitCode = 1; }
   const foot = `<div style="font:7.5px Arial,sans-serif;color:#55646F;width:100%;padding:0 13mm;display:flex;justify-content:space-between">
-    <span>Medical Terminology L1–L5 · ${esc(M.disclaimer)} · ${esc(SITE_URL.replace(/^https:\/\//, ""))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+    <span>Medical Terminology L${LEC_LO}–L${LEC_HI} · ${esc(M.disclaimer)} · ${esc(SITE_URL.replace(/^https:\/\//, ""))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
   await page.pdf({ path: OUT_PDF, format: "A4", printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
     headerTemplate: "<span></span>", footerTemplate: foot });
   await browser.close();

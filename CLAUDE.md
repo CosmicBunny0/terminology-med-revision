@@ -33,7 +33,7 @@ and LOOK at each image. Never conclude "not in the slides" from text extraction 
   "Polioencephalities" → Polioencephalitis · "Hemi thorax" → Hemithorax ·
   "Oligouria" → write "Oliguria (slide: Oligouria)" and accept both in quizzes ·
   "Defination", "combing vowel", "memberane" → fix silently.
-- "Medical idioms" appears in the course plan for L4, but no slide covers it. Do NOT invent content for it.
+- "Medical idioms" appears in the course plan for L4, but no L1–L5 slide covers it. Idioms are allowed ONLY as printed on L07 pages 10–21 (meaning, medical term, examples). Do NOT invent any other idiom content (the two idioms named only in the L07 p9 cover art are left out).
 - Never include: photos of people (doctors, students), the two condolence slides at the end of L4,
   decorative AI illustrations from the slides, or anything personal (my student ID, phone).
 - Credit the doctors as the source on the cover/footer. Add the line "Unofficial student summary — the
