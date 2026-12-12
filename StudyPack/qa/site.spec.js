@@ -255,7 +255,7 @@ test("practice: lengths 15/25/40/60; exact count, or a clear message when fewer 
   const pick = async (lec, n) => {
     await page.evaluate(() => { window.MT.PR.run = null; }); await page.click('.tab[data-tab="home"]'); await page.click('.tab[data-tab="practice"]');
     await page.click('button[data-mode="mixed"]');
-    for (const x of LECS) { const on = await page.getAttribute(`button.chip[data-lec="${x}"]`, "aria-pressed") === "true"; if (on !== (x === lec)) await page.click(`button.chip[data-lec="${x}"]`); }
+    for (const x of LECS) { const on = await page.getAttribute(`#v-practice button[data-lec="${x}"]`, "aria-pressed") === "true"; if (on !== (x === lec)) await page.click(`#v-practice button[data-lec="${x}"]`); }
     await page.click(`button[data-n="${n}"]`);
     await page.click('[data-a="start"]');
   };

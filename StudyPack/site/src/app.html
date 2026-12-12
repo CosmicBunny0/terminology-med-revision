@@ -111,14 +111,22 @@ main{padding-top:20px}
 .hero .gloss{font-size:1.05rem;color:var(--ink-2);max-width:36em}
 .count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 .count b{font-family:var(--display);font-size:1.6rem}
-.big3{display:grid;gap:10px;grid-template-columns:1fr}
-@media (min-width:560px){.big3{grid-template-columns:repeat(3,1fr)}}
-.big3 .btn{min-height:64px;font-size:1.05rem;justify-content:flex-start}
-.mastery{display:grid;gap:10px}
-.mrow{display:grid;grid-template-columns:2.4em 1fr 3em;gap:10px;align-items:center}
-.meter{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--ink);border-radius:99px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.95rem}
+.big3{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.big3 .btn{min-height:56px;font-size:1.02rem}
+.big3 .primary{grid-column:1 / -1}
+@media (min-width:560px){.big3{grid-template-columns:repeat(3,1fr)}.big3 .primary{grid-column:auto}}
+/* mastery: one tile per lecture, a root-green highlighter fill rising with the score */
+.mgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.mtile{position:relative;overflow:hidden;min-height:58px;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.mtile i{position:absolute;inset:0;background:var(--r-bg);transform-origin:bottom}
+.mtile b{position:relative;font:700 .95rem var(--display)}
+.mtile span{position:relative;font-size:.72rem;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.mtile.full{border-color:var(--r-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.92rem;margin-top:12px}
+details.how>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+details.how>summary::-webkit-details-marker{display:none}
+details.how>summary::before{content:"+";font-weight:800;width:1em}
+details.how[open]>summary::before{content:"–"}
 ol.how{margin:0;padding-left:1.3em}
 
 /* study */
@@ -605,29 +613,29 @@ function renderHome() {
   <div class="hero">
     <div class="word" aria-label="${esc(w.term)}">${termHTML(w.parts)}</div>
     <p class="gloss">${w.parts.filter(p => p.meaning).map(p => `<b class="hl k-${p.type}">${esc(p.text)}</b> ${esc(p.meaning)}`).join(" + ")} = <span>${esc(w.medical)}</span> ${ref(w.lec, w.slide)}</p>
+    <div class="legend" aria-label="Colour code"><span class="hl k-prefix part">prefix</span><span class="hl k-root part">root</span><span><span class="hl k-vowel part">vowel</span> <span class="small muted">combining</span></span><span class="hl k-suffix part">suffix</span></div>
   </div>
-  <div class="stack" style="margin-top:22px">
+  <div class="stack" style="margin-top:20px">
     <div class="big3">
       <button class="btn primary" data-act="cards">Flashcards</button>
       <button class="btn" data-act="quick">Quick quiz (10)</button>
       <button class="btn" data-act="spell">Spelling drill</button>
     </div>
     ${cont}
-    <div class="panel"><h3>Your mastery</h3><p class="small muted">From your flashcard boxes and quiz answers on this phone.</p>
-      <div class="mastery">${LECS.map(l => { const m = mastery(l); return `<div class="mrow"><b>L${l}</b><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m}" aria-label="Lecture ${l} mastery"><i style="width:${m}%"></i></div><span class="small">${m}%</span></div>`; }).join("")}</div>
+    <div class="panel"><h3>Your mastery</h3><p class="small muted">From your flashcards and quiz answers on this phone. Tap a lecture to study it.</p>
+      <div class="mgrid">${LECS.map(l => { const m = mastery(l); return `<button class="mtile${m === 100 ? " full" : ""}" data-study="${l}" aria-label="Lecture ${l}: ${m}% mastery. Open in Study"><i role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m}" aria-label="Lecture ${l} mastery" style="transform:scaleY(${m / 100})"></i><b>L${l}</b><span>${m}%</span></button>`; }).join("")}</div>
     </div>
-    <div class="panel"><h3>Colour code</h3>
-      <div class="legend" style="margin-top:8px"><span><span class="hl k-prefix part">prefix</span></span><span><span class="hl k-root part">root</span></span><span><span class="hl k-vowel part">vowel</span> (combining)</span><span><span class="hl k-suffix part">suffix</span></span></div>
-      <p class="small muted">Highlighter colours from the L4 slide “Color Code for Medical Terminology”. Amber for the combining vowel is our addition.</p>
-    </div>
-    <div class="panel"><h3>How to study</h3>
+    <details class="panel how"><summary>How to study</summary>
       <ol class="how"><li>Read one lecture in <b>Study</b> with meanings hidden, and tap to check yourself.</li>
       <li>Do that lecture's <b>Flashcards</b> until every card is “Got it”.</li>
       <li>Finish with a <b>Spelling drill</b>. The exam is written, so spelling counts.</li></ol>
-    </div>
+      <p class="small muted">Highlighter colours from the L4 slide “Color Code for Medical Terminology”. Amber for the combining vowel is our addition.</p>
+    </details>
     <p class="footer">${esc(DATA.meta.disclaimer)} ${esc(DATA.meta.credit)}</p>
   </div>`;
   v.onclick = e => {
+    const t = e.target.closest("[data-study]");
+    if (t) { ST.lec = +t.dataset.study; ST.sub = "lec"; store.set("studyLec", ST.lec); return go("study"); }
     const a = e.target.closest("[data-act]"); if (!a) return;
     const act = a.dataset.act;
     if (act === "cards") go("cards");
