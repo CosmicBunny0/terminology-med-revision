@@ -314,7 +314,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LECS = DATA.meta.lectures.map(l => l.n);
 const byNum = (a, b) => a - b;
-/* [1,2,3,4,5,7] -> "L1–L5, L7"; two neighbours stay a list ("L3, L4") */
+/* [1,2,3,4,5,7] -> lectures 1 to 5 as one en-dash range, then L7; two neighbours stay a list ("L3, L4") */
 function lecRange(ls) {
   const s = [...new Set(ls)].sort(byNum), out = [];
   for (let i = 0; i < s.length; i++) {
@@ -324,10 +324,10 @@ function lecRange(ls) {
   return out.join(", ");
 }
 const shortTitle = l => DATA.meta.lectures.find(x => x.n === l).title.replace(/\s*\([^)]*\)/g, "");   // "Roots + prefixes"; long ones are clamped in CSS
-/* presets: the term-work exam covered L1–L5; later lectures follow it */
+/* presets: the term-work exam covered lectures 1 to 5; later lectures follow it */
 const PRESETS = [["all", "All", LECS], ["early", lecRange(LECS.filter(l => l <= 5)), LECS.filter(l => l <= 5)], ["late", lecRange(LECS.filter(l => l > 5)), LECS.filter(l => l > 5)]];
 const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
-/* multi-select lecture grid: quick picks (All, L1–L5, L6–L12, Clear) over one tile per lecture; a tile tap toggles that lecture */
+/* multi-select lecture grid: quick picks (All, first five, the rest, Clear) over one tile per lecture; a tile tap toggles that lecture */
 function lecPicker(sel) {
   return `<div class="presets" role="group" aria-label="Quick picks">${PRESETS.map(([k, t, ls]) => `<button class="chip" data-preset="${k}" aria-pressed="${sameSet(ls, sel)}">${t}</button>`).join("")}<button class="chip" data-preset="clear" ${sel.length ? "" : "disabled"}>Clear</button></div>
     <div class="lgrid" role="group" aria-label="Lectures">${LECS.map(l => `<button class="tile" data-lec="${l}" aria-pressed="${sel.includes(l)}" aria-label="Lecture ${l}: ${esc(shortTitle(l))}">L${l}</button>`).join("")}</div>`;
@@ -349,6 +349,11 @@ const buzz = () => { if (navigator.vibrate && !reduceMotion()) try { navigator.v
 const ICON = { ok: '<path d="M4.5 10.5l3.5 3.5 7.5-8"/>', no: '<path d="M5.5 5.5l9 9m0-9l-9 9"/>', half: '<path d="M5 10h10"/>' };
 const verdict = (k, word) => `<div class="verdict"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><span>${word}</span></div>`;
 const tick = ok => `<svg class="tick ${ok ? "ok" : "no"}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${ok ? "right" : "wrong"}">${ICON[ok ? "ok" : "no"]}</svg>`;
+/* a view re-renders on every tap: put focus back on the same control so keyboard and screen-reader users keep their place */
+function refocus(v, b) {
+  const a = [...b.attributes].find(x => x.name.startsWith("data-")), n = a && $(`[${a.name}="${CSS.escape(a.value)}"]`, v);
+  if (n && !n.disabled) n.focus({ preventScroll: true });
+}
 const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
 const ref = (lec, slide) => `<span class="ref">L${lec} · slide ${esc(slide)}</span>`;
 const isAr = s => /[؀-ۿ]/.test(s || "");
@@ -771,7 +776,7 @@ function renderStudy() {
     if (b) {
       if (b.dataset.sub) ST.sub = b.dataset.sub;
       else { ST.lec = b.dataset.lec ? +b.dataset.lec : LECS[LECS.indexOf(ST.lec) + +b.dataset.step]; store.set("studyLec", ST.lec); }
-      renderStudy(); if (b.dataset.step) $(`#v-study [data-step="${b.dataset.step}"]`).focus(); return;
+      renderStudy(); refocus(v, b); return;
     }
     const m = e.target.closest(".recall .m"); if (m) m.classList.toggle("shown");
   };
@@ -921,7 +926,7 @@ function renderCards() {
     else if (b.dataset.a === "start") { store.set("fcCfg", cfg); return FC.begin(FC.deck().map(c => c.id), cfg.weak ? "My weak cards" : `${lecRange(cfg.lecs)} · ${cfg.kinds.length === KINDS.length ? "all cards" : cfg.kinds.join(", ")}`); }
     else if (b.dataset.a === "resume") return FC.resume();
     else return;
-    store.set("fcCfg", cfg); renderCards();
+    store.set("fcCfg", cfg); renderCards(); refocus(v, b);
   };
   $("#fcShuf").onchange = e => { cfg.shuffle = e.target.checked; store.set("fcCfg", cfg); };
 }
@@ -1241,7 +1246,7 @@ function renderPractice() {
     else if (b.dataset.n) cfg.n = +b.dataset.n;
     else if (b.dataset.a === "start") return PR.start(cfg);
     else return;
-    store.set("prCfg", cfg); renderPractice();
+    store.set("prCfg", cfg); renderPractice(); refocus(v, b);
   };
 }
 
@@ -1271,7 +1276,7 @@ function drawQR() { const q = $("#qr"); if (q && window.QRCode) { q.innerHTML = 
 
 const RENDER = { home: renderHome, study: renderStudy, cards: renderCards, practice: renderPractice, about: renderAbout };
 /* test hooks */
-window.MT = { meaningOfPart, makeQuiz, checkTyped, firstDiff, genPartQ, CARD, CARDS, overlap, QS, retryForm, FC, PR, store, BANK, QL, makeLevelQuiz, bidi };
+window.MT = { meaningOfPart, makeQuiz, checkTyped, firstDiff, genPartQ, CARD, CARDS, overlap, QS, retryForm, FC, PR, store, BANK, QL, makeLevelQuiz, bidi, lecRange };
 go(location.hash.slice(1) || "home");
 </script>
 </body>

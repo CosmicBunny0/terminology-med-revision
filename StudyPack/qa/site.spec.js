@@ -503,3 +503,183 @@ test("title and header show the lecture range from meta.lectures; PDF link is th
   expect(cur.equals(fs.readFileSync(path.join(site, "MedTerm_L1-L5_StudyPack.pdf"))), "legacy PDF copy differs").toBe(true);
   expect(cur.equals(fs.readFileSync(path.join(__dirname, "..", "pdf", "MedTerm-Study-Pack.pdf"))), "site PDF differs from pdf/").toBe(true);
 });
+
+/* ---------- 12-lecture pickers, motion, saved settings (feat/ui-refresh) ---------- */
+const MAXL = Math.max(...LECS);
+const pressedLecs = (page, v) => page.evaluate(v => [...document.querySelectorAll(`${v} .lgrid [aria-pressed="true"]`)].map(b => +b.dataset.lec), v);
+const startVisible = (page, sel) => page.evaluate(s => {
+  const b = document.querySelector(s).getBoundingClientRect(), bar = document.querySelector(".tabs").getBoundingClientRect();
+  return scrollY === 0 && b.top >= 0 && b.bottom <= bar.top;
+}, sel);
+async function answerFirstMcq(page, right) {
+  await page.evaluate(() => { let q; do { window.MT.PR.start({ mode: "easy", lecs: [1, 2, 3], n: 15 }); q = window.MT.PR.run.qs[0]; } while (q.kind !== "mcq"); });
+  const k = await page.evaluate(r => { const q = window.MT.PR.run.qs[0]; return q.options.findIndex(o => (o === q.key) === r); }, right);
+  await page.click(`.opt[data-o="${k}"]`);
+}
+
+test("lectures: numeric order and range labels (L1–L5, L7) in selections, summaries and quiz labels", async ({ page }) => {
+  expect(LECS, "these checks use L1–L12").toEqual(expect.arrayContaining([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));
+  const errs = watchErrors(page);
+  await page.goto(URL + "#practice");
+  expect(await page.evaluate(() => [[1, 2, 3, 4, 5, 7], [4, 3], [10, 2, 1, 11, 12], [9], []].map(window.MT.lecRange)))
+    .toEqual(["L1–L5, L7", "L3, L4", "L1, L2, L10–L12", "L9", ""]);
+  await page.click('#v-practice [data-preset="clear"]');
+  for (const l of [10, 2, 7, 1, 12, 3, 5, 4, 11]) await page.click(`#v-practice [data-lec="${l}"]`);
+  expect(await page.evaluate(() => window.MT.PR.cfg.lecs)).toEqual([1, 2, 3, 4, 5, 7, 10, 11, 12]);
+  expect(await pressedLecs(page, "#v-practice")).toEqual([1, 2, 3, 4, 5, 7, 10, 11, 12]);
+  await expect(page.locator("#v-practice .startbar .sum")).toContainText("L1–L5, L7, L10–L12");
+  await page.click('#v-practice [data-a="start"]');
+  await expect(page.locator("#v-practice .row .muted").first()).toContainText("L1–L5, L7, L10–L12");
+  await page.click('.tab[data-tab="cards"]');
+  await page.click('#v-cards [data-preset="clear"]');
+  for (const l of [11, 2, 1]) await page.click(`#v-cards [data-lec="${l}"]`);
+  expect(await page.evaluate(() => window.MT.FC.cfg.lecs)).toEqual([1, 2, 11]);
+  await page.click("#fcStart");
+  await expect(page.locator("#v-cards .row .muted").first()).toContainText("L1, L2, L11");
+  expect(errs, errs.join("\n")).toEqual([]);
+});
+
+test("quick picks select exactly their lectures; a tile tap toggles only that lecture", async ({ page }) => {
+  expectLecs();
+  await page.goto(URL + "#practice");
+  // fresh student: Practice starts on All, so "all except L7" is one tap
+  await page.click('#v-practice [data-lec="7"]');
+  expect(await pressedLecs(page, "#v-practice")).toEqual(LECS.filter(l => l !== 7));
+  const picks = [["all", LECS], ["early", LECS.filter(l => l <= 5)], ["late", LECS.filter(l => l > 5)], ["clear", []]];
+  for (const v of ["#v-practice", "#v-cards"]) {
+    await page.click(`.tab[data-tab="${v.slice(3)}"]`);
+    await expect(page.locator(`${v} .presets .chip`)).toHaveText(["All", "L1–L5", `L6–L${MAXL}`, "Clear"]);
+    for (const [k, want] of picks) {
+      await page.click(`${v} [data-preset="${k}"]`);
+      expect(await pressedLecs(page, v), `${v} ${k}`).toEqual(want);
+      if (k !== "clear") await expect(page.locator(`${v} [data-preset="${k}"]`)).toHaveAttribute("aria-pressed", "true");
+    }
+    await expect(page.locator(`${v} [data-preset="clear"]`)).toBeDisabled();
+    await expect(page.locator(`${v} [data-a="start"]`)).toBeDisabled();
+    await page.click(`${v} [data-preset="all"]`);
+    await page.click(`${v} [data-lec="3"]`); await page.click(`${v} [data-lec="3"]`);   // off, then on again
+    expect(await pressedLecs(page, v)).toEqual(LECS);
+    await page.click(`${v} [data-lec="7"]`);
+    expect(await pressedLecs(page, v)).toEqual(LECS.filter(l => l !== 7));
+    await expect(page.locator(`${v} [data-preset="all"]`)).toHaveAttribute("aria-pressed", "false");
+  }
+});
+
+test("360x740: Start visible without scrolling on both setup screens; L9-only practice in 4 taps", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(URL + "#home");
+  await page.click('.tab[data-tab="cards"]');
+  expect(await startVisible(page, "#fcStart"), "flashcards Start").toBe(true);
+  await page.click('.tab[data-tab="practice"]');                                   // tap 1
+  expect(await startVisible(page, '#v-practice [data-a="start"]'), "practice Start").toBe(true);
+  await page.click('#v-practice [data-preset="clear"]');                          // tap 2
+  await page.click('#v-practice [data-lec="9"]');                                 // tap 3
+  expect(await startVisible(page, '#v-practice [data-a="start"]'), "Start after picking L9").toBe(true);
+  await page.click('#v-practice [data-a="start"]');                               // tap 4
+  expect(await page.evaluate(() => [window.MT.PR.cfg.lecs, window.MT.PR.run.qs.every(q => q.lec === 9)])).toEqual([[9], true]);
+});
+
+test("a11y: labelled toggle tiles keep keyboard focus; Study prev/next; mastery tiles; verdict is an SVG icon + word", async ({ page }) => {
+  expectLecs();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(URL + "#practice");
+  await expect(page.locator("#v-practice .lgrid")).toHaveAttribute("aria-label", "Lectures");
+  await expect(page.locator("#v-practice .presets")).toHaveAttribute("aria-label", "Quick picks");
+  const t9 = page.locator('#v-practice [data-lec="9"]');
+  await expect(t9).toHaveAttribute("aria-label", /^Lecture 9: \S/);
+  await expect(t9).toHaveAttribute("aria-pressed", "true");
+  await t9.focus(); await page.keyboard.press("Space");
+  await expect(t9).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(":focus")).toHaveAttribute("data-lec", "9");          // focus survived the re-render
+  await page.keyboard.press("Enter");
+  await expect(t9).toHaveAttribute("aria-pressed", "true");
+  await page.click('.tab[data-tab="study"]');
+  await page.click('#v-study [data-lec="5"]');
+  await expect(page.locator('#v-study [data-lec="5"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('#v-study [data-step="-1"]')).toHaveAttribute("aria-label", "Previous lecture");
+  await page.focus('#v-study [data-step="1"]'); await page.keyboard.press("Enter");
+  await expect(page.locator("#v-study .lecnav b")).toHaveText("L6");
+  await expect(page.locator(":focus")).toHaveAttribute("data-step", "1");
+  await page.click(`#v-study [data-lec="${MAXL}"]`);
+  await expect(page.locator('#v-study [data-step="1"]')).toBeDisabled();
+  await page.click('.tab[data-tab="home"]');
+  await expect(page.locator('#v-home [data-study="4"]')).toHaveAttribute("aria-label", /^Lecture 4: \d+% mastery/);
+  await page.click('#v-home [data-study="4"]');
+  await expect(page.locator("#v-study .lecnav b")).toHaveText("L4");
+  await page.click('.tab[data-tab="practice"]');
+  await answerFirstMcq(page, false);
+  await expect(page.locator(".fb .verdict")).toHaveText("Not quite");
+  await expect(page.locator(".fb .verdict svg")).toHaveAttribute("aria-hidden", "true");
+  expect(await page.locator(".fb").textContent()).not.toMatch(/[✅❌◐✓✗]/u);
+});
+
+test("reduced motion: no animation or transition runs (and motion does run without it)", async ({ browser }) => {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const ctx = await browser.newContext({ reducedMotion, viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    const running = () => page.evaluate(() => document.getAnimations().length);
+    await page.goto(URL + "#home");
+    const home = await running();
+    if (reducedMotion === "no-preference") { expect(home, "Home entrance should animate").toBeGreaterThan(0); await ctx.close(); continue; }
+    expect(home, "Home").toBe(0);
+    await page.click('.tab[data-tab="cards"]'); await page.click("#fcStart");
+    await page.click("#flip");
+    expect(await running(), "flip / progress").toBe(0);
+    expect(await page.evaluate(() => [".flip-in", ".btn", ".prog i"].map(s => getComputedStyle(document.querySelector(s)).transitionDuration))).toEqual(["0s", "0s", "0s"]);
+    await page.click('.tab[data-tab="practice"]');
+    await answerFirstMcq(page, false);
+    expect(await running(), "answer feedback").toBe(0);
+    await ctx.close();
+  }
+});
+
+test("saved fcCfg, prCfg and studyLec still load and win over the new defaults", async ({ page }) => {
+  expectLecs();
+  await page.goto(URL + "#home");
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem("mt:fcCfg", JSON.stringify({ lecs: [3, 4, 5], kinds: ["prefix", "root", "suffix"], weak: false, dir: "m2p", shuffle: false }));
+    localStorage.setItem("mt:prCfg", JSON.stringify({ mode: "spell", lecs: [2, 10], n: 20 }));
+    localStorage.setItem("mt:studyLec", "3");
+  });
+  await page.reload();
+  await page.click('.tab[data-tab="study"]');
+  await expect(page.locator("#v-study .lecnav b")).toHaveText("L3");
+  await page.click('.tab[data-tab="cards"]');
+  expect(await pressedLecs(page, "#v-cards")).toEqual([3, 4, 5]);
+  expect(await page.$$eval('#v-cards [data-kind][aria-pressed="true"]', bs => bs.map(b => b.dataset.kind))).toEqual(["prefix", "root", "suffix"]);
+  await expect(page.locator('#v-cards [data-dir="m2p"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#fcShuf")).not.toBeChecked();
+  await expect(page.locator("#v-cards .startbar .sum")).toContainText("L3–L5");
+  await page.click('.tab[data-tab="practice"]');
+  expect(await pressedLecs(page, "#v-practice")).toEqual([2, 10]);
+  await expect(page.locator('#v-practice [data-mode="spell"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('#v-practice [data-n="25"]')).toHaveAttribute("aria-pressed", "true");   // old 20 maps up, as before
+  await expect(page.locator("#v-practice .startbar .sum")).toContainText("L2, L10");
+  // a fresh student gets the new defaults
+  await page.evaluate(() => localStorage.clear()); await page.reload();
+  await page.click('.tab[data-tab="study"]');
+  await expect(page.locator("#v-study .lecnav b")).toHaveText(`L${MAXL}`);
+  await page.click('.tab[data-tab="cards"]');
+  expect(await pressedLecs(page, "#v-cards")).toEqual(LECS.filter(l => l > 5));
+  await page.click('.tab[data-tab="practice"]');
+  expect(await pressedLecs(page, "#v-practice")).toEqual(LECS);
+});
+
+test("offline: no requests beyond fonts + QR script, and the site works with every request blocked", async ({ page }) => {
+  test.skip(!!process.env.BASE_URL, "file:// only");
+  const hosts = new Set(), errs = [];
+  await page.route(/^https?:/, r => { hosts.add(r.request().url().split("/")[2]); return r.abort(); });
+  page.on("pageerror", e => errs.push(String(e)));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(URL + "#home");
+  await page.click('.tab[data-tab="practice"]');
+  await page.click('#v-practice [data-preset="clear"]'); await page.click('#v-practice [data-lec="9"]'); await page.click('#v-practice [data-a="start"]');
+  await expect(page.locator("#qnum")).toBeVisible();
+  await page.click('.tab[data-tab="cards"]'); await page.click("#fcStart"); await page.click("#flip"); await page.click('[data-g="got"]');
+  await page.click('.tab[data-tab="study"]'); await page.click('#v-study [data-step="-1"]');
+  await page.click('.tab[data-tab="about"]');
+  await expect(page.locator("#qr")).toHaveText("QR needs internet");
+  expect([...hosts].filter(h => !["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"].includes(h)), "new hosts").toEqual([]);
+  expect(errs, errs.join("\n")).toEqual([]);
+});
