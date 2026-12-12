@@ -119,7 +119,7 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* 
 .startbar .btn{flex:none}
 @media (max-width:859px){.startbar{bottom:calc(var(--bar) + env(safe-area-inset-bottom))}.startbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:var(--bg)}} /* sits on the fixed tab bar; ::after hides the strip of page between them */
 @media (max-height:500px){.startbar{position:static}.startbar::after{display:none}} /* landscape or 200% zoom: a pinned bar would cover half the screen */
-@media (max-width:300px){main .lgrid,main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}main .big3{grid-template-columns:1fr}} /* 200% zoom: six columns cannot fit "L10" */
+@media (max-width:300px){main .lgrid,main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}main .big3{grid-template-columns:1fr}main .seg.cnts{flex-wrap:wrap}main .seg.cnts button{flex:1 1 40%}main .startbar{flex-wrap:wrap}main .startbar .btn{flex:1 1 100%}} /* 200% zoom: six columns cannot fit "L10" */
 .stack>*+*{margin-top:14px}
 
 /* home */
@@ -245,7 +245,7 @@ details.sec>summary h3{font-size:1.05rem;flex:1}
 .seg.lv button{padding:4px 4px;font-size:.92rem}
 .seg.cnts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 3px}
 .seg .cnt{font-size:.72rem;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.1}
-.seg button:disabled{opacity:.45;cursor:default}
+.seg button:disabled{opacity:.6;cursor:default} /* readable (~3:1) but clearly off; the 0 and the aria-label say why */
 .notice{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--v-bg);color:var(--ink)}
 .fb .verdict{font-weight:600;display:flex;align-items:center;gap:8px}
 .verdict svg{width:22px;height:22px;flex:none;border-radius:50%;padding:3px;color:var(--surface)}
