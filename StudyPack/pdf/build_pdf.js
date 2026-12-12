@@ -16,6 +16,9 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const ar = s => s ? `<p class="ar" lang="ar" dir="rtl">${esc(s)}</p>` : "";
 const EXTRA_AR = `<span class="xtra">(زيادة للفهم)</span>`;
 const ref = (lec, slide) => `<span class="ref">${lec ? `L${lec} ` : ""}p${esc(slide)}</span>`;
+/* answer-key alternatives; L6+ drop case-only repeats of an earlier answer (L1–L5 pages stay as printed) */
+const alsoAccepted = q => q.lec < 6 ? q.answer.slice(1)
+  : q.answer.filter((a, i) => i > 0 && !q.answer.slice(0, i).some(b => b.toLowerCase() === a.toLowerCase()));
 
 // word part with the slide colour code; "/o" combining vowel in amber (same rule as the site)
 function partHTML(p, kind) {
@@ -198,7 +201,7 @@ const test = `
 <div class="answers"><h4 class="tt">Answer key</h4><ol class="ak">
 ${QM.map(q => `<li value="${qnum.get(q.id)}"><b>${L[q.options.indexOf(q.answer)]}</b> ${esc(q.answer)}</li>`).join("")}
 ${QT.map(q => `<li value="${qnum.get(q.id)}"><b>${q.answer ? "True" : "False"}</b>${q.correction ? " — " + esc(q.correction) : ""}</li>`).join("")}
-${QS.map(q => `<li value="${qnum.get(q.id)}"><b>${esc(q.answer[0])}</b>${q.answer.length > 1 ? ` <span class="muted">(also accepted: ${q.answer.slice(1).map(esc).join(", ")})</span>` : ""}</li>`).join("")}
+${QS.map(q => { const alts = alsoAccepted(q); return `<li value="${qnum.get(q.id)}"><b>${esc(q.answer[0])}</b>${alts.length ? ` <span class="muted">(also accepted: ${alts.map(esc).join(", ")})</span>` : ""}</li>`; }).join("")}
 </ol></div>`;
 
 /* ---------- training sheet + appendix ---------- */
