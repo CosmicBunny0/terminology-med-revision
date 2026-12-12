@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>MedTerm L1–L12</title>
 <meta name="description" content="Flashcards, quizzes and word-part tables for Medical Terminology L1–L12 (unofficial student summary).">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16212A" media="(prefers-color-scheme: dark)"><!-- = --surface, the header colour -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315222E'/><rect x='12' y='16' width='40' height='8' rx='4' fill='%2354A0FF'/><rect x='12' y='28' width='30' height='8' rx='4' fill='%235ACD6E'/><rect x='12' y='40' width='22' height='8' rx='4' fill='%23FF69AF'/></svg>"><!-- inline, so the browser never requests /favicon.ico (404 on Vercel) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +38,13 @@
   --s-bg:rgba(255,105,175,.24); --s-ink:#FFB0D5; --v-bg:rgba(255,196,64,.24); --v-ink:#FFD67E;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent} /* no grey flash on tap: every control has its own :active */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);overflow-x:hidden}
 [lang="ar"],.ar{font-family:var(--arabic);line-height:1.7}
 button,input{font:inherit;color:inherit}
 a{color:var(--focus)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-.wrap{max-width:760px;margin:0 auto;padding:0 var(--gut)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--gut);padding-inline:max(var(--gut), env(safe-area-inset-left, 0px)) max(var(--gut), env(safe-area-inset-right, 0px))} /* landscape notch */
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0}
 h2{font-size:1.5rem;letter-spacing:-.01em}
 h3{font-size:1.15rem}
@@ -63,7 +65,7 @@ p{margin:.4em 0}
 .seam>.hl:has(+.hl){padding-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 
 /* top / bottom bar */
-.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top, 0px)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
 .tabs{display:flex;gap:4px}
@@ -95,13 +97,21 @@ main{padding-top:20px}
 .field{margin:18px 0}
 .field>.lab{display:block;font-weight:600;margin-bottom:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* press feedback: every pressable shrinks a little while held (touch has no hover) */
+button,.btn,[role="button"]{touch-action:manipulation} /* no double-tap-zoom wait */
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* a long press does not select a control's label */
+.btn,.chip,.opt,.tab,.seg button,.tile,.mtile{transition:transform 120ms var(--ease-out)}
+.btn:active:not(:disabled),.chip:active:not(:disabled),.opt:active:not(:disabled),.tab:active,.seg button:active,.tile:active,.mtile:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.primary):hover:not(:disabled),.chip:hover:not([aria-pressed="true"]),.opt:hover:not(:disabled),.tile:hover,.mtile:hover{border-color:var(--ink-2)}
+  .tab:hover{color:var(--ink)}
 }
 /* lecture tiles: selected = highlighted in the prefix blue */
 .lgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .tile{min-height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1rem var(--display);cursor:pointer}
 .tile[aria-pressed="true"]{background:var(--p-bg);color:var(--p-ink);border-color:var(--p-ink)}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.presets .chip{min-height:40px;padding:6px 14px;font-size:.92rem}
+.presets .chip{min-height:44px;padding:6px 14px;font-size:.92rem}
 .startbar{position:sticky;bottom:0;z-index:5;background:var(--bg);margin-top:16px;padding:10px 0;border-top:1px solid var(--line)}
 .startbar .sum{margin:0 0 8px;font-variant-numeric:tabular-nums}
 @media (max-width:859px){.startbar{bottom:calc(var(--bar) + env(safe-area-inset-bottom))}} /* sits on the fixed tab bar */
