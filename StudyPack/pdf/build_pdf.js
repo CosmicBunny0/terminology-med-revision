@@ -1,5 +1,5 @@
 // Builds the A4 study-pack PDF from StudyPack/content/content.json.
-// Run: node StudyPack/pdf/build_pdf.js   → pdf/print.html + pdf/MedTerm-L1-L5-Study-Pack.pdf
+// Run: node StudyPack/pdf/build_pdf.js   → pdf/print.html + pdf/MedTerm-Study-Pack.pdf
 // Uses the Playwright Chromium already installed in StudyPack/qa (no extra dependency).
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,7 @@ const C = JSON.parse(fs.readFileSync(path.join(here, "..", "content", "content.j
 const M = C.meta;
 const OUT_HTML = path.join(here, "print.html");
 const SITE_URL = process.env.SITE_URL || "https://terminology-med-revision.vercel.app";
-const OUT_PDF = path.join(here, "MedTerm-L1-L5-Study-Pack.pdf");
+const OUT_PDF = path.join(here, "MedTerm-Study-Pack.pdf");   // stable name: no lecture range
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ar = s => s ? `<p class="ar" lang="ar" dir="rtl">${esc(s)}</p>` : "";
@@ -40,12 +40,14 @@ const lecTitle = l => M.lectures.find(x => x.n === l);
 /* ---------- cover ---------- */
 const sample = C.analysis.find(a => ["prefix", "root", "vowel", "suffix"].every(t => a.parts.some(p => p.type === t))) || C.analysis[0];
 const ex = M.exam, g = ex.grading;
+// lecture range from meta.lectures ("1", "12"): cover, contents and footer grow with a new lecture
+const LEC_NS = M.lectures.map(l => l.n), LEC_LO = Math.min(...LEC_NS), LEC_HI = Math.max(...LEC_NS);
 const cover = `
 <section class="cover">
   <div class="kicker">${esc(M.course)}</div>
-  <h1>Medical Terminology<br><span>Lectures 1–5 study pack</span></h1>
+  <h1>Medical Terminology<br><span>Lectures ${LEC_LO}–${LEC_HI} study pack</span></h1>
   <div class="exam">
-    <div><b>${esc(ex.name)}</b> · ${esc(ex.day)} 25 October 2026 · written · covers ${esc(ex.covers)}</div>
+    <div><b>${esc(ex.name)}</b> · written</div>
     <div class="muted">Grading (L1 p8): class activity / periodicals ${g.class_activity_periodicals} (mid-term / quiz ${g.midterm_quiz} + research ${g.research}) · final written ${g.final_written}</div>
     <div class="muted">Written exam → spelling, word-structure analysis and meanings matter most.</div>
   </div>
@@ -59,7 +61,7 @@ const cover = `
   </div>
   <ol class="toc">
     <li><b>Foundations</b> — L1 & L2: definitions, word parts, rules, pronunciation, plurals</li>
-    <li><b>Word-part tables</b> — L3 roots & prefixes · L4 prefixes & suffixes · L5 suffixes</li>
+    <li><b>Word-part tables</b> — L3 roots & prefixes · L4 prefixes & suffixes · L5 suffixes${LEC_HI > 5 ? ` · L6–L${LEC_HI} word parts & term tables` : ""}</li>
     <li><b>Term analysis</b> — ${C.analysis.length} terms split into parts</li>
     <li><b>Look-alikes</b> — ${C.lookalikes.length} groups that are easy to mix up</li>
     <li><b>Spelling traps</b> — ${C.spellingTraps.length} words to write correctly</li>
@@ -302,7 +304,7 @@ fs.writeFileSync(OUT_HTML, html);
   const missing = fonts.filter(f => !f[1]).map(f => f[0]);
   if (missing.length) { console.error("FONTS NOT LOADED (no network?):", missing.join(", ")); process.exitCode = 1; }
   const foot = `<div style="font:7.5px Arial,sans-serif;color:#55646F;width:100%;padding:0 13mm;display:flex;justify-content:space-between">
-    <span>Medical Terminology L1–L5 · ${esc(M.disclaimer)} · ${esc(SITE_URL.replace(/^https:\/\//, ""))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+    <span>Medical Terminology L${LEC_LO}–L${LEC_HI} · ${esc(M.disclaimer)} · ${esc(SITE_URL.replace(/^https:\/\//, ""))}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
   await page.pdf({ path: OUT_PDF, format: "A4", printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
     headerTemplate: "<span></span>", footerTemplate: foot });
   await browser.close();

@@ -179,9 +179,18 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - Still open: PDF term-column widths vary per table ("Anti-/inflammatory" wraps, p30); pp48 and 50 mostly blank
   before the answer key; p40 L5 Arabic "small = الأربعة" order and L3 look-alike colours (frozen, existing).
 
+- a7e9616: step-7 Playwright failed once (layout 400x850 dark: practice 506px wide). The spelling diff shows the
+  normalized key without spaces ("instrumentforviewingorforexamining") and could not wrap; `.diff` now wraps.
+  Pre-existing since L8 (random spell question). Re-run 26/26. Spot-check seed 20261218: `.render/step7/spotcheck.md` 10/10.
+- Phase 3 renames: "L1–Lx" is generated from meta.lectures (site title/description/header via `/*__LEC_RANGE__*/` in
+  build.js; PDF cover, contents line 2 and footer in build_pdf.js; meta.title in build_content.py), so L13 needs no
+  label edits. PDF is `pdf/MedTerm-Study-Pack.pdf`; site serves `MedTerm-Study-Pack.pdf` plus an identical copy at the
+  old `MedTerm_L1-L5_StudyPack.pdf` (build.js writes both; new Playwright test checks both). meta.exam lost
+  date/day/covers (home countdown removed); name, place and grading stay. Repo, Vercel project and domain unchanged.
+
 ## Next step
 - Overnight run finished: read `StudyPack/.render/MORNING_REPORT.md`. Nothing is pushed.
-- Phase 3 (needs the user): renames, exam info, PR.
+- Phase 3: renames and exam info done; PR to main opened by the user-approved step 9.
 - Rename list for Phase 3 (REPO_REPORT item 4): 4.11, 4.12, 4.18–4.23, 4.27, 4.29.
 
 ---

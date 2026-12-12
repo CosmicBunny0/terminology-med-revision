@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MedTerm L1–L5</title>
-<meta name="description" content="Flashcards, quizzes and word-part tables for Medical Terminology L1–L5 (unofficial student summary).">
+<title>MedTerm /*__LEC_RANGE__*/</title>
+<meta name="description" content="Flashcards, quizzes and word-part tables for Medical Terminology /*__LEC_RANGE__*/ (unofficial student summary).">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315222E'/><rect x='12' y='16' width='40' height='8' rx='4' fill='%2354A0FF'/><rect x='12' y='28' width='30' height='8' rx='4' fill='%235ACD6E'/><rect x='12' y='40' width='22' height='8' rx='4' fill='%23FF69AF'/></svg>"><!-- inline, so the browser never requests /favicon.ico (404 on Vercel) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +213,7 @@ details.sec>summary h3{font-size:1.05rem;flex:1}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">MedTerm L1–L5</div>
+    <div class="brand">MedTerm /*__LEC_RANGE__*/</div>
     <nav class="tabs" aria-label="Sections">
       <button class="tab" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
       <button class="tab" data-tab="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/></svg>Study</button>
@@ -233,7 +233,7 @@ details.sec>summary h3{font-size:1.05rem;flex:1}
 <script>
 const DATA = /*__CONTENT__*/null;
 const SITE_URL = "/*__SITE_URL__*/";
-const PDF_HREF = "./MedTerm_L1-L5_StudyPack.pdf";
+const PDF_HREF = "./MedTerm-Study-Pack.pdf";
 </script>
 <script>
 "use strict";
@@ -551,16 +551,10 @@ $$(".tab").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
 window.addEventListener("hashchange", () => go(location.hash.slice(1)));
 
 /* ================= HOME ================= */
-function daysLeft() {
-  const [y, m, d] = DATA.meta.exam.date.split("-").map(Number);
-  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((new Date(y, m - 1, d) - t0) / 864e5);
-}
 function renderHome() {
-  const v = $("#v-home"), ex = DATA.meta.exam, dl = daysLeft();
+  const v = $("#v-home");
   const pool = DATA.analysis.filter(a => a.parts.length >= 3);
   const w = pool[Math.floor(Math.random() * pool.length)];
-  const when = dl > 1 ? `${dl} days` : dl === 1 ? "Tomorrow" : dl === 0 ? "Today" : "Done";
   const sess = store.get("session", null), last = store.get("last", null);
   let cont = "";
   if (sess && sess.queue && sess.queue.length) cont = `<button class="btn block" data-act="resume">Resume flashcards (${sess.queue.length} cards left)</button>`;
@@ -569,7 +563,6 @@ function renderHome() {
   <div class="hero">
     <div class="word" aria-label="${esc(w.term)}">${termHTML(w.parts)}</div>
     <p class="gloss">${w.parts.filter(p => p.meaning).map(p => `<b class="hl k-${p.type}">${esc(p.text)}</b> ${esc(p.meaning)}`).join(" + ")} = <span>${esc(w.medical)}</span> ${ref(w.lec, w.slide)}</p>
-    <div class="count"><b>${when}</b><span class="muted">${esc(ex.name)} · ${esc(ex.day)} ${esc(ex.date.split("-").reverse().join("/"))} · ${esc(ex.covers)}</span></div>
   </div>
   <div class="stack" style="margin-top:22px">
     <div class="big3">
@@ -1153,7 +1146,7 @@ function renderAbout() {
       <div class="panel"><h3>Source</h3><p>${esc(M.disclaimer.replace(/\.$/, ""))}. Every item shows its lecture and slide number.</p>
         <ul>${M.lectures.map(l => `<li>L${l.n}: ${esc(l.doctor)}</li>`).join("")}</ul><p class="small muted">${esc(M.credit)}</p></div>
       <div class="panel"><h3>Found a mistake?</h3><p>Send the lecture and slide number (for example “L3 slide 14”) and what is wrong to Mohammed Aymen in the batch WhatsApp group. Corrections go into the next version.</p></div>
-      <div class="panel"><h3>Exam</h3><p>${esc(M.exam.name)}: ${esc(M.exam.day)} ${esc(M.exam.date.split("-").reverse().join("/"))}, ${esc(M.exam.covers)}. ${esc(M.exam.place)}.</p>
+      <div class="panel"><h3>Exam</h3><p>${esc(M.exam.name)}: written. ${esc(M.exam.place)}.</p>
         <p class="small muted">Grading: class activity/periodicals 25 (mid-term/quiz 20 + research 5) + final written 75. ${ref(1, "8")}</p></div>
     </div>`;
   if (!qrTried) {

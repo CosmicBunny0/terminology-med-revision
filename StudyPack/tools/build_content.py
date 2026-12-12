@@ -106,12 +106,14 @@ def grounded_pieces(s):
 # meta / concepts / rules / pronunciation / plurals / sections / analysis
 # =====================================================================================
 M = D.META
+LEC_NS = [s["lec"] for s in M["sources"] if s["lec"]]
+LEC_RANGE = f"L{min(LEC_NS)}–L{max(LEC_NS)}"   # "L1–L12"; grows with meta.lectures
 meta = {
     "course": M["course"], "exam": M["exam"],
     "lectures": [{"n": s["lec"], "title": next(l["title"] for l in M["lectures"] if l["lec"] == s["lec"]),
                   "doctor": s["by"], "file": s["file"], "pages": s["pages"]} for s in M["sources"] if s["lec"]],
     "generated": datetime.date.today().isoformat(),
-    "title": M["title"], "credit": M["credit"], "disclaimer": M["disclaimer"], "colors": M["colors"],
+    "title": f"Medical Terminology {LEC_RANGE} Study Pack", "credit": M["credit"], "disclaimer": M["disclaimer"], "colors": M["colors"],
     "trainingSheet": next(s for s in M["sources"] if s["lec"] == 0),
     "slideTypos": [{"where": t[0], "slide": t[1], "correct": t[2], "how": t[3]} for t in D.SLIDE_TYPOS],
     "excluded": D.EXCLUDED,

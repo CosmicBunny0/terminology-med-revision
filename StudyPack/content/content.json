@@ -3,9 +3,6 @@
   "course": "Medical Terminology (ENG 101) · PharmD Clinical Pharmacy · October 6 University",
   "exam": {
    "name": "Term Work Exam",
-   "date": "2026-10-25",
-   "day": "Sunday",
-   "covers": "Lecture 1 → Lecture 5",
    "place": "Analytical Pharmaceutical Chemistry Lab 1 (according to group distribution)",
    "src": "L5 p9",
    "grading": {
@@ -105,7 +102,7 @@
    }
   ],
   "generated": "2026-12-12",
-  "title": "Medical Terminology L1–L5 Study Pack",
+  "title": "Medical Terminology L1–L12 Study Pack",
   "credit": "Prepared by Mohammed Aymen · PharmD Clinical 3 · Fall 2026",
   "disclaimer": "Unofficial student summary — the doctors' slides are the reference.",
   "colors": {

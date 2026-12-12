@@ -487,3 +487,19 @@ test("glossary: every L07 row in Study, flashcards both ways, other-row answer n
   await page.screenshot({ path: path.join(SHOTS, "glossary-feedback-375.png"), fullPage: false });
   expect(errs, errs.join("\n")).toEqual([]);
 });
+
+/* ---------- lecture range label + stable PDF name ---------- */
+test("title and header show the lecture range from meta.lectures; PDF link is the stable name", async ({ page }) => {
+  expectLecs();
+  const range = `L${Math.min(...LECS)}–L${Math.max(...LECS)}`;
+  await page.goto(URL + "#about");
+  await expect(page).toHaveTitle(`MedTerm ${range}`);
+  await expect(page.locator(".brand")).toHaveText(`MedTerm ${range}`);
+  await expect(page.locator('a[href="./MedTerm-Study-Pack.pdf"]')).toHaveCount(1);
+  expect(await page.content()).not.toContain("L1–L5");
+  // the old file name stays as an identical copy for links students already saved
+  const site = path.join(__dirname, "..", "site");
+  const cur = fs.readFileSync(path.join(site, "MedTerm-Study-Pack.pdf"));
+  expect(cur.equals(fs.readFileSync(path.join(site, "MedTerm_L1-L5_StudyPack.pdf"))), "legacy PDF copy differs").toBe(true);
+  expect(cur.equals(fs.readFileSync(path.join(__dirname, "..", "pdf", "MedTerm-Study-Pack.pdf"))), "site PDF differs from pdf/").toBe(true);
+});

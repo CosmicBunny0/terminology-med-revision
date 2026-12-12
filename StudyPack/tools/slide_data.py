@@ -6,7 +6,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "content", "content.json")
 
 META = {
-    "title": "Medical Terminology L1–L5 Study Pack",
     "course": "Medical Terminology (ENG 101) · PharmD Clinical Pharmacy · October 6 University",
     "credit": "Prepared by Mohammed Aymen · PharmD Clinical 3 · Fall 2026",
     "disclaimer": "Unofficial student summary — the doctors' slides are the reference.",
@@ -26,8 +25,7 @@ META = {
         {"lec": 12, "file": "Lecture (12) Terminology (Skin)- 2027.pdf", "by": "Dr. Shaimaa Gomaa Ibrahim", "pages": 33},
     ],
     "exam": {
-        "name": "Term Work Exam", "date": "2026-10-25", "day": "Sunday",
-        "covers": "Lecture 1 → Lecture 5", "place": "Analytical Pharmaceutical Chemistry Lab 1 (according to group distribution)",
+        "name": "Term Work Exam", "place": "Analytical Pharmaceutical Chemistry Lab 1 (according to group distribution)",
         "src": "L5 p9",
         "grading": {"class_activity_periodicals": 25, "midterm_quiz": 20, "research": 5, "final_written": 75,
                     "practical": "(-)", "attendance_behavior_bonus": "2 to 3", "src": "L1 p8"},
