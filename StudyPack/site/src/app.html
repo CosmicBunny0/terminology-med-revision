@@ -119,7 +119,7 @@ button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* 
 .startbar .btn{flex:none}
 @media (max-width:859px){.startbar{bottom:calc(var(--bar) + env(safe-area-inset-bottom))}.startbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:var(--bg)}} /* sits on the fixed tab bar; ::after hides the strip of page between them */
 @media (max-height:500px){.startbar{position:static}.startbar::after{display:none}} /* landscape or 200% zoom: a pinned bar would cover half the screen */
-@media (max-width:300px){main .lgrid,main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}main .big3{grid-template-columns:1fr}} /* 200% zoom: six columns cannot fit "L10" */
+@media (max-width:300px){main .lgrid,main .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}main .big3{grid-template-columns:1fr}main .seg.cnts{flex-wrap:wrap}main .seg.cnts button{flex:1 1 40%}main .startbar{flex-wrap:wrap}main .startbar .btn{flex:1 1 100%}} /* 200% zoom: six columns cannot fit "L10" */
 .stack>*+*{margin-top:14px}
 
 /* home */
@@ -243,6 +243,9 @@ details.sec>summary h3{font-size:1.05rem;flex:1}
 .pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
 .fieldres{margin-top:8px;width:100%;table-layout:fixed;overflow-wrap:anywhere} .fieldres th{width:34%} .fieldres th{text-align:left;white-space:nowrap} .fieldres td:first-child{width:1.4em}
 .seg.lv button{padding:4px 4px;font-size:.92rem}
+.seg.cnts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 3px}
+.seg .cnt{font-size:.72rem;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.1}
+.seg button:disabled{opacity:.6;cursor:default} /* readable (~3:1) but clearly off; the 0 and the aria-label say why */
 .notice{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--v-bg);color:var(--ink)}
 .fb .verdict{font-weight:600;display:flex;align-items:center;gap:8px}
 .verdict svg{width:22px;height:22px;flex:none;border-radius:50%;padding:3px;color:var(--surface)}
@@ -1002,6 +1005,7 @@ const LEVELS = { easy: "Easy", medium: "Medium", hard: "Hard", max: "Max", mix: 
 const LEVEL_HINT = { easy: "Recognise parts and meanings: MCQ and true/false.", medium: "Write meanings and spellings yourself.",
   hard: "Full word analysis and two-blank questions, with partial marks.", max: "Find the mistake in a student’s analysis, transfer to new terms.",
   mix: "All levels, ordered from easy to hard (20% easy, 35% medium, 30% hard, 15% max)." };
+const TYPE_HINT = { spell: "Typed answers only. Spelling counts in the written exam.", mcq: "Multiple choice only.", analyze: "Training-sheet drill: split the term on paper, then check it and grade yourself." };
 const CODE_AR = { E1: "لخبطة مع جزء شبهه", E2: "جزء غلط", E3: "إملاء", E4: "combining vowel", E5: "معنى غلط", E6: "مفيش إجابة", "OK-NS": "صح، بس مش كلمة السلايد" };
 function bankRef(q) {
   if (q.term && CARD["an:" + q.term]) return "an:" + q.term;
@@ -1017,10 +1021,43 @@ function bankRef(q) {
   return null;
 }
 const asBankQ = q => ({ ...q, bank: true, ref: bankRef(q), options: q.kind === "mcq" ? shuffle(q.options) : q.options });
-function makeLevelQuiz(level, lecs, n) {
-  const [qs, short] = BANK.assemble({ level, n, lecs, seed: Math.floor(Math.random() * 1e9) });
-  return { qs: qs.map(asBankQ), short };
+/* Practice = level x question type. A bank question carries both (difficulty, kind). The type can't be a patterns
+   filter (P8, P9, P10 and P14 mix kinds), so each type gets a view of the bank: same methods, only that type's questions */
+const PLEVELS = { all: "All levels", easy: "Easy", medium: "Medium", hard: "Hard", max: "Max" };
+const PTYPES = { all: "All types", spell: "Spelling", mcq: "MCQ", analyze: "Analyse" };
+const OF_TYPE = { spell: q => q.kind === "typed", mcq: q => q.kind === "mcq", analyze: q => q.kind === "analyze" || q.kind === "typed2" };
+const BANK_BY_TYPE = {};
+const bankOf = t => t === "all" ? BANK : (BANK_BY_TYPE[t] = BANK_BY_TYPE[t] || Object.create(BANK, { Q: { value: BANK.Q.filter(OF_TYPE[t]) } }));
+function makeLevelQuiz(level, lecs, n, qtype = "all") {
+  const b = bankOf(qtype), seed = Math.floor(Math.random() * 1e9), rank = q => QL.LEVELS.indexOf(q.difficulty);
+  let [qs] = b.assemble({ level, n, lecs, seed });
+  /* "mix" gives each level a fixed share (20/35/30/15); when one level runs dry, the others fill in (every level is
+     chosen). Never another type or lecture, and still easy -> hard. */
+  if (level === "mix" && qs.length < n) {
+    const have = new Set(qs.map(q => q.id));
+    const more = shuffle(QL.LEVELS.flatMap(l => b.assemble({ level: l, n, lecs, seed })[0]).filter(q => !have.has(q.id)));
+    qs = [...qs, ...more.slice(0, n - qs.length)].sort((x, y) => rank(x) - rank(y));
+  }
+  return { qs: qs.map(asBankQ), short: Math.max(0, n - qs.length) };
 }
+/* old saved {mode}: a level keeps every type, a drill keeps every level; "mix" and "mixed" are both all + all */
+function prNorm(c) {
+  if (c.level && c.qtype) return { level: c.level, qtype: c.qtype, lecs: c.lecs, n: c.n };
+  return { level: QL.LEVELS.includes(c.mode) ? c.mode : "all", qtype: OF_TYPE[c.mode] ? c.mode : "all", lecs: c.lecs, n: c.n };
+}
+/* saved with the old mode name too, so the setting reads the same in an older cached copy of the site */
+const prSave = c => ({ mode: c.qtype === "all" ? (c.level === "all" ? "mix" : c.level) : c.level === "all" ? c.qtype : c.level, ...c });
+const nOf = n => `${n} question${n === 1 ? "" : "s"}`;
+const prName = c => `${PLEVELS[c.level]} · ${PTYPES[c.qtype]}`;
+/* buttons keep the old mode names as data-mode: the level row mix/easy/..., the type row mixed/spell/mcq/analyze */
+const prMode = (row, k) => k !== "all" ? k : row === "level" ? "mix" : "mixed";
+/* every level with one type runs the drill pools as before; anything else comes from the bank */
+function prCount(level, qtype, lecs) {
+  if (!lecs.length) return 0;
+  if (level === "all" && qtype !== "all") return pool(qtype, lecs).length;
+  return bankOf(qtype).Q.filter(q => lecs.includes(q.lec) && (level === "all" || q.difficulty === level)).length;
+}
+const prQuiz = c => c.level === "all" && c.qtype !== "all" ? makeQuiz(c.qtype, c.lecs, c.n) : makeLevelQuiz(c.level === "all" ? "mix" : c.level, c.lecs, c.n, c.qtype).qs;
 function checkTyped(q, input) {
   const t = norm(input);
   return t.length > 0 && q.answer.some(a => norm(a) === t);
@@ -1054,16 +1091,14 @@ function retryForm(q) {
   return q.type === "mcq" ? { ...q, options: shuffle(q.options) } : q;
 }
 const PR = {
-  cfg: (c => ({ ...c, n: fitLen(c.n) }))(store.get("prCfg", { mode: "mix", lecs: LECS.slice(), n: 25 })),
+  cfg: (c => ({ ...c, n: fitLen(c.n) }))(prNorm(store.get("prCfg", { mode: "mix", lecs: LECS.slice(), n: 25 }))),
   run: null,
   start(cfg) {
-    this.cfg = { mode: cfg.mode, lecs: cfg.lecs.slice(), n: cfg.n }; store.set("prCfg", this.cfg);
-    let label = `${({ mixed: "Mixed", spell: "Spelling", mcq: "MCQ", analyze: "Analyse", ...LEVELS })[cfg.mode]}, ${lecRange(cfg.lecs)}, ${cfg.n}`;
-    store.set("last", { type: "practice", ...this.cfg, label });
-    let qs = cfg.qs;
-    if (!qs && LEVELS[cfg.mode]) qs = makeLevelQuiz(cfg.mode, cfg.lecs, cfg.n).qs;
-    qs = qs || makeQuiz(cfg.mode, cfg.lecs, cfg.n);
-    this.begin(qs, label, qs.length < cfg.n ? `Only ${qs.length} questions exist for this selection (you chose ${cfg.n}). Add lectures or switch to Mix for more.` : "");
+    const c = prNorm(cfg); this.cfg = { ...c, lecs: c.lecs.slice() }; store.set("prCfg", prSave(this.cfg));
+    const label = `${prName(c)}, ${lecRange(c.lecs)}, ${c.n}`;
+    store.set("last", { ...prSave(this.cfg), type: "practice", label });
+    const qs = cfg.qs || prQuiz(c);
+    this.begin(qs, label, qs.length < c.n ? `Only ${nOf(qs.length)} available for ${prName(c)} in ${lecRange(c.lecs)} (you chose ${c.n}). Nothing was added from other levels or types.` : "");
   },
   begin(qs, label, notice = "") { BAR.last = 0; this.run = { qs, i: 0, results: [], answered: false, label, revealed: false, notice }; renderPractice(); },
   record(q, ok, credit = ok ? 1 : 0, max = 1) {
@@ -1235,23 +1270,30 @@ function renderPractice() {
     return;
   }
   const cfg = PR.cfg;
-  const nq = !cfg.lecs.length ? 0 : LEVELS[cfg.mode] ? DATA.questions.filter(q => cfg.lecs.includes(q.lec)).length : pool(cfg.mode, cfg.lecs).length;
+  const L = cfg.lecs, nq = prCount(cfg.level, cfg.qtype, L), use = Math.min(cfg.n, nq);
+  /* one option: its count with the other row's choice; 0 = disabled, and the label says why */
+  const opt = (row, k, name) => {
+    const c = row === "level" ? { ...cfg, level: k } : { ...cfg, qtype: k }, n = prCount(c.level, c.qtype, L);
+    return `<button data-mode="${prMode(row, k)}" aria-pressed="${cfg[row] === k}" ${n ? `aria-label="${name}, ${n} questions"` : `disabled aria-label="${name}: no questions for ${prName(c)} in ${lecRange(L) || "no lecture"}"`}>${name}<small class="cnt">${n}</small></button>`;
+  };
+  const hint = cfg.qtype === "all" ? LEVEL_HINT[cfg.level === "all" ? "mix" : cfg.level] : cfg.level === "all" ? TYPE_HINT[cfg.qtype] : `${LEVEL_HINT[cfg.level]} ${PTYPES[cfg.qtype]} questions only.`;
+  const sum = [cfg.level !== "all" && PLEVELS[cfg.level], cfg.qtype !== "all" && PTYPES[cfg.qtype], L.length === LECS.length ? "All lectures" : lecRange(L), nq < cfg.n ? `only ${nq} available` : nOf(use)].filter(Boolean).join(" · ");
   v.innerHTML = `<h2>Practice</h2>
     <div class="field"><span class="lab">Lectures</span>${lecPicker(cfg.lecs)}</div>
-    <div class="field"><span class="lab">Exam level (easy → hard)</span><div class="seg lv" role="group" aria-label="Exam level">${Object.entries(LEVELS).map(([k, t]) => `<button data-mode="${k}" aria-pressed="${cfg.mode === k}">${t}</button>`).join("")}</div></div>
-    <div class="field"><span class="lab">Or a quick drill</span><div class="seg" role="group" aria-label="Drill">${[["mixed", "Mixed"], ["spell", "Spelling"], ["mcq", "MCQ"], ["analyze", "Analyse"]].map(([k, t]) => `<button data-mode="${k}" aria-pressed="${cfg.mode === k}">${t}</button>`).join("")}</div></div>
-    <div class="field"><span class="lab">Length</span><div class="seg" role="group" aria-label="Length">${LENS.map(n => `<button data-n="${n}" aria-pressed="${cfg.n === n}">${n}</button>`).join("")}</div></div>
-    <p class="small muted">${({ mixed: "MCQ, true/false and typed answers.", spell: "Typed answers only. Spelling counts in the written exam.", mcq: "Multiple choice only.", analyze: "Training-sheet drill: split the term on paper, then check it and grade yourself.", ...LEVEL_HINT })[cfg.mode] || ""}</p>
-    <div class="startbar"><p class="small muted sum" aria-live="polite">${cfg.lecs.length ? `${cfg.lecs.length === LECS.length ? "All lectures" : lecRange(cfg.lecs)} · ${nq} questions` : "Pick at least one lecture"}</p>
-      <button class="btn primary" data-a="start" ${cfg.lecs.length ? "" : "disabled"}>${nq ? `Start ${Math.min(cfg.n, nq)} questions` : "Start"}</button></div>`;
+    <div class="field"><span class="lab">Level</span><div class="seg lv cnts" role="group" aria-label="Level">${Object.entries(PLEVELS).map(([k, t]) => opt("level", k, t)).join("")}</div></div>
+    <div class="field"><span class="lab">Question type</span><div class="seg cnts" role="group" aria-label="Question type">${Object.entries(PTYPES).map(([k, t]) => opt("qtype", k, t)).join("")}</div></div>
+    <div class="field"><span class="lab">Length</span><div class="seg" role="group" aria-label="Length">${LENS.map(n => `<button data-n="${n}" aria-pressed="${cfg.n === n}" ${nq && n > nq ? `disabled aria-label="${n} questions: only ${nq} available"` : ""}>${n}</button>`).join("")}</div></div>
+    <p class="small muted">${hint}</p>
+    <div class="startbar"><p class="small muted sum" aria-live="polite">${L.length ? sum : "Pick at least one lecture"}</p>
+      <button class="btn primary" data-a="start" ${nq ? "" : "disabled"}>${nq ? `Start ${nOf(use)}` : "Start"}</button></div>`;
   v.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.mode) cfg.mode = b.dataset.mode;
+    if (b.dataset.mode) { const m = b.dataset.mode, c = prNorm({ mode: m }); if (m === "mix" || QL.LEVELS.includes(m)) cfg.level = c.level; else cfg.qtype = c.qtype; }
     else if (b.dataset.lec || b.dataset.preset) cfg.lecs = pickLec(cfg.lecs, b);
     else if (b.dataset.n) cfg.n = +b.dataset.n;
     else if (b.dataset.a === "start") return PR.start(cfg);
     else return;
-    store.set("prCfg", cfg); renderPractice(); refocus(v, b);
+    store.set("prCfg", prSave(cfg)); renderPractice(); refocus(v, b);
   };
 }
 
@@ -1281,7 +1323,7 @@ function drawQR() { const q = $("#qr"); if (q && window.QRCode) { q.innerHTML = 
 
 const RENDER = { home: renderHome, study: renderStudy, cards: renderCards, practice: renderPractice, about: renderAbout };
 /* test hooks */
-window.MT = { meaningOfPart, makeQuiz, checkTyped, firstDiff, genPartQ, CARD, CARDS, overlap, QS, retryForm, FC, PR, store, BANK, QL, makeLevelQuiz, bidi, lecRange };
+window.MT = { meaningOfPart, makeQuiz, checkTyped, firstDiff, genPartQ, CARD, CARDS, overlap, QS, retryForm, FC, PR, store, BANK, QL, makeLevelQuiz, bidi, lecRange, prCount };
 go(location.hash.slice(1) || "home");
 </script>
 </body>
