@@ -90,6 +90,11 @@ EXCLUDED_PAGES = {(1, 2), (1, 3), (1, 4), (1, 5), (4, 1), (4, 15), (4, 16), (5, 
 SLIDE_M = {p["meaning"].lower() for a in C["analysis"] for p in a["parts"] if p["meaning"] and p["from"] in ("slide", "table")}
 SLIDE_M |= {r["meaning"].lower() for s in C["sections"] for r in s["rows"]}
 DEF_M = {p["meaning"].lower() for a in C["analysis"] for p in a["parts"] if p["meaning"] and p["from"] not in ("slide", "table")} - SLIDE_M
+# R3 exception, L8+ only: a key printed as a row cell of the question's own lecture ("(…)" note dropped) is slide text
+ROW_CELLS = {}
+for s in C["sections"]:
+    for r in s["rows"]:
+        ROW_CELLS.setdefault(s["lec"], set()).update({r["meaning"].lower(), re.sub(r"\s*\(.*\)$", "", r["meaning"]).lower()})
 PART_FORMS = {}
 for s in C["sections"]:
     for r in s["rows"]:
@@ -231,7 +236,8 @@ for q in Q:
         if ground and not B.grounded(ground) and not any(B.grounded(a) for a in q["accept"]):
             E(f"{qid} key not slide text: {q['key']}")
         if q["pattern"] == "P13" and str(q["key"]).lower() in B.TYPO_WORDS: E(f"{qid} slide-typo word as a spelling trap (R5)")
-        if str(q["key"]).lower() in DEF_M: E(f"{qid} def-only meaning as the key (R3)")
+        if str(q["key"]).lower() in DEF_M and not (q["lec"] >= 8 and str(q["key"]).lower() in ROW_CELLS.get(q["lec"], ())):
+            E(f"{qid} def-only meaning as the key (R3)")
     elif k == "typed2":
         for b in q["blanks"]:
             if not B.grounded(b["answer"]) and not any(B.grounded(a) for a in b["accept"]): E(f"{qid} blank answer not slide text: {b['answer']}")

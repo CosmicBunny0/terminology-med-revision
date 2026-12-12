@@ -265,6 +265,11 @@ def build(B):
     DEF_ONLY = ({p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] not in ("slide", "table")}
                 - {p["m"].lower() for a in D.ANALYSIS for p in a["parts"] if p["m"] and p["src"] in ("slide", "table")}
                 - {r["meaning"].lower() for s in D.SECTIONS for r in s["rows"]})
+    # R3 exception, L8+ only (L1–L7 frozen): the key is printed as a row cell of the same lecture, "(…)" note dropped (L8 p8 "-plegia | Paralysis")
+    ROW_CELLS = {}
+    for s in D.SECTIONS:
+        for r in s["rows"]:
+            ROW_CELLS.setdefault(s["lec"], set()).update({r["meaning"].lower(), re.sub(r"\s*\(.*\)$", "", r["meaning"]).lower()})
 
     def P4(r, i):  # medium: "<Term> means …… <rest of slide definition>"
         w, d = r["one"], r["def1"]
@@ -272,7 +277,7 @@ def build(B):
         dl = d.lower()
         for m in sorted(r["comps"], key=len, reverse=True):
             ml = m.lower()
-            if ml in DEF_ONLY: continue
+            if ml in DEF_ONLY and not (r["lec"] >= 8 and ml in ROW_CELLS.get(r["lec"], ())): continue
             if dl.startswith(ml + " ") and len(dl) > len(ml) + 3:
                 rest = d[len(m):].strip()
                 if any(re.search(r"(?<![a-z])" + re.escape(c.lower()) + r"(?![a-z])", rest.lower()) for c in r["comps"]): return None

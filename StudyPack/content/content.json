@@ -75270,6 +75270,58 @@
    ]
   },
   {
+   "id": "q1609",
+   "lec": 8,
+   "slide": "8",
+   "type": "spell",
+   "kind": "typed",
+   "pattern": "P4",
+   "difficulty": "medium",
+   "skill": "isolate",
+   "q": "Paraplegia means …… of the legs.",
+   "options": [],
+   "answer": [
+    "paralysis"
+   ],
+   "key": "paralysis",
+   "accept": [
+    "paralysis"
+   ],
+   "acceptNotSlide": [],
+   "explain_ar": "-plegia معناها paralysis (complete paralysis) — مثال السلايد: Paraplegia = Paralysis of the legs (L8·s8).",
+   "evidence": [
+    {
+     "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf",
+     "page": 8,
+     "quote": "-plegia | paralysis (complete paralysis) | paraplegia | Paralysis of the legs"
+    }
+   ],
+   "tests": [
+    "-plegia"
+   ],
+   "tpl": "P4:0",
+   "errorMap": {
+    "speech": "speech دا معنى -phasia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "-phasia": "-phasia معناها speech (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "speech,babble": "speech, babble دا معنى -lalia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "babble": "babble دا معنى -lalia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "-lalia": "-lalia معناها speech, babble (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "reading": "reading دا معنى -lexia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "-lexia": "-lexia معناها reading (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "paralysis (partial weakness)": "paralysis (partial weakness) دا معنى -paresis (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "paralysis": "paralysis دا معنى -paresis (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
+    "-paresis": "-paresis معناها paralysis (partial weakness) (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8)."
+   },
+   "term": "paraplegia",
+   "score": 37,
+   "tie": 749370,
+   "leak": [
+    "paralysis",
+    "paraplegia",
+    "plegia"
+   ]
+  },
+  {
    "id": "q1121",
    "lec": 8,
    "slide": "8",
@@ -75487,60 +75539,6 @@
     "hemiparesis",
     "paralysis (partial weakness)",
     "paresis"
-   ]
-  },
-  {
-   "id": "q1125",
-   "lec": 8,
-   "slide": "8",
-   "type": "spell",
-   "kind": "typed",
-   "pattern": "P2",
-   "difficulty": "medium",
-   "skill": "isolate",
-   "q": "The suffix in the term \"Paraplegia\" means ……",
-   "options": [],
-   "answer": [
-    "paralysis (complete paralysis)",
-    "paralysis"
-   ],
-   "key": "paralysis (complete paralysis)",
-   "accept": [
-    "paralysis (complete paralysis)",
-    "paralysis"
-   ],
-   "acceptNotSlide": [],
-   "explain_ar": "-plegia معناها paralysis (complete paralysis) — مثال السلايد: Paraplegia = Paralysis of the legs (L8·s8).",
-   "evidence": [
-    {
-     "file": "08 - Lecture 08 - Body Organization Roots (cyt-o, hist-o).pdf",
-     "page": 8,
-     "quote": "-plegia | paralysis (complete paralysis) | paraplegia | Paralysis of the legs"
-    }
-   ],
-   "tests": [
-    "-plegia"
-   ],
-   "tpl": "P2:0",
-   "errorMap": {
-    "speech": "speech دا معنى -phasia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "-phasia": "-phasia معناها speech (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "speech,babble": "speech, babble دا معنى -lalia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "babble": "babble دا معنى -lalia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "-lalia": "-lalia معناها speech, babble (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "reading": "reading دا معنى -lexia (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "-lexia": "-lexia معناها reading (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "paralysis (partial weakness)": "paralysis (partial weakness) دا معنى -paresis (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "paralysis": "paralysis دا معنى -paresis (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8).",
-    "-paresis": "-paresis معناها paralysis (partial weakness) (L8·s8). الإجابة هنا: -plegia = paralysis (complete paralysis) (L8·s8)."
-   },
-   "term": "paraplegia",
-   "score": 39,
-   "tie": 749370,
-   "leak": [
-    "paralysis (complete paralysis)",
-    "paraplegia",
-    "plegia"
    ]
   },
   {
