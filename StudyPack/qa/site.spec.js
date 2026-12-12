@@ -688,3 +688,28 @@ test("offline: no requests beyond fonts + QR script, and the site works with eve
   expect([...hosts].filter(h => !["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"].includes(h)), "new hosts").toEqual([]);
   expect(errs, errs.join("\n")).toEqual([]);
 });
+
+test("360x740: no setup control hides under the pinned Start bar; scrolled down, every control clears it", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(URL + "#home");
+  const layout = () => page.evaluate(() => {
+    const v = document.querySelector(".view.on"), bar = v.querySelector(".startbar").getBoundingClientRect(), tabs = document.querySelector(".tabs").getBoundingClientRect();
+    const ctl = [...v.querySelectorAll("button, input, label.toggle")].filter(e => !e.closest(".startbar") && e.getClientRects().length)
+      .map(e => { const r = e.getBoundingClientRect(); return { name: (e.textContent || e.id).trim().slice(0, 20), top: r.top, bottom: r.bottom }; });
+    return { barTop: bar.top, barBottom: bar.bottom, tabsTop: tabs.top, ctl, scrollable: document.documentElement.scrollHeight > innerHeight };
+  });
+  for (const view of ["practice", "cards"]) {
+    await page.click(`.tab[data-tab="${view}"]`);
+    let L = await layout();
+    expect(L.barBottom, `${view}: bar sits on the tab bar`).toBeLessThanOrEqual(L.tabsTop + 0.5);
+    // at the top: nothing is cut in half by the bar's edge
+    expect(L.ctl.filter(c => c.top < L.barTop && c.bottom > L.barTop).map(c => c.name), `${view}: controls cut by the bar`).toEqual([]);
+    if (view === "practice") expect(L.ctl.filter(c => c.bottom > L.barTop).map(c => c.name), "practice: every control visible without scrolling").toEqual([]);
+    else if (L.ctl.some(c => c.bottom > L.barTop)) expect(L.scrollable, `${view}: hidden controls must be reachable by scrolling`).toBe(true);
+    // scrolled to the end: the last control fully clears the bar
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    L = await layout();
+    expect(L.ctl.filter(c => c.bottom > L.barTop).map(c => c.name), `${view}: controls still under the bar at the bottom`).toEqual([]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+});
