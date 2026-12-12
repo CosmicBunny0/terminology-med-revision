@@ -153,10 +153,31 @@ The plan's prompt sets the work in stopped checkpoints. The audit is in `C:\User
 - Word-part section `l12skin` p7–11 (11 rows). Glossary tables `skinlayers` p3 (3), `skinsym` p12–18 (15),
   `epitumor` p20 (2), `skindiag` p24–28 (11), `skindrug` p31–32 (5). No colour-code splits → no analysis.
 - p14 small-print chart and prose slides left out (DECISIONS L12-1, L12-2). "Buring" fixed silently; "vesiicles" kept.
-- 136 questions q1473–q1608 (frozen). max 2 (WARN, rule B). Counts `.render/L12/counts.md`;
+- 136 questions, frozen (ids now in q1610–q1875 after 0d1e6f1, see below). max 2 (WARN, rule B). Counts `.render/L12/counts.md`;
   spot-check `.render/L12/spotcheck.md` (seed 20261217, 10/10 PASS).
 - Checks: check_content PASS; L1–L7 identical; parity 74/74 + L12 sweep 1031/1031; builds OK; Playwright 26/26
   online (after the tab-bar fix 5509dcd). Content identical to wip.patch, so the seed-20261217 spot-check stands.
+
+## After the overnight run (2026-12-12, user-approved steps)
+- 5509dcd: phone `main.wrap` bottom padding. The fixed bottom tab bar (not a sticky header) covered the practice
+  Start button at 360px and the last glossary rows at 360/375/390. Shots + geometry: `.render/header/`.
+- b20d1a9: L12 re-applied from `wip.patch` (PDF hunks rebuilt), all checks green.
+- Proposal 3 (per-word masking of the term in L08–L12 stems): REJECTED by the user (it changed slide meanings,
+  "the fluid [term] inside the eye"). Reverted to b20d1a9; whole-term masking (`MK`) unchanged. No id ever moved
+  for it (q1609–q1617 seen in notes were a pre-freeze build only, never committed).
+- d659cd8: R3 narrow exception, L8+ only. A key printed as a row cell on a slide of the question's own lecture
+  ("(…)" note dropped) is slide text (`ROW_CELLS` in bank.py P4 and check_content.py). Re-enables q1609 L08
+  "Paraplegia means …… of the legs." (key paralysis, L08 p8 "-plegia | Paralysis (Complete paralysis)").
+  It takes the row's medium slot (`P4(r, i) or P2m(r, i)`), so the P2m fallback q1125 is retired (id stays frozen).
+- 0d1e6f1: Arabic notes of L10–L12 repeated their slide ref ("… (L12·s9). (L12·s9)"), and the RTL paragraph put the
+  stray period between them (the "jumbled" L12 note). Cause: `add()` checked `L\d·s\d` (one-digit lecture);
+  now `L\d+·s\d+`. explain_ar is in the fingerprint, so all 266 L10–L12 questions got new ids
+  (q1343–q1608 → q1610–q1875; only explain_ar differs). Nothing on this branch was deployed, so no saved progress
+  points at the old ids. app.html unchanged. Shots: `.render/L12/shot-arabic-375{-before,}.png`.
+- 1eed1e2: PDF answer key, L6+ items only: "also accepted" drops case-only repeats (items 63, 64, 68).
+  Item 67 (q1257 "respiration, lung, air, gas") is not a repeat: four separate accepted words.
+- Still open: PDF term-column widths vary per table ("Anti-/inflammatory" wraps, p30); pp48 and 50 mostly blank
+  before the answer key; p40 L5 Arabic "small = الأربعة" order and L3 look-alike colours (frozen, existing).
 
 ## Next step
 - Overnight run finished: read `StudyPack/.render/MORNING_REPORT.md`. Nothing is pushed.
