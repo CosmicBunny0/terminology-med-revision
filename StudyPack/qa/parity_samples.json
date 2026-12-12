@@ -177,7 +177,7 @@
   }
  },
  {
-  "id": "q1599",
+  "id": "q1866",
   "resp": "lesion",
   "why": "errorMap key",
   "py": {
@@ -597,19 +597,19 @@
   }
  },
  {
-  "id": "q1542",
+  "id": "q1809",
   "resp": true,
   "why": "tf true",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "Nevus means \"A congenital malformation of the skin that can be epidermal or vascular\". غلط. \"Skin tumors arising from the epidermis\" معنى Epidermal tumors. معنى Nevus على السلايد: A congenital malformation of the skin that can be epidermal or vascular (L12·s20). (L12·s20)",
+   "ar": "Nevus means \"A congenital malformation of the skin that can be epidermal or vascular\". غلط. \"Skin tumors arising from the epidermis\" معنى Epidermal tumors. معنى Nevus على السلايد: A congenital malformation of the skin that can be epidermal or vascular (L12·s20).",
    "credit": 0,
    "max": 1
   }
  },
  {
-  "id": "q1542",
+  "id": "q1809",
   "resp": false,
   "why": "tf false",
   "py": {
@@ -621,7 +621,7 @@
   }
  },
  {
-  "id": "q1544",
+  "id": "q1811",
   "resp": true,
   "why": "tf true",
   "py": {
@@ -633,13 +633,13 @@
   }
  },
  {
-  "id": "q1544",
+  "id": "q1811",
   "resp": false,
   "why": "tf false",
   "py": {
    "ok": false,
    "code": "E1",
-   "ar": "صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12). (L12·s12) صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12). (L12·s12)",
+   "ar": "صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12). صح. معنى Primary lesions على السلايد: Lesions arising from previously normal skin (L12·s12).",
    "credit": 0,
    "max": 1
   }

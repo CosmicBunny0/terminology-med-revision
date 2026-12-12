@@ -116,7 +116,7 @@ def build(B):
             answer = list(dict.fromkeys([key] + list(accept) + list(kw.get("acceptNotSlide", []))))
         else:
             answer = accept or [key]
-        if not re.search(r"L\d·s\d", ar):
+        if not re.search(r"L\d+·s\d+", ar):
             ar += f" ({evref(evidence[0])})"
         item = {"id": "", "lec": lec, "slide": str(evidence[0]["page"]), "type": legacy, "kind": kind, "pattern": pattern,
                 "difficulty": level, "skill": skill, "q": q, "options": options or [], "answer": answer, "key": key,
