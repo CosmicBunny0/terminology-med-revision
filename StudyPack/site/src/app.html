@@ -95,6 +95,7 @@ main{padding-top:20px}
 .field{margin:18px 0}
 .field>.lab{display:block;font-weight:600;margin-bottom:8px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+}
 /* lecture tiles: selected = highlighted in the prefix blue */
 .lgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .tile{min-height:44px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1rem var(--display);cursor:pointer}
@@ -678,7 +679,7 @@ function renderHome() {
 }
 
 /* ================= STUDY ================= */
-const ST = { lec: store.get("studyLec", 3), sub: "lec", hide: false };   // default L3 = first word-part lecture; kept fixed until the default is decided for L1–L12
+const ST = { lec: store.get("studyLec", LECS[LECS.length - 1]), sub: "lec", hide: false };   // default: the newest lecture; a saved choice wins
 function rowsTable(s) {
   return `<div class="tblwrap"><table class="tbl"><thead><tr><th>Part</th><th>Meaning</th><th>Example</th><th>Definition</th></tr></thead><tbody>${
     s.rows.map(r => `<tr data-row="${esc(s.id)}"><td class="c-part">${partHTML(r.part, s.kind)}${r.alts.length ? `<span class="note">also ${r.alts.map(esc).join(", ")}</span>` : ""}</td><td class="c-m"><span class="m" tabindex="0" role="button" aria-label="Meaning of ${esc(r.part)}, tap to reveal">${esc(r.meaning)}</span></td><td class="c-ex">${esc(r.example)}</td><td class="c-def">${esc(r.definition)}${r.note ? `<span class="note">${txt(r.note)}</span>` : ""}</td></tr>`).join("")
@@ -771,8 +772,8 @@ function renderStudy() {
 /* ================= FLASHCARDS ================= */
 const KINDS = [["prefix", "Prefixes"], ["root", "Roots"], ["suffix", "Suffixes"], ["plural", "Plurals"], ["analysis", "Analysis terms"], ["specialty", "Specialties"], ["disease", "Disease terms"], ["abbrev", "Abbreviations"], ["idiom", "Idioms"]];
 const FC = {
-  // default deck L3–L5 (the word-part tables of the first exam); kept fixed until the default is decided for L1–L12
-  cfg: store.get("fcCfg", { lecs: [3, 4, 5], kinds: ["prefix", "root", "suffix"], weak: false, dir: "p2m", shuffle: true }),
+  // default deck: the lectures after the term-work exam (L6+), every card kind; a saved fcCfg wins
+  cfg: store.get("fcCfg", { lecs: LECS.filter(l => l > 5), kinds: KINDS.map(k => k[0]), weak: false, dir: "p2m", shuffle: true }),
   s: null, flipped: false, view: "pick",
   deck(cfg = this.cfg) {
     if (cfg.weak) { const w = new Set(weakIds()); return CARDS.filter(c => w.has(c.id) && cfg.lecs.includes(c.lec)); }
