@@ -620,7 +620,12 @@ test("reduced motion: no animation or transition runs (and motion does run witho
     const running = () => page.evaluate(() => document.getAnimations().length);
     await page.goto(URL + "#home");
     const home = await running();
-    if (reducedMotion === "no-preference") { expect(home, "Home entrance should animate").toBeGreaterThan(0); await ctx.close(); continue; }
+    if (reducedMotion === "no-preference") {   // control: the same elements do carry motion without the preference (computed style: no timing race)
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector(".hero.enter .word .hl")).animationName), "Home entrance").toBe("rise");
+      await page.click('.tab[data-tab="cards"]'); await page.click("#fcStart");
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector(".flip-in")).transitionDuration), "card flip").toBe("0.28s");
+      await ctx.close(); continue;
+    }
     expect(home, "Home").toBe(0);
     await page.click('.tab[data-tab="cards"]'); await page.click("#fcStart");
     await page.click("#flip");

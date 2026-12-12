@@ -350,7 +350,7 @@ function growBars(root) {
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const buzz = () => { if (navigator.vibrate && !reduceMotion()) try { navigator.vibrate(10); } catch (_) {} };   // Android only; iOS has no web vibration
 const ICON = { ok: '<path d="M4.5 10.5l3.5 3.5 7.5-8"/>', no: '<path d="M5.5 5.5l9 9m0-9l-9 9"/>', half: '<path d="M5 10h10"/>' };
-const verdict = (k, word) => `<div class="verdict"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><span>${word}</span></div>`;
+const verdict = (k, word, after = "") => `<div class="verdict"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><span>${word}</span>${after}</div>`;
 const tick = ok => `<svg class="tick ${ok ? "ok" : "no"}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${ok ? "right" : "wrong"}">${ICON[ok ? "ok" : "no"]}</svg>`;
 /* a view re-renders on every tap: put focus back on the same control so keyboard and screen-reader users keep their place */
 function refocus(v, b) {
@@ -697,7 +697,7 @@ function renderHome() {
 }
 
 /* ================= STUDY ================= */
-const ST = { lec: store.get("studyLec", LECS[LECS.length - 1]), sub: "lec", hide: false };   // default: the newest lecture; a saved choice wins
+const ST = { lec: (l => LECS.includes(l) ? l : LECS[LECS.length - 1])(store.get("studyLec", 0)), sub: "lec", hide: false };   // default: the newest lecture; a saved choice wins
 function rowsTable(s) {
   return `<div class="tblwrap"><table class="tbl"><thead><tr><th>Part</th><th>Meaning</th><th>Example</th><th>Definition</th></tr></thead><tbody>${
     s.rows.map(r => `<tr data-row="${esc(s.id)}"><td class="c-part">${partHTML(r.part, s.kind)}${r.alts.length ? `<span class="note">also ${r.alts.map(esc).join(", ")}</span>` : ""}</td><td class="c-m"><span class="m" tabindex="0" role="button" aria-label="Meaning of ${esc(r.part)}, tap to reveal">${esc(r.meaning)}</span></td><td class="c-ex">${esc(r.example)}</td><td class="c-def">${esc(r.definition)}${r.note ? `<span class="note">${txt(r.note)}</span>` : ""}</td></tr>`).join("")
@@ -1081,13 +1081,13 @@ function feedback(ok, q, extra = "") {
 const arBlock = s => s ? `<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">${bidi(s)}</div>` : "";
 function bankFeedback(q, res, extra = "") {
   const part = res.max > 1 ? `<span class="marks">${res.credit} / ${res.max} marks</span>` : "";
-  const vd = res.ok ? verdict("ok", "Correct") : res.credit > 0 ? verdict("half", "Partly right") : verdict("no", "Not quite");
+  const vd = verdict(...(res.ok ? ["ok", "Correct"] : res.credit > 0 ? ["half", "Partly right"] : ["no", "Not quite"]), part);
   // L06+ table rows have no word parts: an E1 there is a mix-up with another row (display only; the code stays E1)
   const rowQ = (q.tests || []).some(t => /^(sp|gl):/.test(t));
   const label = res.code === "E1" && rowQ ? "لخبطة مع صف تاني في الجدول" : CODE_AR[res.code] || "";
   const tag = res.code ? `<span class="ecode" lang="ar" dir="rtl">${esc(res.code)} · ${esc(label)}</span>` : "";
   const notes = (res.notes || []).length > 1 ? `<ul class="fbnotes">${res.notes.map(n => `<li>${arBlock(n.ar)}</li>`).join("")}</ul>` : arBlock(res.ok && !res.code ? q.explain_ar : res.ar);
-  return `<div class="fb ${res.ok ? "ok" : res.credit > 0 ? "half" : "no"}" role="status">${vd.replace("</span></div>", `</span> ${part}</div>`)}${tag}${extra}${notes}<div style="margin-top:6px">${ref(q.lec, q.slide)}</div></div>`;
+  return `<div class="fb ${res.ok ? "ok" : res.credit > 0 ? "half" : "no"}" role="status">${vd}${tag}${extra}${notes}<div style="margin-top:6px">${ref(q.lec, q.slide)}</div></div>`;
 }
 /* one bank question: mcq / tf / typed / typed2 (two blanks) / analyze (training-sheet fields) */
 function renderBankQ(v, R, q) {
@@ -1115,7 +1115,7 @@ function renderBankQ(v, R, q) {
     if (R.answered) return;
     if (b.dataset.o != null) {
       const pick = q.options[+b.dataset.o], res = BANK.grade(q, pick);
-      $$(".opt", v).forEach((o, k) => { o.disabled = true; if (q.options[k] === q.key) o.classList.add("right"); else if (k === +b.dataset.o) o.classList.add("wrong"); if (k === +b.dataset.o) o.classList.add("picked"); });
+      $$(".opt", v).forEach((o, k) => { o.disabled = true; if (q.options[k] === q.key) o.classList.add("right"); else if (k === +b.dataset.o) o.classList.add("wrong"); o.classList.toggle("picked", k === +b.dataset.o); });
       done(res);
     } else if (b.dataset.tf != null) {
       const res = BANK.grade(q, b.dataset.tf === "1");
@@ -1139,7 +1139,7 @@ function renderBankQ(v, R, q) {
     } else if (q.kind === "typed2") {
       const rs = q.blanks.map((_, i) => val("b" + i)); if (!rs.some(x => x.trim())) return;
       res = BANK.grade(q, rs);
-      extra = `<ol class="small" style="margin:6px 0 0 18px">${q.blanks.map((b, i) => `<li>${res.notes.some(n => n.blank === i + 1) ? tick(false) : tick(true)} ${esc(b.answer)}</li>`).join("")}</ol>`;
+      extra = `<ol class="small" style="margin:6px 0 0 18px">${q.blanks.map((b, i) => `<li>${tick(!res.notes.some(n => n.blank === i + 1))} ${esc(b.answer)}</li>`).join("")}</ol>`;
     } else {
       const rs = q.fields.map((fd, i) => {
         if (fd.name === "Medical meaning") return val("f" + i);
@@ -1149,7 +1149,7 @@ function renderBankQ(v, R, q) {
       if (!rs.some(x => x.replace("=", "").trim())) return;
       res = BANK.grade(q, rs);
       const bad = new Set(res.notes.map(n => n.field));
-      extra = `<table class="ptable fieldres"><tbody>${q.fields.map(fd => `<tr><td>${bad.has(fd.name) ? tick(false) : tick(true)}</td><th>${esc(fd.name)}</th><td>${esc(fd.answer)}</td></tr>`).join("")}</tbody></table>`;
+      extra = `<table class="ptable fieldres"><tbody>${q.fields.map(fd => `<tr><td>${tick(!bad.has(fd.name))}</td><th>${esc(fd.name)}</th><td>${esc(fd.answer)}</td></tr>`).join("")}</tbody></table>`;
     }
     $$("input", f).forEach(x => x.disabled = true); f.querySelector("button").disabled = true;
     done(res, extra);
@@ -1183,7 +1183,7 @@ function renderPractice() {
       if (R.answered) return;
       if (b.dataset.o != null) {
         const pick = q.options[+b.dataset.o], ok = pick === q.answer;
-        $$(".opt", v).forEach((o, k) => { o.disabled = true; if (q.options[k] === q.answer) o.classList.add("right"); else if (k === +b.dataset.o) o.classList.add("wrong"); if (k === +b.dataset.o) o.classList.add("picked"); });
+        $$(".opt", v).forEach((o, k) => { o.disabled = true; if (q.options[k] === q.answer) o.classList.add("right"); else if (k === +b.dataset.o) o.classList.add("wrong"); o.classList.toggle("picked", k === +b.dataset.o); });
         PR.record(q, ok); answered(v, ok); showFb(feedback(ok, q));
       } else if (b.dataset.tf != null) {
         const ok = (b.dataset.tf === "1") === q.answer;
