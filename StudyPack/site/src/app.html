@@ -74,7 +74,7 @@ p{margin:.4em 0}
   .top .wrap{min-height:48px}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .tab{flex:1;font-size:.72rem;padding:4px 2px}
-  main{padding-bottom:calc(var(--bar) + 24px)}
+  main.wrap{padding-bottom:calc(var(--bar) + 24px)} /* main.wrap: plain "main" lost to .wrap's padding shorthand */
   html{scroll-padding-bottom:calc(var(--bar) + 16px)}
   .qnav.stick{position:sticky;bottom:calc(var(--bar) + env(safe-area-inset-bottom));z-index:5;background:var(--bg);padding:8px 0;margin-bottom:-8px} /* focus()/scrollIntoView keep buttons clear of the fixed tab bar */
 }
