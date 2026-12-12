@@ -255,16 +255,19 @@ test("practice: lengths 15/25/40/60; exact count, or a clear message when fewer 
   const pick = async (lec, n) => {
     await page.evaluate(() => { window.MT.PR.run = null; }); await page.click('.tab[data-tab="home"]'); await page.click('.tab[data-tab="practice"]');
     await page.click('button[data-mode="mixed"]');
+    await page.click(`button[data-n="${n}"]`);   // before the lectures: a length larger than the narrowed pool is disabled
     for (const x of LECS) { const on = await page.getAttribute(`#v-practice button[data-lec="${x}"]`, "aria-pressed") === "true"; if (on !== (x === lec)) await page.click(`#v-practice button[data-lec="${x}"]`); }
-    await page.click(`button[data-n="${n}"]`);
     await page.click('[data-a="start"]');
   };
   await pick(3, 15);
   await expect(page.locator("#qnum")).toHaveText("1 / 15");
   await expect(page.locator("#shortMsg")).toHaveCount(0);
   await pick(1, 60); // L1 has fewer than 60
-  const have = await page.evaluate(() => window.MT.makeQuiz("mixed", [1], 9999).length);
+  // "Mixed" is now All levels · All types (the bank); every question it has for L1, nothing from other lectures
+  const have = await page.evaluate(() => window.MT.PR.run.qs.length);
   expect(have).toBeLessThan(60);
+  expect(have).toBeLessThanOrEqual(await page.evaluate(() => window.MT.prCount("all", "all", [1])));
+  expect(await page.evaluate(() => window.MT.PR.run.qs.every(q => q.lec === 1))).toBe(true);
   await expect(page.locator("#qnum")).toHaveText(`1 / ${have}`);
   await expect(page.locator("#shortMsg")).toContainText(`Only ${have} questions`);
   // an old saved length (10) maps to a valid option
@@ -712,4 +715,113 @@ test("360x740: no setup control hides under the pinned Start bar; scrolled down,
     expect(L.ctl.filter(c => c.bottom > L.barTop).map(c => c.name), `${view}: controls still under the bar at the bottom`).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
   }
+});
+
+/* ---------- Practice: level × question type (feat/level-type) ---------- */
+const PL = ["all", "easy", "medium", "hard", "max"], PT = ["all", "spell", "mcq", "analyze"];
+const BANK_KIND = { spell: ["typed"], mcq: ["mcq"], analyze: ["analyze", "typed2"] };
+const DRILL_TYPE = { spell: ["spell", "build", "part"], mcq: ["mcq"], analyze: ["self"] };
+const pickPractice = async (page, lecs) => {
+  await page.click('.tab[data-tab="practice"]');
+  await page.click('#v-practice [data-preset="clear"]');
+  for (const l of lecs) await page.click(`#v-practice [data-lec="${l}"]`);
+};
+
+test("level × type: every combination gives only that level and type from the chosen lectures, never padded", async ({ page }) => {
+  expectLecs();
+  await page.goto(URL + "#practice");
+  const bad = await page.evaluate(([PL, PT, BANK_KIND, DRILL_TYPE]) => {
+    const out = [];
+    for (const lecs of [[9, 11], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]) for (const level of PL) for (const qtype of PT) {
+      const n = window.MT.prCount(level, qtype, lecs);
+      window.MT.PR.start({ level, qtype, lecs, n: 60 });
+      const qs = window.MT.PR.run.qs, tag = `${level}+${qtype} L${lecs.join(",")}`;
+      if (qs.length > Math.min(60, n)) out.push(`${tag}: ${qs.length} questions from a pool of ${n}`);
+      if (n && !qs.length) out.push(`${tag}: pool of ${n} but no questions`);
+      for (const q of qs) {
+        if (!lecs.includes(q.lec)) out.push(`${tag}: ${q.id} is from L${q.lec}`);
+        if (level !== "all" && q.difficulty !== level) out.push(`${tag}: ${q.id} is ${q.difficulty}`);
+        if (qtype !== "all" && (q.bank ? !BANK_KIND[qtype].includes(q.kind) : !DRILL_TYPE[qtype].includes(q.type))) out.push(`${tag}: ${q.id} is ${q.kind || q.type}`);
+      }
+      if (level === "all" && qtype === "all") { const o = ["easy", "medium", "hard", "max"], d = qs.map(q => o.indexOf(q.difficulty)); if (d.some((x, i) => i && x < d[i - 1])) out.push(`${tag}: not ordered easy → hard`); }
+    }
+    return out;
+  }, [PL, PT, BANK_KIND, DRILL_TYPE]);
+  expect(bad, bad.slice(0, 20).join("\n")).toEqual([]);
+});
+
+test("level × type: counts on every option; a 0-count option is disabled and says why", async ({ page }) => {
+  expectLecs();
+  await page.goto(URL + "#practice");
+  await page.click('#v-practice [data-preset="all"]');
+  const counts = () => page.$$eval("#v-practice .seg.cnts button", bs => bs.map(b => [b.dataset.mode, +b.querySelector(".cnt").textContent, b.disabled, b.getAttribute("aria-label")]));
+  await page.click('[data-mode="max"]');
+  let c = await counts();
+  const mcq = c.find(x => x[0] === "mcq");
+  expect(mcq[1], "no Max MCQ in the bank").toBe(0);
+  expect(mcq[2]).toBe(true);
+  expect(mcq[3]).toMatch(/^MCQ: no questions for Max · MCQ in L1–L12$/);
+  for (const [m, n, dis] of c) expect(dis, `${m} disabled iff 0`).toBe(n === 0);
+  // the numbers are the real pool sizes
+  for (const [m, n] of c) {
+    const want = await page.evaluate(m => { const lv = ["mix", "easy", "medium", "hard", "max"].includes(m); const k = m === "mix" || m === "mixed" ? "all" : m; return lv ? window.MT.prCount(k, "all", window.MT.PR.cfg.lecs) : window.MT.prCount("max", k, window.MT.PR.cfg.lecs); }, m);
+    expect(n, m).toBe(want);
+  }
+  await page.click('[data-mode="mix"]'); await page.click('[data-mode="analyze"]');
+  c = await counts();
+  for (const lv of ["easy", "medium"]) { const x = c.find(y => y[0] === lv); expect(x[2], `${lv} + Analyse`).toBe(true); expect(x[3]).toContain("no questions for"); }
+  await expect(page.locator('#v-practice [data-mode="hard"]')).toBeEnabled();
+});
+
+test("level × type: a short pool uses all it has, says 'only N available', and longer lengths are unavailable", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(URL + "#home");
+  await pickPractice(page, [9, 11]);
+  await page.click('[data-mode="max"]'); await page.click('[data-mode="spell"]');
+  const n = await page.evaluate(() => window.MT.prCount("max", "spell", [9, 11]));
+  expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(15);
+  for (const len of [15, 25, 40, 60]) await expect(page.locator(`#v-practice [data-n="${len}"]`)).toBeDisabled();
+  await expect(page.locator("#v-practice .startbar .sum")).toHaveText(`Max · Spelling · L9, L11 · only ${n} available`);
+  expect(await startVisible(page, '#v-practice [data-a="start"]'), "Start with Max + Spelling").toBe(true);
+  await page.click('#v-practice [data-a="start"]');
+  const qs = await page.evaluate(() => window.MT.PR.run.qs.map(q => [q.lec, q.difficulty, q.kind]));
+  expect(qs.length).toBe(n);
+  for (const [lec, d, k] of qs) { expect([9, 11]).toContain(lec); expect(d).toBe("max"); expect(k).toBe("typed"); }
+  await expect(page.locator("#shortMsg")).toContainText(`Only ${n} question`);
+  await expect(page.locator("#shortMsg")).toContainText("Nothing was added from other levels or types");
+});
+
+test("level × type: an old saved prCfg (a level, a drill, mixed) and an old 'last' still load", async ({ page }) => {
+  await page.goto(URL + "#home");
+  const pressed = () => page.$$eval('#v-practice .seg.cnts [aria-pressed="true"]', bs => bs.map(b => b.dataset.mode));
+  for (const [saved, want] of [[{ mode: "max", lecs: [9], n: 20 }, ["max", "mixed"]], [{ mode: "mcq", lecs: [2], n: 40 }, ["mix", "mcq"]], [{ mode: "mixed", lecs: [3], n: 10 }, ["mix", "mixed"]], [{ mode: "analyze", lecs: [4], n: 15 }, ["mix", "analyze"]]]) {
+    await page.evaluate(s => { localStorage.clear(); localStorage.setItem("mt:prCfg", JSON.stringify(s)); }, saved);
+    await page.reload(); await page.click('.tab[data-tab="practice"]');
+    expect(await pressed(), saved.mode).toEqual(want);
+    expect(await pressedLecs(page, "#v-practice")).toEqual(saved.lecs);
+    // saving keeps the old field next to the new ones
+    await page.click(`#v-practice .seg.cnts [data-mode="${want[0]}"]`);   // re-pick the same level: saves, changes nothing
+    const st = await page.evaluate(() => JSON.parse(localStorage.getItem("mt:prCfg")));
+    expect(st.mode, "old field kept").toBe(saved.mode === "mixed" ? "mix" : saved.mode);
+    expect([st.level, st.qtype]).toEqual([want[0] === "mix" ? "all" : want[0], want[1] === "mixed" ? "all" : want[1]]);
+  }
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem("mt:last", JSON.stringify({ type: "practice", mode: "spell", lecs: [3], n: 25, label: "Spelling, L3, 25" })); });
+  await page.goto(URL + "#home"); await page.reload();
+  await expect(page.locator('[data-act="relast"]')).toContainText("Spelling, L3, 25");
+  await page.click('[data-act="relast"]');
+  await expect(page.locator("#v-practice .row .muted").first()).toHaveText("All levels · Spelling, L3, 25");
+});
+
+test("level × type: quiz label, results and 'Practice again' show both choices", async ({ page }) => {
+  await page.goto(URL + "#home");
+  await pickPractice(page, [9, 11]);
+  await page.click('[data-mode="hard"]'); await page.click('[data-mode="spell"]'); await page.click('#v-practice [data-n="15"]');
+  await page.click('#v-practice [data-a="start"]');
+  const label = "Hard · Spelling, L9, L11, 15";
+  await expect(page.locator("#v-practice .row .muted").first()).toHaveText(label);
+  await page.locator("#tform input").first().fill("x"); await page.locator("#tform button").click();   // results need one answer
+  await page.click('[data-a="quit"]');
+  await expect(page.locator("#v-practice p.muted").first()).toHaveText(label);
+  await page.click('.tab[data-tab="home"]');
+  await expect(page.locator('[data-act="relast"]')).toHaveText(`Practice again: ${label}`);
 });
